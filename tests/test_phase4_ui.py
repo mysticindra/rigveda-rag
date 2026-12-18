@@ -15,18 +15,11 @@ from vedaquery.generation.base import LLMGenerationRequest, LLMGenerationResult,
 from vedaquery.indexing.chunk_store import ChunkSQLiteStore
 from vedaquery.rag.pipeline import VedaQueryRAGPipeline
 from vedaquery.retrieval.reranker import RerankedChunk, SequentialCrossEncoderReranker
-from vedaquery.ui.charts import (
-    build_kg_plotly_figure,
-    build_phase35_breakdown_chart,
-    build_phase35_model_comparison_chart,
-    build_stage25_comparison_chart,
-)
 from vedaquery.ui.services import (
     FALLBACK_MODEL_ID,
     PREFERRED_MODEL_ID,
     ReadOnlyCorpusRepository,
     list_model_options,
-    load_evaluation_reports,
     summarize_research_layers,
 )
 from vedaquery.ui.theme import format_citations_as_html
@@ -98,7 +91,7 @@ class _FixedReranker(SequentialCrossEncoderReranker):
         )
 
 
-def test_ui_readonly_corpus_explorer_and_accent_preservation() -> None:
+def test_ui_readonly_corpus_accent_and_layer_separation() -> None:
     cfg = load_config()
     repo = ReadOnlyCorpusRepository(cfg)
 
@@ -106,9 +99,6 @@ def test_ui_readonly_corpus_explorer_and_accent_preservation() -> None:
     assert summary["total_mandalas"] == 10
     assert summary["total_suktas"] == 1028
     assert summary["total_mantras"] == 10552
-
-    mandalas = repo.list_mandalas()
-    assert [m["mandala"] for m in mandalas] == list(range(1, 11))
 
     rec = repo.get_mantra("RV 1.1.1")
     assert rec is not None
@@ -123,62 +113,11 @@ def test_ui_readonly_corpus_explorer_and_accent_preservation() -> None:
     assert layers["wilson"] is not None
     assert layers["griffith"].translator != layers["wilson"].translator
 
-    # Verify explicit missing-Wilson search yields records where Wilson remains None (never fabricated)
-    missing_wilson_rows = repo.search_mantras("", wilson_filter="missing_wilson", limit=5)
-    assert len(missing_wilson_rows) > 0
-    missing_rec = repo.get_mantra(missing_wilson_rows[0]["canonical_id"])
+    # Verify missing Wilson translation remains None (never fabricated)
+    missing_rec = repo.get_mantra("RV 1.2.6")
     assert missing_rec is not None
     missing_layers = summarize_research_layers(missing_rec)
     assert missing_layers["wilson"] is None
-
-
-def test_ui_kg_explorer_verified_only_edges() -> None:
-    cfg = load_config()
-    repo = ReadOnlyCorpusRepository(cfg)
-
-    kg_meta = repo.get_kg_stats_and_sources()
-    assert kg_meta["stats"]["inferred_relationships_present"] is False
-    assert kg_meta["stats"]["total_nodes"] > 20000
-    assert kg_meta["stats"]["total_edges"] > 200000
-
-    agni_nodes = repo.list_kg_entities("Devata", filter_text="agni", limit=10)
-    assert agni_nodes
-    sub = repo.get_kg_subgraph(agni_nodes[0]["node_id"], max_neighbors=20, include_lemmas=False)
-    assert sub["strict_metadata_only"] is True
-    assert sub["inferred_relationships_present"] is False
-    assert len(sub["edges"]) > 0
-    for e in sub["edges"]:
-        assert e["provenance_id"]
-        assert e["license_name"]
-
-    fig = build_kg_plotly_figure(sub)
-    assert len(fig.data) >= 3
-
-
-def test_ui_eval_lab_reports_and_no_fabrication() -> None:
-    reports = load_evaluation_reports()
-    assert reports["phase2"] is not None
-    assert reports["stage2_5"] is not None
-    assert reports["phase3"] is not None
-    assert reports["phase3_5"] is not None
-
-    p35 = reports["phase3_5"]
-    assert p35["integrity_verified"] is True
-    m_b = PREFERRED_MODEL_ID
-    # Held-out test and dev splits remain strictly distinct dictionaries
-    assert p35["models"][m_b]["splits"]["dev"]["total_queries"] == 32
-    assert p35["models"][m_b]["splits"]["test"]["total_queries"] == 32
-    assert (
-        p35["models"][m_b]["splits"]["dev"]["retrieval"]["recall_at_5"]
-        != p35["models"][m_b]["splits"]["test"]["retrieval"]["recall_at_5"]
-    )
-
-    fig_s25 = build_stage25_comparison_chart(reports["stage2_5"], split_key="test")
-    fig_p35 = build_phase35_model_comparison_chart(p35, split_key="test")
-    fig_lang = build_phase35_breakdown_chart(p35, dimension="test_by_language")
-    assert len(fig_s25.data) == 3
-    assert len(fig_p35.data) == 2
-    assert len(fig_lang.data) == 3
 
 
 def test_ui_citation_rendering_and_model_options() -> None:

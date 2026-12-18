@@ -30,7 +30,6 @@ from vedaquery.generation.base import (
 )
 from vedaquery.indexing.chunker import open_readonly_sqlite
 from vedaquery.indexing.embedder import SequentialEmbedder, resolve_local_model_source
-from vedaquery.kg.store import KnowledgeGraphStore
 from vedaquery.rag.pipeline import RetrievalAndRerankBundle, VedaQueryRAGPipeline
 from vedaquery.rag.research_mode import (
     build_research_view,
@@ -41,7 +40,6 @@ from vedaquery.rag.schema import RAGResearchAnswer
 from vedaquery.retrieval.abstention import AbstentionThresholds, EvidenceAbstentionAssessor
 from vedaquery.retrieval.hybrid import HybridRetriever
 from vedaquery.retrieval.reranker import SequentialCrossEncoderReranker
-from vedaquery.sanskrit.normalizer import fold_iast_to_ascii
 from vedaquery.utils.hardware import HardwareSnapshot, inspect_hardware
 
 PREFERRED_MODEL_ID = "unsloth/Qwen3-4B-Instruct-2507-bnb-4bit"
@@ -189,20 +187,15 @@ def list_model_options(cfg: VedaQueryConfig | None = None) -> list[LocalModelOpt
 
 
 class ReadOnlyCorpusRepository:
-    """Strictly read-only SQLite accessor over vedaquery.db & vedaquery_kg.db."""
+    """Strictly read-only SQLite accessor over vedaquery.db for RAG evidence retrieval."""
 
     def __init__(self, cfg: VedaQueryConfig | None = None) -> None:
         self.config = cfg or load_config()
         self.paths = self.config.paths.resolve()
         self.db_path = Path(self.paths["sqlite_db_path"])
-        self.kg_db_path = Path(self.paths["kg_db_path"])
-        self.kg_store = KnowledgeGraphStore(self.kg_db_path)
 
     def _ro_conn(self):
         return open_readonly_sqlite(self.db_path)
-
-    def _ro_kg_conn(self):
-        return open_readonly_sqlite(self.kg_db_path)
 
     def get_source_map(self) -> dict[str, ProvenanceRecord]:
         with self._ro_conn() as conn:
@@ -245,82 +238,6 @@ class ReadOnlyCorpusRepository:
             "total_morphology_tokens": int(total_morph),
             "translations_by_translator": trans_counts,
         }
-
-    def list_mandalas(self) -> list[dict[str, int]]:
-        with self._ro_conn() as conn:
-            rows = conn.execute(
-                """
-                SELECT mandala, COUNT(DISTINCT sukta) AS sukta_count, COUNT(*) AS mantra_count
-                FROM mantras
-                WHERE corpus_id = 'rigveda'
-                GROUP BY mandala
-                ORDER BY mandala
-                """
-            ).fetchall()
-        return [
-            {
-                "mandala": int(r["mandala"]),
-                "sukta_count": int(r["sukta_count"]),
-                "mantra_count": int(r["mantra_count"]),
-            }
-            for r in rows
-        ]
-
-    def list_suktas(self, mandala: int) -> list[dict[str, Any]]:
-        with self._ro_conn() as conn:
-            rows = conn.execute(
-                """
-                SELECT sukta, COUNT(*) AS mantra_count,
-                       MIN(rishi_json) AS sample_rishi,
-                       MIN(devata_json) AS sample_devata,
-                       MIN(chandas) AS sample_chandas
-                FROM mantras
-                WHERE corpus_id = 'rigveda' AND mandala = ?
-                GROUP BY sukta
-                ORDER BY sukta
-                """,
-                (mandala,),
-            ).fetchall()
-        out: list[dict[str, Any]] = []
-        for r in rows:
-            rishis = json.loads(r["sample_rishi"]) if r["sample_rishi"] else []
-            devatas = json.loads(r["sample_devata"]) if r["sample_devata"] else []
-            out.append(
-                {
-                    "sukta": int(r["sukta"]),
-                    "mantra_count": int(r["mantra_count"]),
-                    "rishi_preview": ", ".join(rishis[:2]) or "—",
-                    "devata_preview": ", ".join(devatas[:2]) or "—",
-                    "chandas_preview": r["sample_chandas"] or "—",
-                }
-            )
-        return out
-
-    def list_sukta_mantras(self, mandala: int, sukta: int) -> list[dict[str, Any]]:
-        with self._ro_conn() as conn:
-            rows = conn.execute(
-                """
-                SELECT m.canonical_id, m.mantra, m.original_devanagari, m.original_iast, m.chandas,
-                       EXISTS(SELECT 1 FROM translations t WHERE t.canonical_id = m.canonical_id AND lower(t.translator) LIKE '%griffith%') AS has_griffith,
-                       EXISTS(SELECT 1 FROM translations t WHERE t.canonical_id = m.canonical_id AND lower(t.translator) LIKE '%wilson%') AS has_wilson
-                FROM mantras m
-                WHERE m.corpus_id = 'rigveda' AND m.mandala = ? AND m.sukta = ?
-                ORDER BY m.mantra
-                """,
-                (mandala, sukta),
-            ).fetchall()
-        return [
-            {
-                "canonical_id": r["canonical_id"],
-                "mantra": int(r["mantra"]),
-                "original_devanagari": r["original_devanagari"] or "",
-                "original_iast": r["original_iast"] or "",
-                "chandas": r["chandas"] or "—",
-                "has_griffith": bool(r["has_griffith"]),
-                "has_wilson": bool(r["has_wilson"]),
-            }
-            for r in rows
-        ]
 
     def get_mantra(self, canonical_id: str) -> MantraRecord | None:
         """Load one full MantraRecord strictly read-only without touching DB files."""
@@ -404,204 +321,6 @@ class ReadOnlyCorpusRepository:
             commentaries=commentaries,
             provenance=sources[row["primary_source_id"]],
         )
-
-    def search_mantras(
-        self, query_text: str, *, wilson_filter: Literal["all", "with_wilson", "missing_wilson"] = "all", limit: int = 30
-    ) -> list[dict[str, Any]]:
-        """Read-only substring search over canonical_id, Devanagari, IAST, ASCII-folded text, or translators."""
-        q = (query_text or "").strip()
-        q_ascii = fold_iast_to_ascii(q) if q else ""
-
-        where_clauses = ["m.corpus_id = 'rigveda'"]
-        params: list[Any] = []
-        if wilson_filter == "with_wilson":
-            where_clauses.append(
-                "EXISTS(SELECT 1 FROM translations tw WHERE tw.canonical_id = m.canonical_id AND lower(tw.translator) LIKE '%wilson%')"
-            )
-        elif wilson_filter == "missing_wilson":
-            where_clauses.append(
-                "NOT EXISTS(SELECT 1 FROM translations tw WHERE tw.canonical_id = m.canonical_id AND lower(tw.translator) LIKE '%wilson%')"
-            )
-
-        if q:
-            like_q = f"%{q}%"
-            like_ascii = f"%{q_ascii}%"
-            where_clauses.append(
-                """(
-                    upper(m.canonical_id) LIKE upper(?)
-                    OR m.original_devanagari LIKE ?
-                    OR m.search_normalized_devanagari LIKE ?
-                    OR m.ascii_folded LIKE ?
-                    OR EXISTS(SELECT 1 FROM translations t WHERE t.canonical_id = m.canonical_id AND t.text LIKE ?)
-                )"""
-            )
-            params.extend([like_q, like_q, like_q, like_ascii, like_q])
-
-        sql = f"""
-            SELECT m.canonical_id, m.mandala, m.sukta, m.mantra, m.original_devanagari, m.chandas,
-                   EXISTS(SELECT 1 FROM translations tg WHERE tg.canonical_id = m.canonical_id AND lower(tg.translator) LIKE '%griffith%') AS has_griffith,
-                   EXISTS(SELECT 1 FROM translations tw WHERE tw.canonical_id = m.canonical_id AND lower(tw.translator) LIKE '%wilson%') AS has_wilson
-            FROM mantras m
-            WHERE {' AND '.join(where_clauses)}
-            ORDER BY m.mandala, m.sukta, m.mantra
-            LIMIT ?
-        """
-        params.append(int(limit))
-        with self._ro_conn() as conn:
-            rows = conn.execute(sql, params).fetchall()
-        return [dict(r) for r in rows]
-
-    def get_kg_stats_and_sources(self) -> dict[str, Any]:
-        stats = self.kg_store.get_stats()
-        with self._ro_kg_conn() as conn:
-            srcs = [dict(r) for r in conn.execute("SELECT * FROM kg_sources ORDER BY source_id").fetchall()]
-            rel_counts = {
-                r["rel_type"]: int(r["cnt"])
-                for r in conn.execute("SELECT rel_type, COUNT(*) AS cnt FROM kg_edges GROUP BY rel_type").fetchall()
-            }
-        return {
-            "stats": stats.model_dump(),
-            "sources": srcs,
-            "edges_by_type": rel_counts,
-        }
-
-    def list_kg_entities(
-        self,
-        entity_type: Literal["Rishi", "Devata", "Chandas", "Sukta", "Mantra", "Lemma"],
-        filter_text: str = "",
-        limit: int = 80,
-    ) -> list[dict[str, Any]]:
-        q = (filter_text or "").strip().lower()
-        q_ascii = fold_iast_to_ascii(q) if q else ""
-        with self._ro_kg_conn() as conn:
-            if q:
-                rows = conn.execute(
-                    """
-                    SELECT n.node_id, n.node_type, n.label, n.provenance_id, n.license_name,
-                           (SELECT COUNT(*) FROM kg_edges e WHERE e.src_id = n.node_id OR e.dst_id = n.node_id) AS degree
-                    FROM kg_nodes n
-                    WHERE n.node_type = ? AND (lower(n.label) LIKE ? OR n.search_key LIKE ?)
-                    ORDER BY degree DESC, n.label
-                    LIMIT ?
-                    """,
-                    (entity_type, f"%{q}%", f"%{q_ascii}%", int(limit)),
-                ).fetchall()
-            else:
-                rows = conn.execute(
-                    """
-                    SELECT n.node_id, n.node_type, n.label, n.provenance_id, n.license_name,
-                           (SELECT COUNT(*) FROM kg_edges e WHERE e.src_id = n.node_id OR e.dst_id = n.node_id) AS degree
-                    FROM kg_nodes n
-                    WHERE n.node_type = ?
-                    ORDER BY degree DESC, n.label
-                    LIMIT ?
-                    """,
-                    (entity_type, int(limit)),
-                ).fetchall()
-        return [dict(r) for r in rows]
-
-    def get_kg_subgraph(
-        self, node_id: str, max_neighbors: int = 40, include_lemmas: bool = False
-    ) -> dict[str, Any]:
-        """Extract strictly verified incident KG nodes and edges around any selected node."""
-        with self._ro_kg_conn() as conn:
-            center_row = conn.execute(
-                "SELECT * FROM kg_nodes WHERE node_id = ?", (node_id,)
-            ).fetchone()
-            if not center_row:
-                return {"center": None, "nodes": [], "edges": [], "total_incident_edges": 0}
-
-            lemma_clause = "" if include_lemmas else "AND e.rel_type != 'ATTESTS_LEMMA'"
-            total_incident = conn.execute(
-                f"""
-                SELECT COUNT(*) FROM kg_edges e
-                WHERE (e.src_id = ? OR e.dst_id = ?) {lemma_clause}
-                """,
-                (node_id, node_id),
-            ).fetchone()[0]
-
-            edge_rows = conn.execute(
-                f"""
-                SELECT e.src_id, e.dst_id, e.rel_type, e.provenance_id, e.license_name, e.attributes_json
-                FROM kg_edges e
-                WHERE (e.src_id = ? OR e.dst_id = ?) {lemma_clause}
-                ORDER BY e.rel_type, e.src_id, e.dst_id
-                LIMIT ?
-                """,
-                (node_id, node_id, int(max_neighbors)),
-            ).fetchall()
-
-            node_ids = {node_id}
-            edges = []
-            for er in edge_rows:
-                node_ids.add(er["src_id"])
-                node_ids.add(er["dst_id"])
-                edges.append(
-                    {
-                        "src_id": er["src_id"],
-                        "dst_id": er["dst_id"],
-                        "rel_type": er["rel_type"],
-                        "provenance_id": er["provenance_id"],
-                        "license_name": er["license_name"],
-                        "attributes": json.loads(er["attributes_json"]),
-                    }
-                )
-
-            placeholders = ",".join("?" for _ in node_ids)
-            node_rows = conn.execute(
-                f"SELECT * FROM kg_nodes WHERE node_id IN ({placeholders})",
-                list(node_ids),
-            ).fetchall()
-
-            nodes = [
-                {
-                    "node_id": nr["node_id"],
-                    "node_type": nr["node_type"],
-                    "label": nr["label"],
-                    "provenance_id": nr["provenance_id"],
-                    "license_name": nr["license_name"],
-                    "attributes": json.loads(nr["attributes_json"]),
-                    "is_center": nr["node_id"] == node_id,
-                }
-                for nr in node_rows
-            ]
-
-        return {
-            "center": {
-                "node_id": center_row["node_id"],
-                "node_type": center_row["node_type"],
-                "label": center_row["label"],
-                "provenance_id": center_row["provenance_id"],
-                "license_name": center_row["license_name"],
-                "attributes": json.loads(center_row["attributes_json"]),
-            },
-            "nodes": nodes,
-            "edges": edges,
-            "total_incident_edges": int(total_incident),
-            "truncated": int(total_incident) > len(edges),
-            "strict_metadata_only": True,
-            "inferred_relationships_present": False,
-        }
-
-
-def load_evaluation_reports(reports_dir: Path | str | None = None) -> dict[str, Any]:
-    """Load persisted JSON reports directly from disk without fabrication or recomputation."""
-    cfg = load_config()
-    rdir = Path(reports_dir) if reports_dir is not None else cfg.paths.resolve()["reports_dir"]
-    files = {
-        "phase1": rdir / "phase1_ingestion_report.json",
-        "phase2": rdir / "phase2_indexing_report.json",
-        "stage2_5": rdir / "retrieval_eval_report.json",
-        "phase3": rdir / "phase3_rag_report.json",
-        "phase3_5": rdir / "phase3_5_comparative_report.json",
-    }
-    loaded: dict[str, Any] = {}
-    for key, path in files.items():
-        if path.exists():
-            loaded[key] = json.loads(path.read_text(encoding="utf-8"))
-        else:
-            loaded[key] = None
-    return loaded
 
 
 class InteractiveRAGRunner:
