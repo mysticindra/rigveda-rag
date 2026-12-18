@@ -1,0 +1,3053 @@
+{
+  "dataset_name": "vedaquery_rigveda_retrieval_eval_v1",
+  "version": "1.0.0",
+  "created_at_utc": "2026-11-12T06:16:00.738210+00:00",
+  "corpus_id": "rigveda",
+  "corpus_db_sha256": "697947fab5fa8c1f0f200e5bbd934a9788135136039d5d3a45aea6d9ae0fca81",
+  "kg_db_sha256": "f85fbf616b1033f2ed5be31a9f312457a37ad2c44f36fcccd831d4ca97909573",
+  "total_queries": 64,
+  "dev_count": 32,
+  "test_count": 32,
+  "contains_nc_sa_sources": true,
+  "redistribution_notice": "Contains canonical references verified against local Rigveda corpus sources including CC BY-NC-SA 4.0 layers (VedaWeb / DCS). NonCommercial ShareAlike attribution must be retained; source corpus tables remain stored strictly locally.",
+  "sources_catalog": {
+    "dcs_conllu": {
+      "source_id": "dcs_conllu",
+      "source_name": "Digital Corpus of Sanskrit (DCS) — Ṛgveda CoNLL-U",
+      "edition": "OliverHellwig/sanskrit (dcs/data/conllu/files/Ṛgveda) + sanskrit-texts/rigveda (LREC 2018)",
+      "translator_or_editor": "Oliver Hellwig, Heinrich Hettrich, Ashutosh Modi, Manfred Pinkal",
+      "license_name": "CC BY 4.0 / CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution_text": "Oliver Hellwig & Heinrich Hettrich (2018), Digital Corpus of Sanskrit / Multi-layer Annotation of the Ṛgveda (CC BY 4.0 / CC BY 3.0).",
+      "source_url": "https://github.com/OliverHellwig/sanskrit",
+      "notes": "Token alignment verified via OccId == id_tea join against sanskrit-texts/rigveda morpho-lexical/rigveda.csv."
+    },
+    "dharmic_data_rv": {
+      "source_id": "dharmic_data_rv",
+      "source_name": "DharmicData — Rigveda Devanagari JSON",
+      "edition": "bhavykhatri/DharmicData Rigveda",
+      "translator_or_editor": "Bhavya Khatri et al. (community curated)",
+      "license_name": "ODbL v1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "attribution_text": "bhavykhatri/DharmicData Rigveda JSON corpus (ODC Open Database License v1.0).",
+      "source_url": "https://github.com/bhavykhatri/DharmicData",
+      "notes": ""
+    },
+    "vedaweb_addressees": {
+      "source_id": "vedaweb_addressees",
+      "source_name": "VedaWeb (addressees)",
+      "edition": "Rigveda - Addressees (VedaWeb edition 2020)",
+      "translator_or_editor": "Karl Friedrich Geldner, Prof. Dr. Daniel Kölligan",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution_text": "Cologne Center for eHumanities (CCeH), VedaWeb Project — Rigveda - Addressees [Karl Friedrich Geldner, Prof. Dr. Daniel Kölligan] (CC BY 4.0)",
+      "source_url": "https://github.com/VedaWebProject/vedaweb-data/tree/main/rigveda/info/addressees.json",
+      "notes": ""
+    },
+    "vedaweb_aufrecht": {
+      "source_id": "vedaweb_aufrecht",
+      "source_name": "VedaWeb (aufrecht)",
+      "edition": "Ṛgveda-Saṃhitā (VedaWeb edition 2020, 2023)",
+      "translator_or_editor": "Dr. Dieter Gunkel, Prof. Dr. Kevin M. Ryan",
+      "license_name": "CC BY-NC-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "attribution_text": "Cologne Center for eHumanities (CCeH), VedaWeb Project — Ṛgveda-Saṃhitā [Dr. Dieter Gunkel, Prof. Dr. Kevin M. Ryan] (CC BY-NC-SA 4.0)",
+      "source_url": "https://github.com/VedaWebProject/vedaweb-data/tree/main/rigveda/versions/aufrecht.csv",
+      "notes": ""
+    },
+    "vedaweb_eichler": {
+      "source_id": "vedaweb_eichler",
+      "source_name": "VedaWeb (eichler)",
+      "edition": "Ṛgveda-Saṁhitā (VedaWeb edition 2020, 2023, 2024)",
+      "translator_or_editor": "Prof. Dr. Daniel Kölligan, Detlef Eichler",
+      "license_name": "CC BY-NC-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "attribution_text": "Cologne Center for eHumanities (CCeH), VedaWeb Project — Ṛgveda-Saṁhitā [Prof. Dr. Daniel Kölligan, Detlef Eichler] (CC BY-NC-SA 4.0)",
+      "source_url": "https://github.com/VedaWebProject/vedaweb-data/tree/main/rigveda/versions/eichler.csv",
+      "notes": ""
+    },
+    "vedaweb_elizarenkova": {
+      "source_id": "vedaweb_elizarenkova",
+      "source_name": "VedaWeb (elizarenkova)",
+      "edition": "Rigveda : Ṛgvēdasaṃhitā (VedaWeb edition 2020, 2023)",
+      "translator_or_editor": "Tatyana Yakovlevna Elizarenkova, Jakob Halfmann",
+      "license_name": "CC BY-NC-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "attribution_text": "Cologne Center for eHumanities (CCeH), VedaWeb Project — Rigveda : Ṛgvēdasaṃhitā [Tatyana Yakovlevna Elizarenkova, Jakob Halfmann] (CC BY-NC-SA 4.0)",
+      "source_url": "https://github.com/VedaWebProject/vedaweb-data/tree/main/rigveda/translations/rus/elizarenkova.csv",
+      "notes": ""
+    },
+    "vedaweb_geldner": {
+      "source_id": "vedaweb_geldner",
+      "source_name": "VedaWeb (geldner)",
+      "edition": "Der Rig-Veda, Part 1-3: Aus dem Sanskrit ins Deutsche Übersetzt und mit einem laufenden Kommentar versehen von Karl Friedrich Geldner (VedaWeb edition 2020, 2023)",
+      "translator_or_editor": "Karl Friedrich Geldner, Prof. Dr. Daniel Kölligan, Jakob Halfmann, Natalie Korobzow",
+      "license_name": "CC BY-NC-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "attribution_text": "Cologne Center for eHumanities (CCeH), VedaWeb Project — Der Rig-Veda, Part 1-3: Aus dem Sanskrit ins Deutsche Übersetzt und mit einem laufenden Kommentar versehen von Karl Friedrich Geldner [Karl Friedrich Geldner, Prof. Dr. Daniel Kölligan, Jakob Halfmann, Natalie Korobzow] (CC BY-NC-SA 4.0)",
+      "source_url": "https://github.com/VedaWebProject/vedaweb-data/tree/main/rigveda/translations/deu/geldner.csv",
+      "notes": ""
+    },
+    "vedaweb_grassmann": {
+      "source_id": "vedaweb_grassmann",
+      "source_name": "VedaWeb (grassmann)",
+      "edition": "Rig-Veda (VedaWeb edition 2020, 2023)",
+      "translator_or_editor": "Herrmann Grassmann, Prof. Dr. Daniel Kölligan, Jakob Halfmann, Natalie Korobzow",
+      "license_name": "CC BY-NC-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "attribution_text": "Cologne Center for eHumanities (CCeH), VedaWeb Project — Rig-Veda [Herrmann Grassmann, Prof. Dr. Daniel Kölligan, Jakob Halfmann, Natalie Korobzow] (CC BY-NC-SA 4.0)",
+      "source_url": "https://github.com/VedaWebProject/vedaweb-data/tree/main/rigveda/translations/deu/grassmann.csv",
+      "notes": ""
+    },
+    "vedaweb_griffith": {
+      "source_id": "vedaweb_griffith",
+      "source_name": "VedaWeb (griffith)",
+      "edition": "The Hymns of the Rigveda — Translated with a popular commentary by (VedaWeb edition 2020, 2023)",
+      "translator_or_editor": "Ralph T. Griffith, Jakob Halfmann",
+      "license_name": "CC BY-NC-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "attribution_text": "Cologne Center for eHumanities (CCeH), VedaWeb Project — The Hymns of the Rigveda — Translated with a popular commentary by [Ralph T. Griffith, Jakob Halfmann] (CC BY-NC-SA 4.0)",
+      "source_url": "https://github.com/VedaWebProject/vedaweb-data/tree/main/rigveda/translations/eng/griffith.csv",
+      "notes": ""
+    },
+    "vedaweb_lubotsky": {
+      "source_id": "vedaweb_lubotsky",
+      "source_name": "VedaWeb (lubotsky)",
+      "edition": "A Rgvedic word concordance (VedaWeb edition 2020)",
+      "translator_or_editor": "Dr. Dieter Gunkel, Prof. Dr. Kevin M. Ryan",
+      "license_name": "CC BY-NC-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "attribution_text": "Cologne Center for eHumanities (CCeH), VedaWeb Project — A Rgvedic word concordance [Dr. Dieter Gunkel, Prof. Dr. Kevin M. Ryan] (CC BY-NC-SA 4.0)",
+      "source_url": "https://github.com/VedaWebProject/vedaweb-data/tree/main/rigveda/versions/lubotsky.csv",
+      "notes": ""
+    },
+    "vedaweb_macdonell": {
+      "source_id": "vedaweb_macdonell",
+      "source_name": "VedaWeb (macdonell)",
+      "edition": "Hymns from the Rigveda — Selected and Metrically Translated (VedaWeb edition 2020, 2023)",
+      "translator_or_editor": "Arthur A. Macdonell, Prof. Dr. Daniel Kölligan, Jakob Halfmann, Natalie Korobzow",
+      "license_name": "CC BY-NC-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "attribution_text": "Cologne Center for eHumanities (CCeH), VedaWeb Project — Hymns from the Rigveda — Selected and Metrically Translated [Arthur A. Macdonell, Prof. Dr. Daniel Kölligan, Jakob Halfmann, Natalie Korobzow] (CC BY-NC-SA 4.0)",
+      "source_url": "https://github.com/VedaWebProject/vedaweb-data/tree/main/rigveda/translations/eng/macdonell.csv",
+      "notes": ""
+    },
+    "vedaweb_mueller": {
+      "source_id": "vedaweb_mueller",
+      "source_name": "VedaWeb (mueller)",
+      "edition": "Vedic Hymns — Part 1. Hymns to the Maruts, Rudra, Vâyu and Vâta. (VedaWeb edition 2020, 2023)",
+      "translator_or_editor": "Max Müller, Prof. Dr. Daniel Kölligan, Jakob Halfmann, Natalie Korobzow",
+      "license_name": "CC BY-NC-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "attribution_text": "Cologne Center for eHumanities (CCeH), VedaWeb Project — Vedic Hymns — Part 1. Hymns to the Maruts, Rudra, Vâyu and Vâta. [Max Müller, Prof. Dr. Daniel Kölligan, Jakob Halfmann, Natalie Korobzow] (CC BY-NC-SA 4.0)",
+      "source_url": "https://github.com/VedaWebProject/vedaweb-data/tree/main/rigveda/translations/eng/mueller.csv",
+      "notes": ""
+    },
+    "vedaweb_oldenberg": {
+      "source_id": "vedaweb_oldenberg",
+      "source_name": "VedaWeb (oldenberg)",
+      "edition": "Vedic Hymns — Part 2. Hymns to Agni (Mandalas I-V) (VedaWeb edition 2020, 2023)",
+      "translator_or_editor": "Hermann Oldenberg, Prof. Dr. Daniel Kölligan, Jakob Halfmann, Natalie Korobzow",
+      "license_name": "CC BY-NC-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "attribution_text": "Cologne Center for eHumanities (CCeH), VedaWeb Project — Vedic Hymns — Part 2. Hymns to Agni (Mandalas I-V) [Hermann Oldenberg, Prof. Dr. Daniel Kölligan, Jakob Halfmann, Natalie Korobzow] (CC BY-NC-SA 4.0)",
+      "source_url": "https://github.com/VedaWebProject/vedaweb-data/tree/main/rigveda/translations/eng/oldenberg.csv",
+      "notes": ""
+    },
+    "vedaweb_otto": {
+      "source_id": "vedaweb_otto",
+      "source_name": "VedaWeb (otto)",
+      "edition": "Varuna-Hymnen des Rig-Veda — Übersetzt von (VedaWeb edition 2020, 2023)",
+      "translator_or_editor": "Rudolf Otto, Prof. Dr. Daniel Kölligan, Jakob Halfmann, Natalie Korobzow",
+      "license_name": "CC BY-NC-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "attribution_text": "Cologne Center for eHumanities (CCeH), VedaWeb Project — Varuna-Hymnen des Rig-Veda — Übersetzt von [Rudolf Otto, Prof. Dr. Daniel Kölligan, Jakob Halfmann, Natalie Korobzow] (CC BY-NC-SA 4.0)",
+      "source_url": "https://github.com/VedaWebProject/vedaweb-data/tree/main/rigveda/translations/deu/otto.csv",
+      "notes": ""
+    },
+    "vedaweb_padapatha": {
+      "source_id": "vedaweb_padapatha",
+      "source_name": "VedaWeb (padapatha)",
+      "edition": "Ṛgvedasaṃhitā, Padapāṭha (VedaWeb edition 2020)",
+      "translator_or_editor": "Dr. Dieter Gunkel, Prof. Dr. Kevin M. Ryan",
+      "license_name": "CC BY-NC-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "attribution_text": "Cologne Center for eHumanities (CCeH), VedaWeb Project — Ṛgvedasaṃhitā, Padapāṭha [Dr. Dieter Gunkel, Prof. Dr. Kevin M. Ryan] (CC BY-NC-SA 4.0)",
+      "source_url": "https://github.com/VedaWebProject/vedaweb-data/tree/main/rigveda/versions/padapatha.csv",
+      "notes": ""
+    },
+    "vedaweb_renou": {
+      "source_id": "vedaweb_renou",
+      "source_name": "VedaWeb (renou)",
+      "edition": "Études védiques et pāṇinéennes (VedaWeb edition 2020, 2023)",
+      "translator_or_editor": "Louis Renou, Prof. Dr. Daniel Kölligan, Jakob Halfmann, Natalie Korobzow",
+      "license_name": "CC BY-NC-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "attribution_text": "Cologne Center for eHumanities (CCeH), VedaWeb Project — Études védiques et pāṇinéennes [Louis Renou, Prof. Dr. Daniel Kölligan, Jakob Halfmann, Natalie Korobzow] (CC BY-NC-SA 4.0)",
+      "source_url": "https://github.com/VedaWebProject/vedaweb-data/tree/main/rigveda/translations/fra/renou.csv",
+      "notes": ""
+    },
+    "vedaweb_stanza_properties": {
+      "source_id": "vedaweb_stanza_properties",
+      "source_name": "VedaWeb (stanza_properties)",
+      "edition": "Rigveda - Stanza Properties (VedaWeb edition 2020)",
+      "translator_or_editor": "Hermann Grassmann, Hermann Oldenberg, Walther Wüst, Dr. Dieter Gunkel, Dr. Salvatore Scarlata",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution_text": "Cologne Center for eHumanities (CCeH), VedaWeb Project — Rigveda - Stanza Properties [Hermann Grassmann, Hermann Oldenberg, Walther Wüst, Dr. Dieter Gunkel, Dr. Salvatore Scarlata] (CC BY 4.0)",
+      "source_url": "https://github.com/VedaWebProject/vedaweb-data/tree/main/rigveda/info/stanza_properties.json",
+      "notes": ""
+    },
+    "vedaweb_strata": {
+      "source_id": "vedaweb_strata",
+      "source_name": "VedaWeb (strata)",
+      "edition": "Rigveda - Strata Information (VedaWeb edition 2020)",
+      "translator_or_editor": "Edward Vernon Arnold, Dr. Dieter Gunkel, Prof. Dr. Kevin M. Ryan",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution_text": "Cologne Center for eHumanities (CCeH), VedaWeb Project — Rigveda - Strata Information [Edward Vernon Arnold, Dr. Dieter Gunkel, Prof. Dr. Kevin M. Ryan] (CC BY 4.0)",
+      "source_url": "https://github.com/VedaWebProject/vedaweb-data/tree/main/rigveda/info/strata.json",
+      "notes": ""
+    },
+    "vedaweb_vnh": {
+      "source_id": "vedaweb_vnh",
+      "source_name": "VedaWeb (vnh)",
+      "edition": "The Rigveda - Metrically Restored Text (VedaWeb edition 2020)",
+      "translator_or_editor": "Dr. Dieter Gunkel, Prof. Dr. Kevin M. Ryan",
+      "license_name": "CC BY-NC-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "attribution_text": "Cologne Center for eHumanities (CCeH), VedaWeb Project — The Rigveda - Metrically Restored Text [Dr. Dieter Gunkel, Prof. Dr. Kevin M. Ryan] (CC BY-NC-SA 4.0)",
+      "source_url": "https://github.com/VedaWebProject/vedaweb-data/tree/main/rigveda/versions/vnh.csv",
+      "notes": ""
+    },
+    "vedaweb_zurich": {
+      "source_id": "vedaweb_zurich",
+      "source_name": "VedaWeb (zurich)",
+      "edition": "Rigveda - University of Zurich (VedaWeb edition 2020, 2023, 2024)",
+      "translator_or_editor": "Jakob Halfmann, Natalie Korobzow, Antje Casaretto, Anna Fischer, Pascal Coenen",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution_text": "Cologne Center for eHumanities (CCeH), VedaWeb Project — Rigveda - University of Zurich [Jakob Halfmann, Natalie Korobzow, Antje Casaretto, Anna Fischer, Pascal Coenen] (CC BY 4.0)",
+      "source_url": "https://github.com/VedaWebProject/vedaweb-data/tree/main/rigveda/versions/vedaweb_zurich.xlsx",
+      "notes": ""
+    },
+    "wilson_archive": {
+      "source_id": "wilson_archive",
+      "source_name": "Rig-Veda-Sanhitā (H.H. Wilson Public-Domain Scans)",
+      "edition": "Trübner & Co. / Wm. H. Allen / Ashtekar Poona 1854–1888 (Vols. 1–6)",
+      "translator_or_editor": "Horace Hayman Wilson (Vols. 5–6 ed. E.B. Cowell & W.F. Webster)",
+      "license_name": "Public Domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution_text": "Horace Hayman Wilson (1850–1888), Rig-Veda-Sanhitá: A Collection of Ancient Hindu Hymns (following Sāyaṇācārya), Internet Archive Public Domain scans.",
+      "source_url": "https://archive.org/details/rigvedasanhita01wils",
+      "notes": "OCR texts aligned conservatively against canonical VedaWeb Sukta stanza counts; unverified stanzas left explicitly missing."
+    },
+    "wsc2023_anukramani": {
+      "source_id": "wsc2023_anukramani",
+      "source_name": "WSC2023 Digital Rig Vedic Index (Anukramaṇī)",
+      "edition": "WSC 2023 Computational Sanskrit & Digital Humanities",
+      "translator_or_editor": "V.S.D.S. Mahesh Akavarapu, Arnab Bhattacharya",
+      "license_name": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+      "attribution_text": "Akavarapu & Bhattacharya (2023), Creation of a Digital Rig Vedic Index (Anukramani), WSC 2023 (Apache-2.0).",
+      "source_url": "https://github.com/mahesh-ak/WSC2023",
+      "notes": ""
+    }
+  },
+  "items": [
+    {
+      "query_id": "dev_fac_01",
+      "split": "dev",
+      "language": "english",
+      "category": "factual",
+      "query": "Which Rigveda mantra asks to what god we should offer oblation after Hiranyagarbha arose in the beginning as sole lord of created beings?",
+      "expected_references": [
+        "RV 10.121.1"
+      ],
+      "should_abstain": false,
+      "notes": "",
+      "verification": {
+        "curated_label": "manual_corpus_verified",
+        "verified_against_corpus": true,
+        "verification_method": "Read-only SQLite lookup on mantras + Ralph T.H. Griffith translation for RV 10.121.1",
+        "evidence_summary": "Verified in Griffith 10.121.1 ('In the beginning rose Hiranyagarbha... What God shall we adore with our oblation?').",
+        "negative_check_terms": [],
+        "verified_source_ids": [
+          "vedaweb_zurich",
+          "vedaweb_eichler",
+          "vedaweb_padapatha",
+          "wsc2023_anukramani",
+          "vedaweb_mueller",
+          "vedaweb_grassmann",
+          "wilson_archive",
+          "vedaweb_geldner",
+          "vedaweb_griffith",
+          "vedaweb_elizarenkova",
+          "dcs_conllu"
+        ],
+        "source_license_names": [
+          "CC BY 4.0",
+          "CC BY-NC-SA 4.0",
+          "Apache-2.0",
+          "Public Domain",
+          "CC BY 4.0 / CC BY 3.0"
+        ],
+        "contains_nc_sa": true,
+        "attribution_summary": "VedaWeb (zurich) [Rigveda - University of Zurich (VedaWeb edition 2020, 2023, 2024), CC BY 4.0]; VedaWeb (eichler) [Ṛgveda-Saṁhitā (VedaWeb edition 2020, 2023, 2024), CC BY-NC-SA 4.0]; VedaWeb (padapatha) [Ṛgvedasaṃhitā, Padapāṭha (VedaWeb edition 2020), CC BY-NC-SA 4.0]; WSC2023 Digital Rig Vedic Index (Anukramaṇī) [WSC 2023 Computational Sanskrit & Digital Humanities, Apache-2.0]; VedaWeb (mueller) [Vedic Hymns — Part 1. Hymns to the Maruts, Rudra, Vâyu and Vâta. (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (grassmann) [Rig-Veda (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Rig-Veda-Sanhitā (H.H. Wilson Public-Domain Scans) [Trübner & Co. / Wm. H. Allen / Ashtekar Poona 1854–1888 (Vols. 1–6), Public Domain]; VedaWeb (geldner) [Der Rig-Veda, Part 1-3: Aus dem Sanskrit ins Deutsche Übersetzt und mit einem laufenden Kommentar versehen von Karl Friedrich Geldner (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (griffith) [The Hymns of the Rigveda — Translated with a popular commentary by (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (elizarenkova) [Rigveda : Ṛgvēdasaṃhitā (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Digital Corpus of Sanskrit (DCS) — Ṛgveda CoNLL-U [OliverHellwig/sanskrit (dcs/data/conllu/files/Ṛgveda) + sanskrit-texts/rigveda (LREC 2018), CC BY 4.0 / CC BY 3.0]"
+      }
+    },
+    {
+      "query_id": "dev_fac_02",
+      "split": "dev",
+      "language": "english",
+      "category": "factual",
+      "query": "In the Purusha hymn, which mantra states that the Brahmana was his mouth, the Rajanya was made of his arms, his thighs became the Vaishya, and the Shudra sprang from his feet?",
+      "expected_references": [
+        "RV 10.90.12"
+      ],
+      "should_abstain": false,
+      "notes": "",
+      "verification": {
+        "curated_label": "manual_corpus_verified",
+        "verified_against_corpus": true,
+        "verification_method": "Read-only SQLite lookup on mantras + Griffith translation for RV 10.90.12",
+        "evidence_summary": "Verified RV 10.90.12 Devanagari/IAST/Griffith explicitly links mouth, arms, thighs, and feet of Purusha to the four orders.",
+        "negative_check_terms": [],
+        "verified_source_ids": [
+          "vedaweb_zurich",
+          "vedaweb_eichler",
+          "vedaweb_padapatha",
+          "wsc2023_anukramani",
+          "vedaweb_grassmann",
+          "vedaweb_geldner",
+          "vedaweb_griffith",
+          "vedaweb_elizarenkova",
+          "dcs_conllu"
+        ],
+        "source_license_names": [
+          "CC BY 4.0",
+          "CC BY-NC-SA 4.0",
+          "Apache-2.0",
+          "CC BY 4.0 / CC BY 3.0"
+        ],
+        "contains_nc_sa": true,
+        "attribution_summary": "VedaWeb (zurich) [Rigveda - University of Zurich (VedaWeb edition 2020, 2023, 2024), CC BY 4.0]; VedaWeb (eichler) [Ṛgveda-Saṁhitā (VedaWeb edition 2020, 2023, 2024), CC BY-NC-SA 4.0]; VedaWeb (padapatha) [Ṛgvedasaṃhitā, Padapāṭha (VedaWeb edition 2020), CC BY-NC-SA 4.0]; WSC2023 Digital Rig Vedic Index (Anukramaṇī) [WSC 2023 Computational Sanskrit & Digital Humanities, Apache-2.0]; VedaWeb (grassmann) [Rig-Veda (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (geldner) [Der Rig-Veda, Part 1-3: Aus dem Sanskrit ins Deutsche Übersetzt und mit einem laufenden Kommentar versehen von Karl Friedrich Geldner (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (griffith) [The Hymns of the Rigveda — Translated with a popular commentary by (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (elizarenkova) [Rigveda : Ṛgvēdasaṃhitā (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Digital Corpus of Sanskrit (DCS) — Ṛgveda CoNLL-U [OliverHellwig/sanskrit (dcs/data/conllu/files/Ṛgveda) + sanskrit-texts/rigveda (LREC 2018), CC BY 4.0 / CC BY 3.0]"
+      }
+    },
+    {
+      "query_id": "dev_fac_03",
+      "split": "dev",
+      "language": "devanagari",
+      "category": "factual",
+      "query": "स्वर्भानु असुर के द्वारा सूर्य को अन्धकार (तम) से आच्छादित किए जाने का वर्णन किस ऋग्वेद मन्त्र में मिलता है?",
+      "expected_references": [
+        "RV 5.40.5"
+      ],
+      "should_abstain": false,
+      "notes": "",
+      "verification": {
+        "curated_label": "manual_corpus_verified",
+        "verified_against_corpus": true,
+        "verification_method": "Read-only SQLite text/lemma query for स्वर्भानु / svarbhānu across mantras and morphology_tokens",
+        "evidence_summary": "Verified RV 5.40.5 Devanagari ('यत्त्वा सूर्य स्वर्भानुस्तमसाविध्यदासुरः') describes Svarbhanu piercing Surya with darkness.",
+        "negative_check_terms": [],
+        "verified_source_ids": [
+          "vedaweb_zurich",
+          "vedaweb_eichler",
+          "vedaweb_padapatha",
+          "wsc2023_anukramani",
+          "vedaweb_grassmann",
+          "wilson_archive",
+          "vedaweb_geldner",
+          "vedaweb_griffith",
+          "vedaweb_elizarenkova",
+          "dcs_conllu"
+        ],
+        "source_license_names": [
+          "CC BY 4.0",
+          "CC BY-NC-SA 4.0",
+          "Apache-2.0",
+          "Public Domain",
+          "CC BY 4.0 / CC BY 3.0"
+        ],
+        "contains_nc_sa": true,
+        "attribution_summary": "VedaWeb (zurich) [Rigveda - University of Zurich (VedaWeb edition 2020, 2023, 2024), CC BY 4.0]; VedaWeb (eichler) [Ṛgveda-Saṁhitā (VedaWeb edition 2020, 2023, 2024), CC BY-NC-SA 4.0]; VedaWeb (padapatha) [Ṛgvedasaṃhitā, Padapāṭha (VedaWeb edition 2020), CC BY-NC-SA 4.0]; WSC2023 Digital Rig Vedic Index (Anukramaṇī) [WSC 2023 Computational Sanskrit & Digital Humanities, Apache-2.0]; VedaWeb (grassmann) [Rig-Veda (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Rig-Veda-Sanhitā (H.H. Wilson Public-Domain Scans) [Trübner & Co. / Wm. H. Allen / Ashtekar Poona 1854–1888 (Vols. 1–6), Public Domain]; VedaWeb (geldner) [Der Rig-Veda, Part 1-3: Aus dem Sanskrit ins Deutsche Übersetzt und mit einem laufenden Kommentar versehen von Karl Friedrich Geldner (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (griffith) [The Hymns of the Rigveda — Translated with a popular commentary by (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (elizarenkova) [Rigveda : Ṛgvēdasaṃhitā (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Digital Corpus of Sanskrit (DCS) — Ṛgveda CoNLL-U [OliverHellwig/sanskrit (dcs/data/conllu/files/Ṛgveda) + sanskrit-texts/rigveda (LREC 2018), CC BY 4.0 / CC BY 3.0]"
+      }
+    },
+    {
+      "query_id": "dev_fac_04",
+      "split": "dev",
+      "language": "iast",
+      "category": "factual",
+      "query": "Which mantra states that satya supports the earth (satyenottabhitā bhūmiḥ) and ṛta sustains the Ādityas while soma rests in heaven?",
+      "expected_references": [
+        "RV 10.85.1"
+      ],
+      "should_abstain": false,
+      "notes": "",
+      "verification": {
+        "curated_label": "manual_corpus_verified",
+        "verified_against_corpus": true,
+        "verification_method": "Read-only SQLite lookup on RV 10.85.1 original_iast & Griffith translation",
+        "evidence_summary": "Verified RV 10.85.1 IAST ('satyenottabhitā bhūmiḥ sūryeṇottabhitā dyauḥ ṛtenādityās tiṣṭhanti divi somo adhi śritaḥ').",
+        "negative_check_terms": [],
+        "verified_source_ids": [
+          "vedaweb_zurich",
+          "vedaweb_eichler",
+          "vedaweb_padapatha",
+          "wsc2023_anukramani",
+          "vedaweb_grassmann",
+          "vedaweb_geldner",
+          "vedaweb_griffith",
+          "vedaweb_elizarenkova",
+          "dcs_conllu"
+        ],
+        "source_license_names": [
+          "CC BY 4.0",
+          "CC BY-NC-SA 4.0",
+          "Apache-2.0",
+          "CC BY 4.0 / CC BY 3.0"
+        ],
+        "contains_nc_sa": true,
+        "attribution_summary": "VedaWeb (zurich) [Rigveda - University of Zurich (VedaWeb edition 2020, 2023, 2024), CC BY 4.0]; VedaWeb (eichler) [Ṛgveda-Saṁhitā (VedaWeb edition 2020, 2023, 2024), CC BY-NC-SA 4.0]; VedaWeb (padapatha) [Ṛgvedasaṃhitā, Padapāṭha (VedaWeb edition 2020), CC BY-NC-SA 4.0]; WSC2023 Digital Rig Vedic Index (Anukramaṇī) [WSC 2023 Computational Sanskrit & Digital Humanities, Apache-2.0]; VedaWeb (grassmann) [Rig-Veda (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (geldner) [Der Rig-Veda, Part 1-3: Aus dem Sanskrit ins Deutsche Übersetzt und mit einem laufenden Kommentar versehen von Karl Friedrich Geldner (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (griffith) [The Hymns of the Rigveda — Translated with a popular commentary by (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (elizarenkova) [Rigveda : Ṛgvēdasaṃhitā (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Digital Corpus of Sanskrit (DCS) — Ṛgveda CoNLL-U [OliverHellwig/sanskrit (dcs/data/conllu/files/Ṛgveda) + sanskrit-texts/rigveda (LREC 2018), CC BY 4.0 / CC BY 3.0]"
+      }
+    },
+    {
+      "query_id": "dev_fac_05",
+      "split": "dev",
+      "language": "sanskrit_oriented",
+      "category": "factual",
+      "query": "Which Rigveda mantra contains the philosophical dictum ekam sad vipra bahudha vadanti identifying Indra Mitra Varuna Agni Yama and Matarisvan?",
+      "expected_references": [
+        "RV 1.164.46"
+      ],
+      "should_abstain": false,
+      "notes": "",
+      "verification": {
+        "curated_label": "manual_corpus_verified",
+        "verified_against_corpus": true,
+        "verification_method": "Read-only SQLite lookup on RV 1.164.46 normalized IAST and DCS lemmas",
+        "evidence_summary": "Verified RV 1.164.46 ('ekaṃ sad viprā bahudhā vadanti agniṃ yamaṃ mātariśvānam āhuḥ').",
+        "negative_check_terms": [],
+        "verified_source_ids": [
+          "vedaweb_zurich",
+          "vedaweb_eichler",
+          "vedaweb_padapatha",
+          "wsc2023_anukramani",
+          "vedaweb_grassmann",
+          "wilson_archive",
+          "vedaweb_geldner",
+          "vedaweb_griffith",
+          "vedaweb_elizarenkova",
+          "dcs_conllu"
+        ],
+        "source_license_names": [
+          "CC BY 4.0",
+          "CC BY-NC-SA 4.0",
+          "Apache-2.0",
+          "Public Domain",
+          "CC BY 4.0 / CC BY 3.0"
+        ],
+        "contains_nc_sa": true,
+        "attribution_summary": "VedaWeb (zurich) [Rigveda - University of Zurich (VedaWeb edition 2020, 2023, 2024), CC BY 4.0]; VedaWeb (eichler) [Ṛgveda-Saṁhitā (VedaWeb edition 2020, 2023, 2024), CC BY-NC-SA 4.0]; VedaWeb (padapatha) [Ṛgvedasaṃhitā, Padapāṭha (VedaWeb edition 2020), CC BY-NC-SA 4.0]; WSC2023 Digital Rig Vedic Index (Anukramaṇī) [WSC 2023 Computational Sanskrit & Digital Humanities, Apache-2.0]; VedaWeb (grassmann) [Rig-Veda (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Rig-Veda-Sanhitā (H.H. Wilson Public-Domain Scans) [Trübner & Co. / Wm. H. Allen / Ashtekar Poona 1854–1888 (Vols. 1–6), Public Domain]; VedaWeb (geldner) [Der Rig-Veda, Part 1-3: Aus dem Sanskrit ins Deutsche Übersetzt und mit einem laufenden Kommentar versehen von Karl Friedrich Geldner (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (griffith) [The Hymns of the Rigveda — Translated with a popular commentary by (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (elizarenkova) [Rigveda : Ṛgvēdasaṃhitā (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Digital Corpus of Sanskrit (DCS) — Ṛgveda CoNLL-U [OliverHellwig/sanskrit (dcs/data/conllu/files/Ṛgveda) + sanskrit-texts/rigveda (LREC 2018), CC BY 4.0 / CC BY 3.0]"
+      }
+    },
+    {
+      "query_id": "dev_fac_06",
+      "split": "dev",
+      "language": "sanskrit_oriented",
+      "category": "factual",
+      "query": "In which mantra is vak measured out in four pada divisions (catvari vak parimita padani) where humans speak only the fourth turiya division?",
+      "expected_references": [
+        "RV 1.164.45"
+      ],
+      "should_abstain": false,
+      "notes": "",
+      "verification": {
+        "curated_label": "manual_corpus_verified",
+        "verified_against_corpus": true,
+        "verification_method": "Read-only SQLite lookup on RV 1.164.45 normalized IAST and Griffith translation",
+        "evidence_summary": "Verified RV 1.164.45 ('catvāri vāk parimitā padāni... turīyaṃ vāco manuṣyā vadanti').",
+        "negative_check_terms": [],
+        "verified_source_ids": [
+          "vedaweb_zurich",
+          "vedaweb_eichler",
+          "vedaweb_padapatha",
+          "wsc2023_anukramani",
+          "vedaweb_grassmann",
+          "wilson_archive",
+          "vedaweb_geldner",
+          "vedaweb_griffith",
+          "vedaweb_elizarenkova",
+          "dcs_conllu"
+        ],
+        "source_license_names": [
+          "CC BY 4.0",
+          "CC BY-NC-SA 4.0",
+          "Apache-2.0",
+          "Public Domain",
+          "CC BY 4.0 / CC BY 3.0"
+        ],
+        "contains_nc_sa": true,
+        "attribution_summary": "VedaWeb (zurich) [Rigveda - University of Zurich (VedaWeb edition 2020, 2023, 2024), CC BY 4.0]; VedaWeb (eichler) [Ṛgveda-Saṁhitā (VedaWeb edition 2020, 2023, 2024), CC BY-NC-SA 4.0]; VedaWeb (padapatha) [Ṛgvedasaṃhitā, Padapāṭha (VedaWeb edition 2020), CC BY-NC-SA 4.0]; WSC2023 Digital Rig Vedic Index (Anukramaṇī) [WSC 2023 Computational Sanskrit & Digital Humanities, Apache-2.0]; VedaWeb (grassmann) [Rig-Veda (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Rig-Veda-Sanhitā (H.H. Wilson Public-Domain Scans) [Trübner & Co. / Wm. H. Allen / Ashtekar Poona 1854–1888 (Vols. 1–6), Public Domain]; VedaWeb (geldner) [Der Rig-Veda, Part 1-3: Aus dem Sanskrit ins Deutsche Übersetzt und mit einem laufenden Kommentar versehen von Karl Friedrich Geldner (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (griffith) [The Hymns of the Rigveda — Translated with a popular commentary by (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (elizarenkova) [Rigveda : Ṛgvēdasaṃhitā (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Digital Corpus of Sanskrit (DCS) — Ṛgveda CoNLL-U [OliverHellwig/sanskrit (dcs/data/conllu/files/Ṛgveda) + sanskrit-texts/rigveda (LREC 2018), CC BY 4.0 / CC BY 3.0]"
+      }
+    },
+    {
+      "query_id": "dev_dei_01",
+      "split": "dev",
+      "language": "english",
+      "category": "deity",
+      "query": "Which mantra in the Rigveda is uniquely assigned the deity agriculture (krsih), advising the gambler to cultivate corn-land instead of playing with dice?",
+      "expected_references": [
+        "RV 10.34.13"
+      ],
+      "should_abstain": false,
+      "notes": "",
+      "verification": {
+        "curated_label": "manual_corpus_verified",
+        "verified_against_corpus": true,
+        "verification_method": "KG Devata node query for 'kṛṣiḥ' + SQLite devata_json exact match",
+        "evidence_summary": "Verified in KG & SQLite that RV 10.34.13 is the sole mantra with devata ['kṛṣiḥ'] ('akṣair mā dīvyaḥ kṛṣim it kṛṣasva').",
+        "negative_check_terms": [],
+        "verified_source_ids": [
+          "vedaweb_zurich",
+          "vedaweb_eichler",
+          "vedaweb_padapatha",
+          "wsc2023_anukramani",
+          "vedaweb_macdonell",
+          "vedaweb_grassmann",
+          "wilson_archive",
+          "vedaweb_geldner",
+          "vedaweb_griffith",
+          "vedaweb_elizarenkova",
+          "dcs_conllu"
+        ],
+        "source_license_names": [
+          "CC BY 4.0",
+          "CC BY-NC-SA 4.0",
+          "Apache-2.0",
+          "Public Domain",
+          "CC BY 4.0 / CC BY 3.0"
+        ],
+        "contains_nc_sa": true,
+        "attribution_summary": "VedaWeb (zurich) [Rigveda - University of Zurich (VedaWeb edition 2020, 2023, 2024), CC BY 4.0]; VedaWeb (eichler) [Ṛgveda-Saṁhitā (VedaWeb edition 2020, 2023, 2024), CC BY-NC-SA 4.0]; VedaWeb (padapatha) [Ṛgvedasaṃhitā, Padapāṭha (VedaWeb edition 2020), CC BY-NC-SA 4.0]; WSC2023 Digital Rig Vedic Index (Anukramaṇī) [WSC 2023 Computational Sanskrit & Digital Humanities, Apache-2.0]; VedaWeb (macdonell) [Hymns from the Rigveda — Selected and Metrically Translated (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (grassmann) [Rig-Veda (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Rig-Veda-Sanhitā (H.H. Wilson Public-Domain Scans) [Trübner & Co. / Wm. H. Allen / Ashtekar Poona 1854–1888 (Vols. 1–6), Public Domain]; VedaWeb (geldner) [Der Rig-Veda, Part 1-3: Aus dem Sanskrit ins Deutsche Übersetzt und mit einem laufenden Kommentar versehen von Karl Friedrich Geldner (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (griffith) [The Hymns of the Rigveda — Translated with a popular commentary by (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (elizarenkova) [Rigveda : Ṛgvēdasaṃhitā (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Digital Corpus of Sanskrit (DCS) — Ṛgveda CoNLL-U [OliverHellwig/sanskrit (dcs/data/conllu/files/Ṛgveda) + sanskrit-texts/rigveda (LREC 2018), CC BY 4.0 / CC BY 3.0]"
+      }
+    },
+    {
+      "query_id": "dev_dei_02",
+      "split": "dev",
+      "language": "devanagari",
+      "category": "deity",
+      "query": "युद्धकवच (वर्म देवता) की स्तुति वाला ऋग्वेद का एकमात्र मन्त्र कौन सा है?",
+      "expected_references": [
+        "RV 6.75.1"
+      ],
+      "should_abstain": false,
+      "notes": "",
+      "verification": {
+        "curated_label": "manual_corpus_verified",
+        "verified_against_corpus": true,
+        "verification_method": "KG Devata node query for 'varma' + SQLite devata_json exact match",
+        "evidence_summary": "Verified in KG & SQLite that RV 6.75.1 is the sole Rigveda mantra with devata ['varma'].",
+        "negative_check_terms": [],
+        "verified_source_ids": [
+          "vedaweb_zurich",
+          "vedaweb_eichler",
+          "vedaweb_padapatha",
+          "wsc2023_anukramani",
+          "vedaweb_grassmann",
+          "wilson_archive",
+          "vedaweb_geldner",
+          "vedaweb_griffith",
+          "vedaweb_elizarenkova",
+          "dcs_conllu"
+        ],
+        "source_license_names": [
+          "CC BY 4.0",
+          "CC BY-NC-SA 4.0",
+          "Apache-2.0",
+          "Public Domain",
+          "CC BY 4.0 / CC BY 3.0"
+        ],
+        "contains_nc_sa": true,
+        "attribution_summary": "VedaWeb (zurich) [Rigveda - University of Zurich (VedaWeb edition 2020, 2023, 2024), CC BY 4.0]; VedaWeb (eichler) [Ṛgveda-Saṁhitā (VedaWeb edition 2020, 2023, 2024), CC BY-NC-SA 4.0]; VedaWeb (padapatha) [Ṛgvedasaṃhitā, Padapāṭha (VedaWeb edition 2020), CC BY-NC-SA 4.0]; WSC2023 Digital Rig Vedic Index (Anukramaṇī) [WSC 2023 Computational Sanskrit & Digital Humanities, Apache-2.0]; VedaWeb (grassmann) [Rig-Veda (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Rig-Veda-Sanhitā (H.H. Wilson Public-Domain Scans) [Trübner & Co. / Wm. H. Allen / Ashtekar Poona 1854–1888 (Vols. 1–6), Public Domain]; VedaWeb (geldner) [Der Rig-Veda, Part 1-3: Aus dem Sanskrit ins Deutsche Übersetzt und mit einem laufenden Kommentar versehen von Karl Friedrich Geldner (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (griffith) [The Hymns of the Rigveda — Translated with a popular commentary by (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (elizarenkova) [Rigveda : Ṛgvēdasaṃhitā (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Digital Corpus of Sanskrit (DCS) — Ṛgveda CoNLL-U [OliverHellwig/sanskrit (dcs/data/conllu/files/Ṛgveda) + sanskrit-texts/rigveda (LREC 2018), CC BY 4.0 / CC BY 3.0]"
+      }
+    },
+    {
+      "query_id": "dev_dei_03",
+      "split": "dev",
+      "language": "iast",
+      "category": "deity",
+      "query": "In the Tryambaka hymn to Rudra, which mantra invokes tryambakaṃ yajāmahe sugandhiṃ puṣṭivardhanam for release from death?",
+      "expected_references": [
+        "RV 7.59.12"
+      ],
+      "should_abstain": false,
+      "notes": "",
+      "verification": {
+        "curated_label": "manual_corpus_verified",
+        "verified_against_corpus": true,
+        "verification_method": "SQLite IAST + devata 'rudraḥ' query across mantras",
+        "evidence_summary": "Verified RV 7.59.12 has devata ['rudraḥ'] and IAST 'tryàmbakaṃ yajāmahe sugándhim puṣṭivárdhanam'.",
+        "negative_check_terms": [],
+        "verified_source_ids": [
+          "vedaweb_zurich",
+          "vedaweb_eichler",
+          "vedaweb_padapatha",
+          "wsc2023_anukramani",
+          "vedaweb_mueller",
+          "vedaweb_grassmann",
+          "wilson_archive",
+          "vedaweb_geldner",
+          "vedaweb_renou",
+          "vedaweb_griffith",
+          "vedaweb_elizarenkova",
+          "dcs_conllu"
+        ],
+        "source_license_names": [
+          "CC BY 4.0",
+          "CC BY-NC-SA 4.0",
+          "Apache-2.0",
+          "Public Domain",
+          "CC BY 4.0 / CC BY 3.0"
+        ],
+        "contains_nc_sa": true,
+        "attribution_summary": "VedaWeb (zurich) [Rigveda - University of Zurich (VedaWeb edition 2020, 2023, 2024), CC BY 4.0]; VedaWeb (eichler) [Ṛgveda-Saṁhitā (VedaWeb edition 2020, 2023, 2024), CC BY-NC-SA 4.0]; VedaWeb (padapatha) [Ṛgvedasaṃhitā, Padapāṭha (VedaWeb edition 2020), CC BY-NC-SA 4.0]; WSC2023 Digital Rig Vedic Index (Anukramaṇī) [WSC 2023 Computational Sanskrit & Digital Humanities, Apache-2.0]; VedaWeb (mueller) [Vedic Hymns — Part 1. Hymns to the Maruts, Rudra, Vâyu and Vâta. (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (grassmann) [Rig-Veda (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Rig-Veda-Sanhitā (H.H. Wilson Public-Domain Scans) [Trübner & Co. / Wm. H. Allen / Ashtekar Poona 1854–1888 (Vols. 1–6), Public Domain]; VedaWeb (geldner) [Der Rig-Veda, Part 1-3: Aus dem Sanskrit ins Deutsche Übersetzt und mit einem laufenden Kommentar versehen von Karl Friedrich Geldner (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (renou) [Études védiques et pāṇinéennes (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (griffith) [The Hymns of the Rigveda — Translated with a popular commentary by (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (elizarenkova) [Rigveda : Ṛgvēdasaṃhitā (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Digital Corpus of Sanskrit (DCS) — Ṛgveda CoNLL-U [OliverHellwig/sanskrit (dcs/data/conllu/files/Ṛgveda) + sanskrit-texts/rigveda (LREC 2018), CC BY 4.0 / CC BY 3.0]"
+      }
+    },
+    {
+      "query_id": "dev_dei_04",
+      "split": "dev",
+      "language": "iast",
+      "category": "deity",
+      "query": "In Sūryā's bridal hymn, which mantra opens the vivāvahamantrāḥ devatā group urging Sūryā to mount the kiṃśuka and śalmali chariot?",
+      "expected_references": [
+        "RV 10.85.20"
+      ],
+      "should_abstain": false,
+      "notes": "",
+      "verification": {
+        "curated_label": "manual_corpus_verified",
+        "verified_against_corpus": true,
+        "verification_method": "SQLite lookup for RV 10.85.20 devata=['vivāvahamantrāḥ'] + sukta text",
+        "evidence_summary": "Verified RV 10.85.20 starts the vivāvahamantrāḥ group (10.85.20-31) naming sukiṃśuka and śalmali.",
+        "negative_check_terms": [],
+        "verified_source_ids": [
+          "vedaweb_zurich",
+          "vedaweb_eichler",
+          "vedaweb_padapatha",
+          "wsc2023_anukramani",
+          "vedaweb_grassmann",
+          "wilson_archive",
+          "vedaweb_geldner",
+          "vedaweb_griffith",
+          "vedaweb_elizarenkova",
+          "dcs_conllu"
+        ],
+        "source_license_names": [
+          "CC BY 4.0",
+          "CC BY-NC-SA 4.0",
+          "Apache-2.0",
+          "Public Domain",
+          "CC BY 4.0 / CC BY 3.0"
+        ],
+        "contains_nc_sa": true,
+        "attribution_summary": "VedaWeb (zurich) [Rigveda - University of Zurich (VedaWeb edition 2020, 2023, 2024), CC BY 4.0]; VedaWeb (eichler) [Ṛgveda-Saṁhitā (VedaWeb edition 2020, 2023, 2024), CC BY-NC-SA 4.0]; VedaWeb (padapatha) [Ṛgvedasaṃhitā, Padapāṭha (VedaWeb edition 2020), CC BY-NC-SA 4.0]; WSC2023 Digital Rig Vedic Index (Anukramaṇī) [WSC 2023 Computational Sanskrit & Digital Humanities, Apache-2.0]; VedaWeb (grassmann) [Rig-Veda (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Rig-Veda-Sanhitā (H.H. Wilson Public-Domain Scans) [Trübner & Co. / Wm. H. Allen / Ashtekar Poona 1854–1888 (Vols. 1–6), Public Domain]; VedaWeb (geldner) [Der Rig-Veda, Part 1-3: Aus dem Sanskrit ins Deutsche Übersetzt und mit einem laufenden Kommentar versehen von Karl Friedrich Geldner (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (griffith) [The Hymns of the Rigveda — Translated with a popular commentary by (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (elizarenkova) [Rigveda : Ṛgvēdasaṃhitā (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Digital Corpus of Sanskrit (DCS) — Ṛgveda CoNLL-U [OliverHellwig/sanskrit (dcs/data/conllu/files/Ṛgveda) + sanskrit-texts/rigveda (LREC 2018), CC BY 4.0 / CC BY 3.0]"
+      }
+    },
+    {
+      "query_id": "dev_dei_05",
+      "split": "dev",
+      "language": "sanskrit_oriented",
+      "category": "deity",
+      "query": "Which mantra addressed to devata brahmanaspati opens gananam tva ganapatim havamahe kavi kavinam?",
+      "expected_references": [
+        "RV 2.23.1"
+      ],
+      "should_abstain": false,
+      "notes": "",
+      "verification": {
+        "curated_label": "manual_corpus_verified",
+        "verified_against_corpus": true,
+        "verification_method": "SQLite lookup for devata 'brahmaṇaspatiḥ' + mantra text on RV 2.23.1",
+        "evidence_summary": "Verified RV 2.23.1 has devata ['brahmaṇaspatiḥ'] and text 'gaṇānāṃ tvā gaṇapatiṃ havāmahe'.",
+        "negative_check_terms": [],
+        "verified_source_ids": [
+          "vedaweb_zurich",
+          "vedaweb_eichler",
+          "vedaweb_padapatha",
+          "wsc2023_anukramani",
+          "vedaweb_grassmann",
+          "wilson_archive",
+          "vedaweb_geldner",
+          "vedaweb_renou",
+          "vedaweb_griffith",
+          "vedaweb_elizarenkova",
+          "dcs_conllu"
+        ],
+        "source_license_names": [
+          "CC BY 4.0",
+          "CC BY-NC-SA 4.0",
+          "Apache-2.0",
+          "Public Domain",
+          "CC BY 4.0 / CC BY 3.0"
+        ],
+        "contains_nc_sa": true,
+        "attribution_summary": "VedaWeb (zurich) [Rigveda - University of Zurich (VedaWeb edition 2020, 2023, 2024), CC BY 4.0]; VedaWeb (eichler) [Ṛgveda-Saṁhitā (VedaWeb edition 2020, 2023, 2024), CC BY-NC-SA 4.0]; VedaWeb (padapatha) [Ṛgvedasaṃhitā, Padapāṭha (VedaWeb edition 2020), CC BY-NC-SA 4.0]; WSC2023 Digital Rig Vedic Index (Anukramaṇī) [WSC 2023 Computational Sanskrit & Digital Humanities, Apache-2.0]; VedaWeb (grassmann) [Rig-Veda (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Rig-Veda-Sanhitā (H.H. Wilson Public-Domain Scans) [Trübner & Co. / Wm. H. Allen / Ashtekar Poona 1854–1888 (Vols. 1–6), Public Domain]; VedaWeb (geldner) [Der Rig-Veda, Part 1-3: Aus dem Sanskrit ins Deutsche Übersetzt und mit einem laufenden Kommentar versehen von Karl Friedrich Geldner (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (renou) [Études védiques et pāṇinéennes (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (griffith) [The Hymns of the Rigveda — Translated with a popular commentary by (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (elizarenkova) [Rigveda : Ṛgvēdasaṃhitā (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Digital Corpus of Sanskrit (DCS) — Ṛgveda CoNLL-U [OliverHellwig/sanskrit (dcs/data/conllu/files/Ṛgveda) + sanskrit-texts/rigveda (LREC 2018), CC BY 4.0 / CC BY 3.0]"
+      }
+    },
+    {
+      "query_id": "dev_ris_01",
+      "split": "dev",
+      "language": "english",
+      "category": "rishi",
+      "query": "Which two Rigveda mantras are attributed by the Anukramani exclusively to the woman seer Lopamudra?",
+      "expected_references": [
+        "RV 1.179.1",
+        "RV 1.179.2"
+      ],
+      "should_abstain": false,
+      "notes": "",
+      "verification": {
+        "curated_label": "manual_corpus_verified",
+        "verified_against_corpus": true,
+        "verification_method": "KG Rishi node query for 'lopāmudrā' + SQLite rishi_json exact count check",
+        "evidence_summary": "Verified complete set of 2 mantras (RV 1.179.1, RV 1.179.2) composed by Rishi lopāmudrā.",
+        "negative_check_terms": [],
+        "verified_source_ids": [
+          "vedaweb_zurich",
+          "vedaweb_eichler",
+          "vedaweb_padapatha",
+          "wsc2023_anukramani",
+          "vedaweb_grassmann",
+          "wilson_archive",
+          "vedaweb_geldner",
+          "vedaweb_griffith",
+          "vedaweb_elizarenkova",
+          "dcs_conllu"
+        ],
+        "source_license_names": [
+          "CC BY 4.0",
+          "CC BY-NC-SA 4.0",
+          "Apache-2.0",
+          "Public Domain",
+          "CC BY 4.0 / CC BY 3.0"
+        ],
+        "contains_nc_sa": true,
+        "attribution_summary": "VedaWeb (zurich) [Rigveda - University of Zurich (VedaWeb edition 2020, 2023, 2024), CC BY 4.0]; VedaWeb (eichler) [Ṛgveda-Saṁhitā (VedaWeb edition 2020, 2023, 2024), CC BY-NC-SA 4.0]; VedaWeb (padapatha) [Ṛgvedasaṃhitā, Padapāṭha (VedaWeb edition 2020), CC BY-NC-SA 4.0]; WSC2023 Digital Rig Vedic Index (Anukramaṇī) [WSC 2023 Computational Sanskrit & Digital Humanities, Apache-2.0]; VedaWeb (grassmann) [Rig-Veda (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Rig-Veda-Sanhitā (H.H. Wilson Public-Domain Scans) [Trübner & Co. / Wm. H. Allen / Ashtekar Poona 1854–1888 (Vols. 1–6), Public Domain]; VedaWeb (geldner) [Der Rig-Veda, Part 1-3: Aus dem Sanskrit ins Deutsche Übersetzt und mit einem laufenden Kommentar versehen von Karl Friedrich Geldner (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (griffith) [The Hymns of the Rigveda — Translated with a popular commentary by (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (elizarenkova) [Rigveda : Ṛgvēdasaṃhitā (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Digital Corpus of Sanskrit (DCS) — Ṛgveda CoNLL-U [OliverHellwig/sanskrit (dcs/data/conllu/files/Ṛgveda) + sanskrit-texts/rigveda (LREC 2018), CC BY 4.0 / CC BY 3.0]"
+      }
+    },
+    {
+      "query_id": "dev_ris_02",
+      "split": "dev",
+      "language": "devanagari",
+      "category": "rishi",
+      "query": "आङ्गिरस संवनन ऋषि द्वारा दृष्ट ऋग्वेद के समग्र चार मन्त्र कौन से हैं?",
+      "expected_references": [
+        "RV 10.191.1",
+        "RV 10.191.2",
+        "RV 10.191.3",
+        "RV 10.191.4"
+      ],
+      "should_abstain": false,
+      "notes": "",
+      "verification": {
+        "curated_label": "manual_corpus_verified",
+        "verified_against_corpus": true,
+        "verification_method": "KG Rishi node query for 'āṅgirasaḥ saṁvananaḥ' + SQLite rishi_json check",
+        "evidence_summary": "Verified complete set of 4 mantras (RV 10.191.1-4) attributed to Rishi āṅgirasaḥ saṁvananaḥ.",
+        "negative_check_terms": [],
+        "verified_source_ids": [
+          "vedaweb_zurich",
+          "vedaweb_eichler",
+          "vedaweb_padapatha",
+          "wsc2023_anukramani",
+          "vedaweb_grassmann",
+          "vedaweb_geldner",
+          "vedaweb_griffith",
+          "vedaweb_elizarenkova",
+          "dcs_conllu"
+        ],
+        "source_license_names": [
+          "CC BY 4.0",
+          "CC BY-NC-SA 4.0",
+          "Apache-2.0",
+          "CC BY 4.0 / CC BY 3.0"
+        ],
+        "contains_nc_sa": true,
+        "attribution_summary": "VedaWeb (zurich) [Rigveda - University of Zurich (VedaWeb edition 2020, 2023, 2024), CC BY 4.0]; VedaWeb (eichler) [Ṛgveda-Saṁhitā (VedaWeb edition 2020, 2023, 2024), CC BY-NC-SA 4.0]; VedaWeb (padapatha) [Ṛgvedasaṃhitā, Padapāṭha (VedaWeb edition 2020), CC BY-NC-SA 4.0]; WSC2023 Digital Rig Vedic Index (Anukramaṇī) [WSC 2023 Computational Sanskrit & Digital Humanities, Apache-2.0]; VedaWeb (grassmann) [Rig-Veda (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (geldner) [Der Rig-Veda, Part 1-3: Aus dem Sanskrit ins Deutsche Übersetzt und mit einem laufenden Kommentar versehen von Karl Friedrich Geldner (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (griffith) [The Hymns of the Rigveda — Translated with a popular commentary by (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (elizarenkova) [Rigveda : Ṛgvēdasaṃhitā (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Digital Corpus of Sanskrit (DCS) — Ṛgveda CoNLL-U [OliverHellwig/sanskrit (dcs/data/conllu/files/Ṛgveda) + sanskrit-texts/rigveda (LREC 2018), CC BY 4.0 / CC BY 3.0]"
+      }
+    },
+    {
+      "query_id": "dev_ris_03",
+      "split": "dev",
+      "language": "iast",
+      "category": "rishi",
+      "query": "Which seven mantras of Rigveda Mandala 10 were seen by Rishi parameṣṭhī prajāpatiḥ?",
+      "expected_references": [
+        "RV 10.129.1",
+        "RV 10.129.2",
+        "RV 10.129.3",
+        "RV 10.129.4",
+        "RV 10.129.5",
+        "RV 10.129.6",
+        "RV 10.129.7"
+      ],
+      "should_abstain": false,
+      "notes": "",
+      "verification": {
+        "curated_label": "manual_corpus_verified",
+        "verified_against_corpus": true,
+        "verification_method": "KG Rishi node query for 'parameṣṭhī prajāpatiḥ' + SQLite rishi_json check",
+        "evidence_summary": "Verified complete set of 7 mantras (RV 10.129.1-7) attributed to Rishi parameṣṭhī prajāpatiḥ.",
+        "negative_check_terms": [],
+        "verified_source_ids": [
+          "vedaweb_zurich",
+          "vedaweb_eichler",
+          "vedaweb_padapatha",
+          "wsc2023_anukramani",
+          "vedaweb_macdonell",
+          "vedaweb_grassmann",
+          "vedaweb_geldner",
+          "vedaweb_griffith",
+          "vedaweb_elizarenkova",
+          "wilson_archive",
+          "dcs_conllu"
+        ],
+        "source_license_names": [
+          "CC BY 4.0",
+          "CC BY-NC-SA 4.0",
+          "Apache-2.0",
+          "Public Domain",
+          "CC BY 4.0 / CC BY 3.0"
+        ],
+        "contains_nc_sa": true,
+        "attribution_summary": "VedaWeb (zurich) [Rigveda - University of Zurich (VedaWeb edition 2020, 2023, 2024), CC BY 4.0]; VedaWeb (eichler) [Ṛgveda-Saṁhitā (VedaWeb edition 2020, 2023, 2024), CC BY-NC-SA 4.0]; VedaWeb (padapatha) [Ṛgvedasaṃhitā, Padapāṭha (VedaWeb edition 2020), CC BY-NC-SA 4.0]; WSC2023 Digital Rig Vedic Index (Anukramaṇī) [WSC 2023 Computational Sanskrit & Digital Humanities, Apache-2.0]; VedaWeb (macdonell) [Hymns from the Rigveda — Selected and Metrically Translated (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (grassmann) [Rig-Veda (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (geldner) [Der Rig-Veda, Part 1-3: Aus dem Sanskrit ins Deutsche Übersetzt und mit einem laufenden Kommentar versehen von Karl Friedrich Geldner (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (griffith) [The Hymns of the Rigveda — Translated with a popular commentary by (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (elizarenkova) [Rigveda : Ṛgvēdasaṃhitā (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Rig-Veda-Sanhitā (H.H. Wilson Public-Domain Scans) [Trübner & Co. / Wm. H. Allen / Ashtekar Poona 1854–1888 (Vols. 1–6), Public Domain]; Digital Corpus of Sanskrit (DCS) — Ṛgveda CoNLL-U [OliverHellwig/sanskrit (dcs/data/conllu/files/Ṛgveda) + sanskrit-texts/rigveda (LREC 2018), CC BY 4.0 / CC BY 3.0]"
+      }
+    },
+    {
+      "query_id": "dev_ris_04",
+      "split": "dev",
+      "language": "sanskrit_oriented",
+      "category": "rishi",
+      "query": "Which eight Rigveda mantras have rishi ambhrni vak?",
+      "expected_references": [
+        "RV 10.125.1",
+        "RV 10.125.2",
+        "RV 10.125.3",
+        "RV 10.125.4",
+        "RV 10.125.5",
+        "RV 10.125.6",
+        "RV 10.125.7",
+        "RV 10.125.8"
+      ],
+      "should_abstain": false,
+      "notes": "",
+      "verification": {
+        "curated_label": "manual_corpus_verified",
+        "verified_against_corpus": true,
+        "verification_method": "KG Rishi node query for 'āmbhṛṇī vāk' + SQLite rishi_json check",
+        "evidence_summary": "Verified complete set of 8 mantras (RV 10.125.1-8) attributed to Rishi āmbhṛṇī vāk.",
+        "negative_check_terms": [],
+        "verified_source_ids": [
+          "vedaweb_zurich",
+          "vedaweb_eichler",
+          "vedaweb_padapatha",
+          "wsc2023_anukramani",
+          "vedaweb_grassmann",
+          "vedaweb_geldner",
+          "vedaweb_griffith",
+          "vedaweb_elizarenkova",
+          "wilson_archive",
+          "dcs_conllu"
+        ],
+        "source_license_names": [
+          "CC BY 4.0",
+          "CC BY-NC-SA 4.0",
+          "Apache-2.0",
+          "Public Domain",
+          "CC BY 4.0 / CC BY 3.0"
+        ],
+        "contains_nc_sa": true,
+        "attribution_summary": "VedaWeb (zurich) [Rigveda - University of Zurich (VedaWeb edition 2020, 2023, 2024), CC BY 4.0]; VedaWeb (eichler) [Ṛgveda-Saṁhitā (VedaWeb edition 2020, 2023, 2024), CC BY-NC-SA 4.0]; VedaWeb (padapatha) [Ṛgvedasaṃhitā, Padapāṭha (VedaWeb edition 2020), CC BY-NC-SA 4.0]; WSC2023 Digital Rig Vedic Index (Anukramaṇī) [WSC 2023 Computational Sanskrit & Digital Humanities, Apache-2.0]; VedaWeb (grassmann) [Rig-Veda (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (geldner) [Der Rig-Veda, Part 1-3: Aus dem Sanskrit ins Deutsche Übersetzt und mit einem laufenden Kommentar versehen von Karl Friedrich Geldner (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (griffith) [The Hymns of the Rigveda — Translated with a popular commentary by (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (elizarenkova) [Rigveda : Ṛgvēdasaṃhitā (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Rig-Veda-Sanhitā (H.H. Wilson Public-Domain Scans) [Trübner & Co. / Wm. H. Allen / Ashtekar Poona 1854–1888 (Vols. 1–6), Public Domain]; Digital Corpus of Sanskrit (DCS) — Ṛgveda CoNLL-U [OliverHellwig/sanskrit (dcs/data/conllu/files/Ṛgveda) + sanskrit-texts/rigveda (LREC 2018), CC BY 4.0 / CC BY 3.0]"
+      }
+    },
+    {
+      "query_id": "dev_cha_01",
+      "split": "dev",
+      "language": "english",
+      "category": "chandas",
+      "query": "Which single Rigveda mantra is composed in the rare tanusira meter?",
+      "expected_references": [
+        "RV 1.120.5"
+      ],
+      "should_abstain": false,
+      "notes": "",
+      "verification": {
+        "curated_label": "manual_corpus_verified",
+        "verified_against_corpus": true,
+        "verification_method": "SQLite & KG Chandas query for exact chandas = 'tanuśirā'",
+        "evidence_summary": "Verified RV 1.120.5 is the unique Rigveda mantra with chandas = 'tanuśirā'.",
+        "negative_check_terms": [],
+        "verified_source_ids": [
+          "vedaweb_zurich",
+          "vedaweb_eichler",
+          "vedaweb_padapatha",
+          "wsc2023_anukramani",
+          "vedaweb_grassmann",
+          "wilson_archive",
+          "vedaweb_geldner",
+          "vedaweb_griffith",
+          "vedaweb_elizarenkova",
+          "dcs_conllu"
+        ],
+        "source_license_names": [
+          "CC BY 4.0",
+          "CC BY-NC-SA 4.0",
+          "Apache-2.0",
+          "Public Domain",
+          "CC BY 4.0 / CC BY 3.0"
+        ],
+        "contains_nc_sa": true,
+        "attribution_summary": "VedaWeb (zurich) [Rigveda - University of Zurich (VedaWeb edition 2020, 2023, 2024), CC BY 4.0]; VedaWeb (eichler) [Ṛgveda-Saṁhitā (VedaWeb edition 2020, 2023, 2024), CC BY-NC-SA 4.0]; VedaWeb (padapatha) [Ṛgvedasaṃhitā, Padapāṭha (VedaWeb edition 2020), CC BY-NC-SA 4.0]; WSC2023 Digital Rig Vedic Index (Anukramaṇī) [WSC 2023 Computational Sanskrit & Digital Humanities, Apache-2.0]; VedaWeb (grassmann) [Rig-Veda (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Rig-Veda-Sanhitā (H.H. Wilson Public-Domain Scans) [Trübner & Co. / Wm. H. Allen / Ashtekar Poona 1854–1888 (Vols. 1–6), Public Domain]; VedaWeb (geldner) [Der Rig-Veda, Part 1-3: Aus dem Sanskrit ins Deutsche Übersetzt und mit einem laufenden Kommentar versehen von Karl Friedrich Geldner (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (griffith) [The Hymns of the Rigveda — Translated with a popular commentary by (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (elizarenkova) [Rigveda : Ṛgvēdasaṃhitā (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Digital Corpus of Sanskrit (DCS) — Ṛgveda CoNLL-U [OliverHellwig/sanskrit (dcs/data/conllu/files/Ṛgveda) + sanskrit-texts/rigveda (LREC 2018), CC BY 4.0 / CC BY 3.0]"
+      }
+    },
+    {
+      "query_id": "dev_cha_02",
+      "split": "dev",
+      "language": "devanagari",
+      "category": "chandas",
+      "query": "ऋग्वेद में वर्धमाना छन्द (vardhamānā chandas) में रचित दो मन्त्र कौन से हैं?",
+      "expected_references": [
+        "RV 6.16.1",
+        "RV 6.16.6"
+      ],
+      "should_abstain": false,
+      "notes": "",
+      "verification": {
+        "curated_label": "manual_corpus_verified",
+        "verified_against_corpus": true,
+        "verification_method": "SQLite & KG Chandas query for exact chandas = 'vardhamānā'",
+        "evidence_summary": "Verified RV 6.16.1 and RV 6.16.6 are the exact two mantras in vardhamānā chandas.",
+        "negative_check_terms": [],
+        "verified_source_ids": [
+          "vedaweb_zurich",
+          "vedaweb_eichler",
+          "vedaweb_padapatha",
+          "wsc2023_anukramani",
+          "vedaweb_grassmann",
+          "wilson_archive",
+          "vedaweb_geldner",
+          "vedaweb_renou",
+          "vedaweb_griffith",
+          "vedaweb_elizarenkova",
+          "dcs_conllu"
+        ],
+        "source_license_names": [
+          "CC BY 4.0",
+          "CC BY-NC-SA 4.0",
+          "Apache-2.0",
+          "Public Domain",
+          "CC BY 4.0 / CC BY 3.0"
+        ],
+        "contains_nc_sa": true,
+        "attribution_summary": "VedaWeb (zurich) [Rigveda - University of Zurich (VedaWeb edition 2020, 2023, 2024), CC BY 4.0]; VedaWeb (eichler) [Ṛgveda-Saṁhitā (VedaWeb edition 2020, 2023, 2024), CC BY-NC-SA 4.0]; VedaWeb (padapatha) [Ṛgvedasaṃhitā, Padapāṭha (VedaWeb edition 2020), CC BY-NC-SA 4.0]; WSC2023 Digital Rig Vedic Index (Anukramaṇī) [WSC 2023 Computational Sanskrit & Digital Humanities, Apache-2.0]; VedaWeb (grassmann) [Rig-Veda (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Rig-Veda-Sanhitā (H.H. Wilson Public-Domain Scans) [Trübner & Co. / Wm. H. Allen / Ashtekar Poona 1854–1888 (Vols. 1–6), Public Domain]; VedaWeb (geldner) [Der Rig-Veda, Part 1-3: Aus dem Sanskrit ins Deutsche Übersetzt und mit einem laufenden Kommentar versehen von Karl Friedrich Geldner (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (renou) [Études védiques et pāṇinéennes (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (griffith) [The Hymns of the Rigveda — Translated with a popular commentary by (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (elizarenkova) [Rigveda : Ṛgvēdasaṃhitā (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Digital Corpus of Sanskrit (DCS) — Ṛgveda CoNLL-U [OliverHellwig/sanskrit (dcs/data/conllu/files/Ṛgveda) + sanskrit-texts/rigveda (LREC 2018), CC BY 4.0 / CC BY 3.0]"
+      }
+    },
+    {
+      "query_id": "dev_cha_03",
+      "split": "dev",
+      "language": "iast",
+      "category": "chandas",
+      "query": "Which two Rigveda mantras are composed in pipīlikamadhyā chandas?",
+      "expected_references": [
+        "RV 10.105.2",
+        "RV 10.105.7"
+      ],
+      "should_abstain": false,
+      "notes": "",
+      "verification": {
+        "curated_label": "manual_corpus_verified",
+        "verified_against_corpus": true,
+        "verification_method": "SQLite & KG Chandas query for exact chandas = 'pipīlikamadhyā'",
+        "evidence_summary": "Verified RV 10.105.2 and RV 10.105.7 are the exact two mantras in pipīlikamadhyā chandas.",
+        "negative_check_terms": [],
+        "verified_source_ids": [
+          "vedaweb_zurich",
+          "vedaweb_eichler",
+          "vedaweb_padapatha",
+          "wsc2023_anukramani",
+          "vedaweb_grassmann",
+          "wilson_archive",
+          "vedaweb_geldner",
+          "vedaweb_griffith",
+          "vedaweb_elizarenkova",
+          "dcs_conllu"
+        ],
+        "source_license_names": [
+          "CC BY 4.0",
+          "CC BY-NC-SA 4.0",
+          "Apache-2.0",
+          "Public Domain",
+          "CC BY 4.0 / CC BY 3.0"
+        ],
+        "contains_nc_sa": true,
+        "attribution_summary": "VedaWeb (zurich) [Rigveda - University of Zurich (VedaWeb edition 2020, 2023, 2024), CC BY 4.0]; VedaWeb (eichler) [Ṛgveda-Saṁhitā (VedaWeb edition 2020, 2023, 2024), CC BY-NC-SA 4.0]; VedaWeb (padapatha) [Ṛgvedasaṃhitā, Padapāṭha (VedaWeb edition 2020), CC BY-NC-SA 4.0]; WSC2023 Digital Rig Vedic Index (Anukramaṇī) [WSC 2023 Computational Sanskrit & Digital Humanities, Apache-2.0]; VedaWeb (grassmann) [Rig-Veda (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Rig-Veda-Sanhitā (H.H. Wilson Public-Domain Scans) [Trübner & Co. / Wm. H. Allen / Ashtekar Poona 1854–1888 (Vols. 1–6), Public Domain]; VedaWeb (geldner) [Der Rig-Veda, Part 1-3: Aus dem Sanskrit ins Deutsche Übersetzt und mit einem laufenden Kommentar versehen von Karl Friedrich Geldner (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (griffith) [The Hymns of the Rigveda — Translated with a popular commentary by (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (elizarenkova) [Rigveda : Ṛgvēdasaṃhitā (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Digital Corpus of Sanskrit (DCS) — Ṛgveda CoNLL-U [OliverHellwig/sanskrit (dcs/data/conllu/files/Ṛgveda) + sanskrit-texts/rigveda (LREC 2018), CC BY 4.0 / CC BY 3.0]"
+      }
+    },
+    {
+      "query_id": "dev_cha_04",
+      "split": "dev",
+      "language": "sanskrit_oriented",
+      "category": "chandas",
+      "query": "Within sukta 10.191 (sañjñāna), which single mantra is composed in tristup chandas rather than anustup?",
+      "expected_references": [
+        "RV 10.191.3"
+      ],
+      "should_abstain": false,
+      "notes": "",
+      "verification": {
+        "curated_label": "manual_corpus_verified",
+        "verified_against_corpus": true,
+        "verification_method": "SQLite query on mandala=10, sukta=191, chandas='triṣṭup'",
+        "evidence_summary": "Verified RV 10.191.3 is the lone triṣṭup mantra in RV 10.191 (others 1,2,4 are anuṣṭup).",
+        "negative_check_terms": [],
+        "verified_source_ids": [
+          "vedaweb_zurich",
+          "vedaweb_eichler",
+          "vedaweb_padapatha",
+          "wsc2023_anukramani",
+          "vedaweb_grassmann",
+          "vedaweb_geldner",
+          "vedaweb_griffith",
+          "vedaweb_elizarenkova",
+          "dcs_conllu"
+        ],
+        "source_license_names": [
+          "CC BY 4.0",
+          "CC BY-NC-SA 4.0",
+          "Apache-2.0",
+          "CC BY 4.0 / CC BY 3.0"
+        ],
+        "contains_nc_sa": true,
+        "attribution_summary": "VedaWeb (zurich) [Rigveda - University of Zurich (VedaWeb edition 2020, 2023, 2024), CC BY 4.0]; VedaWeb (eichler) [Ṛgveda-Saṁhitā (VedaWeb edition 2020, 2023, 2024), CC BY-NC-SA 4.0]; VedaWeb (padapatha) [Ṛgvedasaṃhitā, Padapāṭha (VedaWeb edition 2020), CC BY-NC-SA 4.0]; WSC2023 Digital Rig Vedic Index (Anukramaṇī) [WSC 2023 Computational Sanskrit & Digital Humanities, Apache-2.0]; VedaWeb (grassmann) [Rig-Veda (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (geldner) [Der Rig-Veda, Part 1-3: Aus dem Sanskrit ins Deutsche Übersetzt und mit einem laufenden Kommentar versehen von Karl Friedrich Geldner (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (griffith) [The Hymns of the Rigveda — Translated with a popular commentary by (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (elizarenkova) [Rigveda : Ṛgvēdasaṃhitā (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Digital Corpus of Sanskrit (DCS) — Ṛgveda CoNLL-U [OliverHellwig/sanskrit (dcs/data/conllu/files/Ṛgveda) + sanskrit-texts/rigveda (LREC 2018), CC BY 4.0 / CC BY 3.0]"
+      }
+    },
+    {
+      "query_id": "dev_spe_01",
+      "split": "dev",
+      "language": "english",
+      "category": "specific_mantra",
+      "query": "Give the Rigveda mantra describing four horns, three feet, two heads, and seven hands of the triple-bound roaring Bull who entered among mortals.",
+      "expected_references": [
+        "RV 4.58.3"
+      ],
+      "should_abstain": false,
+      "notes": "",
+      "verification": {
+        "curated_label": "manual_corpus_verified",
+        "verified_against_corpus": true,
+        "verification_method": "Read-only SQLite lookup on RV 4.58.3 Griffith/Wilson translation and Devanagari",
+        "evidence_summary": "Verified RV 4.58.3 ('catvā́ri śŕ̥ṅgā tráyo asya pā́dāḥ dvē śīrṣé saptá hástāso asya').",
+        "negative_check_terms": [],
+        "verified_source_ids": [
+          "vedaweb_zurich",
+          "vedaweb_eichler",
+          "vedaweb_padapatha",
+          "wsc2023_anukramani",
+          "vedaweb_grassmann",
+          "wilson_archive",
+          "vedaweb_geldner",
+          "vedaweb_griffith",
+          "vedaweb_elizarenkova",
+          "dcs_conllu"
+        ],
+        "source_license_names": [
+          "CC BY 4.0",
+          "CC BY-NC-SA 4.0",
+          "Apache-2.0",
+          "Public Domain",
+          "CC BY 4.0 / CC BY 3.0"
+        ],
+        "contains_nc_sa": true,
+        "attribution_summary": "VedaWeb (zurich) [Rigveda - University of Zurich (VedaWeb edition 2020, 2023, 2024), CC BY 4.0]; VedaWeb (eichler) [Ṛgveda-Saṁhitā (VedaWeb edition 2020, 2023, 2024), CC BY-NC-SA 4.0]; VedaWeb (padapatha) [Ṛgvedasaṃhitā, Padapāṭha (VedaWeb edition 2020), CC BY-NC-SA 4.0]; WSC2023 Digital Rig Vedic Index (Anukramaṇī) [WSC 2023 Computational Sanskrit & Digital Humanities, Apache-2.0]; VedaWeb (grassmann) [Rig-Veda (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Rig-Veda-Sanhitā (H.H. Wilson Public-Domain Scans) [Trübner & Co. / Wm. H. Allen / Ashtekar Poona 1854–1888 (Vols. 1–6), Public Domain]; VedaWeb (geldner) [Der Rig-Veda, Part 1-3: Aus dem Sanskrit ins Deutsche Übersetzt und mit einem laufenden Kommentar versehen von Karl Friedrich Geldner (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (griffith) [The Hymns of the Rigveda — Translated with a popular commentary by (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (elizarenkova) [Rigveda : Ṛgvēdasaṃhitā (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Digital Corpus of Sanskrit (DCS) — Ṛgveda CoNLL-U [OliverHellwig/sanskrit (dcs/data/conllu/files/Ṛgveda) + sanskrit-texts/rigveda (LREC 2018), CC BY 4.0 / CC BY 3.0]"
+      }
+    },
+    {
+      "query_id": "dev_spe_02",
+      "split": "dev",
+      "language": "devanagari",
+      "category": "specific_mantra",
+      "query": "तत्सवितुर्वरेण्यं भर्गो देवस्य धीमहि धियो यो नः प्रचोदयात् — यह गायत्री मन्त्र ऋग्वेद में किस स्थान पर है?",
+      "expected_references": [
+        "RV 3.62.10"
+      ],
+      "should_abstain": false,
+      "notes": "",
+      "verification": {
+        "curated_label": "manual_corpus_verified",
+        "verified_against_corpus": true,
+        "verification_method": "Read-only SQLite exact text lookup on search_normalized_devanagari",
+        "evidence_summary": "Verified exact Gayatri verse text at RV 3.62.10.",
+        "negative_check_terms": [],
+        "verified_source_ids": [
+          "vedaweb_zurich",
+          "vedaweb_eichler",
+          "vedaweb_padapatha",
+          "wsc2023_anukramani",
+          "vedaweb_grassmann",
+          "wilson_archive",
+          "vedaweb_geldner",
+          "vedaweb_griffith",
+          "vedaweb_elizarenkova",
+          "dcs_conllu"
+        ],
+        "source_license_names": [
+          "CC BY 4.0",
+          "CC BY-NC-SA 4.0",
+          "Apache-2.0",
+          "Public Domain",
+          "CC BY 4.0 / CC BY 3.0"
+        ],
+        "contains_nc_sa": true,
+        "attribution_summary": "VedaWeb (zurich) [Rigveda - University of Zurich (VedaWeb edition 2020, 2023, 2024), CC BY 4.0]; VedaWeb (eichler) [Ṛgveda-Saṁhitā (VedaWeb edition 2020, 2023, 2024), CC BY-NC-SA 4.0]; VedaWeb (padapatha) [Ṛgvedasaṃhitā, Padapāṭha (VedaWeb edition 2020), CC BY-NC-SA 4.0]; WSC2023 Digital Rig Vedic Index (Anukramaṇī) [WSC 2023 Computational Sanskrit & Digital Humanities, Apache-2.0]; VedaWeb (grassmann) [Rig-Veda (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Rig-Veda-Sanhitā (H.H. Wilson Public-Domain Scans) [Trübner & Co. / Wm. H. Allen / Ashtekar Poona 1854–1888 (Vols. 1–6), Public Domain]; VedaWeb (geldner) [Der Rig-Veda, Part 1-3: Aus dem Sanskrit ins Deutsche Übersetzt und mit einem laufenden Kommentar versehen von Karl Friedrich Geldner (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (griffith) [The Hymns of the Rigveda — Translated with a popular commentary by (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (elizarenkova) [Rigveda : Ṛgvēdasaṃhitā (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Digital Corpus of Sanskrit (DCS) — Ṛgveda CoNLL-U [OliverHellwig/sanskrit (dcs/data/conllu/files/Ṛgveda) + sanskrit-texts/rigveda (LREC 2018), CC BY 4.0 / CC BY 3.0]"
+      }
+    },
+    {
+      "query_id": "dev_spe_03",
+      "split": "dev",
+      "language": "devanagari",
+      "category": "specific_mantra",
+      "query": "सं गच्छध्वं सं वदध्वं सं वो मनांसि जानताम् देवा भागं यथा पूर्वे संजानाना उपासते — यह मन्त्र कहाँ स्थित है?",
+      "expected_references": [
+        "RV 10.191.2"
+      ],
+      "should_abstain": false,
+      "notes": "",
+      "verification": {
+        "curated_label": "manual_corpus_verified",
+        "verified_against_corpus": true,
+        "verification_method": "Read-only SQLite exact text lookup on search_normalized_devanagari",
+        "evidence_summary": "Verified exact text 'सं गच्छध्वं सं वदध्वं सं वो मनांसि जानताम्' at RV 10.191.2.",
+        "negative_check_terms": [],
+        "verified_source_ids": [
+          "vedaweb_zurich",
+          "vedaweb_eichler",
+          "vedaweb_padapatha",
+          "wsc2023_anukramani",
+          "vedaweb_grassmann",
+          "vedaweb_geldner",
+          "vedaweb_griffith",
+          "vedaweb_elizarenkova",
+          "dcs_conllu"
+        ],
+        "source_license_names": [
+          "CC BY 4.0",
+          "CC BY-NC-SA 4.0",
+          "Apache-2.0",
+          "CC BY 4.0 / CC BY 3.0"
+        ],
+        "contains_nc_sa": true,
+        "attribution_summary": "VedaWeb (zurich) [Rigveda - University of Zurich (VedaWeb edition 2020, 2023, 2024), CC BY 4.0]; VedaWeb (eichler) [Ṛgveda-Saṁhitā (VedaWeb edition 2020, 2023, 2024), CC BY-NC-SA 4.0]; VedaWeb (padapatha) [Ṛgvedasaṃhitā, Padapāṭha (VedaWeb edition 2020), CC BY-NC-SA 4.0]; WSC2023 Digital Rig Vedic Index (Anukramaṇī) [WSC 2023 Computational Sanskrit & Digital Humanities, Apache-2.0]; VedaWeb (grassmann) [Rig-Veda (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (geldner) [Der Rig-Veda, Part 1-3: Aus dem Sanskrit ins Deutsche Übersetzt und mit einem laufenden Kommentar versehen von Karl Friedrich Geldner (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (griffith) [The Hymns of the Rigveda — Translated with a popular commentary by (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (elizarenkova) [Rigveda : Ṛgvēdasaṃhitā (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Digital Corpus of Sanskrit (DCS) — Ṛgveda CoNLL-U [OliverHellwig/sanskrit (dcs/data/conllu/files/Ṛgveda) + sanskrit-texts/rigveda (LREC 2018), CC BY 4.0 / CC BY 3.0]"
+      }
+    },
+    {
+      "query_id": "dev_spe_04",
+      "split": "dev",
+      "language": "iast",
+      "category": "specific_mantra",
+      "query": "apāma somam amṛtā abhūmāganma jyotir avidāma devān kiṃ nūnam asmān kṛṇavad arātiḥ — locate this Rigveda mantra.",
+      "expected_references": [
+        "RV 8.48.3"
+      ],
+      "should_abstain": false,
+      "notes": "",
+      "verification": {
+        "curated_label": "manual_corpus_verified",
+        "verified_against_corpus": true,
+        "verification_method": "Read-only SQLite exact text lookup on search_normalized_iast",
+        "evidence_summary": "Verified RV 8.48.3 ('ápāma sómam amŕ̥tā abhūma-áganma jyótir ávidāma devā́n').",
+        "negative_check_terms": [],
+        "verified_source_ids": [
+          "vedaweb_zurich",
+          "vedaweb_eichler",
+          "vedaweb_padapatha",
+          "wsc2023_anukramani",
+          "vedaweb_macdonell",
+          "vedaweb_grassmann",
+          "wilson_archive",
+          "vedaweb_geldner",
+          "vedaweb_renou",
+          "vedaweb_griffith",
+          "vedaweb_elizarenkova",
+          "dcs_conllu"
+        ],
+        "source_license_names": [
+          "CC BY 4.0",
+          "CC BY-NC-SA 4.0",
+          "Apache-2.0",
+          "Public Domain",
+          "CC BY 4.0 / CC BY 3.0"
+        ],
+        "contains_nc_sa": true,
+        "attribution_summary": "VedaWeb (zurich) [Rigveda - University of Zurich (VedaWeb edition 2020, 2023, 2024), CC BY 4.0]; VedaWeb (eichler) [Ṛgveda-Saṁhitā (VedaWeb edition 2020, 2023, 2024), CC BY-NC-SA 4.0]; VedaWeb (padapatha) [Ṛgvedasaṃhitā, Padapāṭha (VedaWeb edition 2020), CC BY-NC-SA 4.0]; WSC2023 Digital Rig Vedic Index (Anukramaṇī) [WSC 2023 Computational Sanskrit & Digital Humanities, Apache-2.0]; VedaWeb (macdonell) [Hymns from the Rigveda — Selected and Metrically Translated (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (grassmann) [Rig-Veda (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Rig-Veda-Sanhitā (H.H. Wilson Public-Domain Scans) [Trübner & Co. / Wm. H. Allen / Ashtekar Poona 1854–1888 (Vols. 1–6), Public Domain]; VedaWeb (geldner) [Der Rig-Veda, Part 1-3: Aus dem Sanskrit ins Deutsche Übersetzt und mit einem laufenden Kommentar versehen von Karl Friedrich Geldner (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (renou) [Études védiques et pāṇinéennes (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (griffith) [The Hymns of the Rigveda — Translated with a popular commentary by (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (elizarenkova) [Rigveda : Ṛgvēdasaṃhitā (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Digital Corpus of Sanskrit (DCS) — Ṛgveda CoNLL-U [OliverHellwig/sanskrit (dcs/data/conllu/files/Ṛgveda) + sanskrit-texts/rigveda (LREC 2018), CC BY 4.0 / CC BY 3.0]"
+      }
+    },
+    {
+      "query_id": "dev_spe_05",
+      "split": "dev",
+      "language": "sanskrit_oriented",
+      "category": "specific_mantra",
+      "query": "Locate the opening agni purohita ritvik hotar ratnadhatama mantra invoking agnim ile purohitam yajnasya devam.",
+      "expected_references": [
+        "RV 1.1.1"
+      ],
+      "should_abstain": false,
+      "notes": "",
+      "verification": {
+        "curated_label": "manual_corpus_verified",
+        "verified_against_corpus": true,
+        "verification_method": "Read-only SQLite lookup on RV 1.1.1 normalized IAST and DCS lemmas",
+        "evidence_summary": "Verified RV 1.1.1 Devanagari/IAST ('agnim īḷe purohitaṃ yajñasya devam ṛtvijam hotāraṃ ratnadhātamam').",
+        "negative_check_terms": [],
+        "verified_source_ids": [
+          "vedaweb_zurich",
+          "vedaweb_eichler",
+          "vedaweb_padapatha",
+          "wsc2023_anukramani",
+          "vedaweb_macdonell",
+          "vedaweb_grassmann",
+          "vedaweb_oldenberg",
+          "wilson_archive",
+          "vedaweb_geldner",
+          "vedaweb_renou",
+          "vedaweb_griffith",
+          "vedaweb_elizarenkova",
+          "dcs_conllu"
+        ],
+        "source_license_names": [
+          "CC BY 4.0",
+          "CC BY-NC-SA 4.0",
+          "Apache-2.0",
+          "Public Domain",
+          "CC BY 4.0 / CC BY 3.0"
+        ],
+        "contains_nc_sa": true,
+        "attribution_summary": "VedaWeb (zurich) [Rigveda - University of Zurich (VedaWeb edition 2020, 2023, 2024), CC BY 4.0]; VedaWeb (eichler) [Ṛgveda-Saṁhitā (VedaWeb edition 2020, 2023, 2024), CC BY-NC-SA 4.0]; VedaWeb (padapatha) [Ṛgvedasaṃhitā, Padapāṭha (VedaWeb edition 2020), CC BY-NC-SA 4.0]; WSC2023 Digital Rig Vedic Index (Anukramaṇī) [WSC 2023 Computational Sanskrit & Digital Humanities, Apache-2.0]; VedaWeb (macdonell) [Hymns from the Rigveda — Selected and Metrically Translated (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (grassmann) [Rig-Veda (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (oldenberg) [Vedic Hymns — Part 2. Hymns to Agni (Mandalas I-V) (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Rig-Veda-Sanhitā (H.H. Wilson Public-Domain Scans) [Trübner & Co. / Wm. H. Allen / Ashtekar Poona 1854–1888 (Vols. 1–6), Public Domain]; VedaWeb (geldner) [Der Rig-Veda, Part 1-3: Aus dem Sanskrit ins Deutsche Übersetzt und mit einem laufenden Kommentar versehen von Karl Friedrich Geldner (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (renou) [Études védiques et pāṇinéennes (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (griffith) [The Hymns of the Rigveda — Translated with a popular commentary by (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (elizarenkova) [Rigveda : Ṛgvēdasaṃhitā (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Digital Corpus of Sanskrit (DCS) — Ṛgveda CoNLL-U [OliverHellwig/sanskrit (dcs/data/conllu/files/Ṛgveda) + sanskrit-texts/rigveda (LREC 2018), CC BY 4.0 / CC BY 3.0]"
+      }
+    },
+    {
+      "query_id": "dev_mul_01",
+      "split": "dev",
+      "language": "english",
+      "category": "multi_mantra",
+      "query": "Which six mantras constitute the Vishnu hymn measuring out the earthly regions in three strides and praising his highest step?",
+      "expected_references": [
+        "RV 1.154.1",
+        "RV 1.154.2",
+        "RV 1.154.3",
+        "RV 1.154.4",
+        "RV 1.154.5",
+        "RV 1.154.6"
+      ],
+      "should_abstain": false,
+      "notes": "",
+      "verification": {
+        "curated_label": "manual_corpus_verified",
+        "verified_against_corpus": true,
+        "verification_method": "SQLite lookup on Mandala 1 Sukta 154 (all 6 verses addressed to Viṣṇu)",
+        "evidence_summary": "Verified RV 1.154 comprises 6 mantras (1.154.1-6), all seen by Dirghatamas and addressed to Visnu.",
+        "negative_check_terms": [],
+        "verified_source_ids": [
+          "vedaweb_zurich",
+          "vedaweb_eichler",
+          "vedaweb_padapatha",
+          "wsc2023_anukramani",
+          "vedaweb_macdonell",
+          "vedaweb_grassmann",
+          "wilson_archive",
+          "vedaweb_geldner",
+          "vedaweb_renou",
+          "vedaweb_griffith",
+          "vedaweb_elizarenkova",
+          "dcs_conllu"
+        ],
+        "source_license_names": [
+          "CC BY 4.0",
+          "CC BY-NC-SA 4.0",
+          "Apache-2.0",
+          "Public Domain",
+          "CC BY 4.0 / CC BY 3.0"
+        ],
+        "contains_nc_sa": true,
+        "attribution_summary": "VedaWeb (zurich) [Rigveda - University of Zurich (VedaWeb edition 2020, 2023, 2024), CC BY 4.0]; VedaWeb (eichler) [Ṛgveda-Saṁhitā (VedaWeb edition 2020, 2023, 2024), CC BY-NC-SA 4.0]; VedaWeb (padapatha) [Ṛgvedasaṃhitā, Padapāṭha (VedaWeb edition 2020), CC BY-NC-SA 4.0]; WSC2023 Digital Rig Vedic Index (Anukramaṇī) [WSC 2023 Computational Sanskrit & Digital Humanities, Apache-2.0]; VedaWeb (macdonell) [Hymns from the Rigveda — Selected and Metrically Translated (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (grassmann) [Rig-Veda (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Rig-Veda-Sanhitā (H.H. Wilson Public-Domain Scans) [Trübner & Co. / Wm. H. Allen / Ashtekar Poona 1854–1888 (Vols. 1–6), Public Domain]; VedaWeb (geldner) [Der Rig-Veda, Part 1-3: Aus dem Sanskrit ins Deutsche Übersetzt und mit einem laufenden Kommentar versehen von Karl Friedrich Geldner (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (renou) [Études védiques et pāṇinéennes (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (griffith) [The Hymns of the Rigveda — Translated with a popular commentary by (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (elizarenkova) [Rigveda : Ṛgvēdasaṃhitā (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Digital Corpus of Sanskrit (DCS) — Ṛgveda CoNLL-U [OliverHellwig/sanskrit (dcs/data/conllu/files/Ṛgveda) + sanskrit-texts/rigveda (LREC 2018), CC BY 4.0 / CC BY 3.0]"
+      }
+    },
+    {
+      "query_id": "dev_mul_02",
+      "split": "dev",
+      "language": "devanagari",
+      "category": "multi_mantra",
+      "query": "नदी सूक्त में वे कौन से दो मन्त्र हैं जिनमें गङ्गा, यमुना, सरस्वती, शुतुद्री तथा तृष्टामा, रसया और कुभा नदियों के नाम आते हैं?",
+      "expected_references": [
+        "RV 10.75.5",
+        "RV 10.75.6"
+      ],
+      "should_abstain": false,
+      "notes": "",
+      "verification": {
+        "curated_label": "manual_corpus_verified",
+        "verified_against_corpus": true,
+        "verification_method": "SQLite inspection of RV 10.75.1-9 identifying verses naming Ganga/Yamuna/Sarasvati (10.75.5) and Trstama/Rasa/Kubha (10.75.6)",
+        "evidence_summary": "Verified RV 10.75.5 lists Ganga, Yamuna, Sarasvati, Sutudri, Parusni, Asikni, Vitasta; 10.75.6 lists Trstama, Rasa, Svetya, Kubha, Gomati, Krumu.",
+        "negative_check_terms": [],
+        "verified_source_ids": [
+          "vedaweb_zurich",
+          "vedaweb_eichler",
+          "vedaweb_padapatha",
+          "wsc2023_anukramani",
+          "vedaweb_grassmann",
+          "wilson_archive",
+          "vedaweb_geldner",
+          "vedaweb_renou",
+          "vedaweb_griffith",
+          "vedaweb_elizarenkova",
+          "dcs_conllu"
+        ],
+        "source_license_names": [
+          "CC BY 4.0",
+          "CC BY-NC-SA 4.0",
+          "Apache-2.0",
+          "Public Domain",
+          "CC BY 4.0 / CC BY 3.0"
+        ],
+        "contains_nc_sa": true,
+        "attribution_summary": "VedaWeb (zurich) [Rigveda - University of Zurich (VedaWeb edition 2020, 2023, 2024), CC BY 4.0]; VedaWeb (eichler) [Ṛgveda-Saṁhitā (VedaWeb edition 2020, 2023, 2024), CC BY-NC-SA 4.0]; VedaWeb (padapatha) [Ṛgvedasaṃhitā, Padapāṭha (VedaWeb edition 2020), CC BY-NC-SA 4.0]; WSC2023 Digital Rig Vedic Index (Anukramaṇī) [WSC 2023 Computational Sanskrit & Digital Humanities, Apache-2.0]; VedaWeb (grassmann) [Rig-Veda (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Rig-Veda-Sanhitā (H.H. Wilson Public-Domain Scans) [Trübner & Co. / Wm. H. Allen / Ashtekar Poona 1854–1888 (Vols. 1–6), Public Domain]; VedaWeb (geldner) [Der Rig-Veda, Part 1-3: Aus dem Sanskrit ins Deutsche Übersetzt und mit einem laufenden Kommentar versehen von Karl Friedrich Geldner (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (renou) [Études védiques et pāṇinéennes (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (griffith) [The Hymns of the Rigveda — Translated with a popular commentary by (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (elizarenkova) [Rigveda : Ṛgvēdasaṃhitā (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Digital Corpus of Sanskrit (DCS) — Ṛgveda CoNLL-U [OliverHellwig/sanskrit (dcs/data/conllu/files/Ṛgveda) + sanskrit-texts/rigveda (LREC 2018), CC BY 4.0 / CC BY 3.0]"
+      }
+    },
+    {
+      "query_id": "dev_mul_03",
+      "split": "dev",
+      "language": "iast",
+      "category": "multi_mantra",
+      "query": "Which two consecutive mantras of the Asya Vāmasya hymn teach catvāri vāk parimitā padāni and ekaṃ sad viprā bahudhā vadanti?",
+      "expected_references": [
+        "RV 1.164.45",
+        "RV 1.164.46"
+      ],
+      "should_abstain": false,
+      "notes": "",
+      "verification": {
+        "curated_label": "manual_corpus_verified",
+        "verified_against_corpus": true,
+        "verification_method": "Read-only SQLite lookup verifying consecutive mantras RV 1.164.45 and RV 1.164.46",
+        "evidence_summary": "Verified RV 1.164.45 holds catvāri vāk parimitā padāni and RV 1.164.46 holds ekaṃ sad viprā bahudhā vadanti.",
+        "negative_check_terms": [],
+        "verified_source_ids": [
+          "vedaweb_zurich",
+          "vedaweb_eichler",
+          "vedaweb_padapatha",
+          "wsc2023_anukramani",
+          "vedaweb_grassmann",
+          "wilson_archive",
+          "vedaweb_geldner",
+          "vedaweb_griffith",
+          "vedaweb_elizarenkova",
+          "dcs_conllu"
+        ],
+        "source_license_names": [
+          "CC BY 4.0",
+          "CC BY-NC-SA 4.0",
+          "Apache-2.0",
+          "Public Domain",
+          "CC BY 4.0 / CC BY 3.0"
+        ],
+        "contains_nc_sa": true,
+        "attribution_summary": "VedaWeb (zurich) [Rigveda - University of Zurich (VedaWeb edition 2020, 2023, 2024), CC BY 4.0]; VedaWeb (eichler) [Ṛgveda-Saṁhitā (VedaWeb edition 2020, 2023, 2024), CC BY-NC-SA 4.0]; VedaWeb (padapatha) [Ṛgvedasaṃhitā, Padapāṭha (VedaWeb edition 2020), CC BY-NC-SA 4.0]; WSC2023 Digital Rig Vedic Index (Anukramaṇī) [WSC 2023 Computational Sanskrit & Digital Humanities, Apache-2.0]; VedaWeb (grassmann) [Rig-Veda (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Rig-Veda-Sanhitā (H.H. Wilson Public-Domain Scans) [Trübner & Co. / Wm. H. Allen / Ashtekar Poona 1854–1888 (Vols. 1–6), Public Domain]; VedaWeb (geldner) [Der Rig-Veda, Part 1-3: Aus dem Sanskrit ins Deutsche Übersetzt und mit einem laufenden Kommentar versehen von Karl Friedrich Geldner (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (griffith) [The Hymns of the Rigveda — Translated with a popular commentary by (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (elizarenkova) [Rigveda : Ṛgvēdasaṃhitā (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Digital Corpus of Sanskrit (DCS) — Ṛgveda CoNLL-U [OliverHellwig/sanskrit (dcs/data/conllu/files/Ṛgveda) + sanskrit-texts/rigveda (LREC 2018), CC BY 4.0 / CC BY 3.0]"
+      }
+    },
+    {
+      "query_id": "dev_mul_04",
+      "split": "dev",
+      "language": "sanskrit_oriented",
+      "category": "multi_mantra",
+      "query": "Which opening three mantras of the bhavavrttha cosmogonic hymn describe primordial nasad asin no sad asit, deathlessness, and tamas hidden by tamas?",
+      "expected_references": [
+        "RV 10.129.1",
+        "RV 10.129.2",
+        "RV 10.129.3"
+      ],
+      "should_abstain": false,
+      "notes": "",
+      "verification": {
+        "curated_label": "manual_corpus_verified",
+        "verified_against_corpus": true,
+        "verification_method": "Read-only SQLite inspection of RV 10.129.1-3 normalized IAST and Devanagari",
+        "evidence_summary": "Verified 10.129.1 (nasad asit), 10.129.2 (na mrtyur asit, anid avatam), 10.129.3 (tama asit tamasa gulham).",
+        "negative_check_terms": [],
+        "verified_source_ids": [
+          "vedaweb_zurich",
+          "vedaweb_eichler",
+          "vedaweb_padapatha",
+          "wsc2023_anukramani",
+          "vedaweb_macdonell",
+          "vedaweb_grassmann",
+          "vedaweb_geldner",
+          "vedaweb_griffith",
+          "vedaweb_elizarenkova",
+          "wilson_archive",
+          "dcs_conllu"
+        ],
+        "source_license_names": [
+          "CC BY 4.0",
+          "CC BY-NC-SA 4.0",
+          "Apache-2.0",
+          "Public Domain",
+          "CC BY 4.0 / CC BY 3.0"
+        ],
+        "contains_nc_sa": true,
+        "attribution_summary": "VedaWeb (zurich) [Rigveda - University of Zurich (VedaWeb edition 2020, 2023, 2024), CC BY 4.0]; VedaWeb (eichler) [Ṛgveda-Saṁhitā (VedaWeb edition 2020, 2023, 2024), CC BY-NC-SA 4.0]; VedaWeb (padapatha) [Ṛgvedasaṃhitā, Padapāṭha (VedaWeb edition 2020), CC BY-NC-SA 4.0]; WSC2023 Digital Rig Vedic Index (Anukramaṇī) [WSC 2023 Computational Sanskrit & Digital Humanities, Apache-2.0]; VedaWeb (macdonell) [Hymns from the Rigveda — Selected and Metrically Translated (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (grassmann) [Rig-Veda (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (geldner) [Der Rig-Veda, Part 1-3: Aus dem Sanskrit ins Deutsche Übersetzt und mit einem laufenden Kommentar versehen von Karl Friedrich Geldner (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (griffith) [The Hymns of the Rigveda — Translated with a popular commentary by (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (elizarenkova) [Rigveda : Ṛgvēdasaṃhitā (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Rig-Veda-Sanhitā (H.H. Wilson Public-Domain Scans) [Trübner & Co. / Wm. H. Allen / Ashtekar Poona 1854–1888 (Vols. 1–6), Public Domain]; Digital Corpus of Sanskrit (DCS) — Ṛgveda CoNLL-U [OliverHellwig/sanskrit (dcs/data/conllu/files/Ṛgveda) + sanskrit-texts/rigveda (LREC 2018), CC BY 4.0 / CC BY 3.0]"
+      }
+    },
+    {
+      "query_id": "dev_ins_01",
+      "split": "dev",
+      "language": "english",
+      "category": "insufficient_evidence",
+      "query": "What does the Bhagavad Gita teach about Arjuna's hesitation on the battlefield of Kurukshetra?",
+      "expected_references": [],
+      "should_abstain": true,
+      "notes": "",
+      "verification": {
+        "curated_label": "manual_corpus_verified",
+        "verified_against_corpus": true,
+        "verification_method": "Full-corpus SQLite LIKE scan across mantras, translations, lemmas, and Anukramani",
+        "evidence_summary": "0 matches across all 10,552 Rigveda mantras, translations, lemmas, and Anukramani for Kurukshetra and Gita.",
+        "negative_check_terms": [
+          "kurukṣetra",
+          "kuruksetra",
+          "gītā",
+          "गीता"
+        ],
+        "verified_source_ids": [
+          "dcs_conllu",
+          "dharmic_data_rv",
+          "vedaweb_addressees",
+          "vedaweb_aufrecht",
+          "vedaweb_eichler",
+          "vedaweb_elizarenkova",
+          "vedaweb_geldner",
+          "vedaweb_grassmann",
+          "vedaweb_griffith",
+          "vedaweb_lubotsky",
+          "vedaweb_macdonell",
+          "vedaweb_mueller",
+          "vedaweb_oldenberg",
+          "vedaweb_otto",
+          "vedaweb_padapatha",
+          "vedaweb_renou",
+          "vedaweb_stanza_properties",
+          "vedaweb_strata",
+          "vedaweb_vnh",
+          "vedaweb_zurich",
+          "wilson_archive",
+          "wsc2023_anukramani"
+        ],
+        "source_license_names": [
+          "CC BY 4.0 / CC BY 3.0",
+          "ODbL v1.0",
+          "CC BY 4.0",
+          "CC BY-NC-SA 4.0",
+          "Public Domain",
+          "Apache-2.0"
+        ],
+        "contains_nc_sa": true,
+        "attribution_summary": "Full-corpus check across sources: dcs_conllu (CC BY 4.0 / CC BY 3.0); dharmic_data_rv (ODbL v1.0); vedaweb_addressees (CC BY 4.0); vedaweb_aufrecht (CC BY-NC-SA 4.0); vedaweb_eichler (CC BY-NC-SA 4.0); vedaweb_elizarenkova (CC BY-NC-SA 4.0); vedaweb_geldner (CC BY-NC-SA 4.0); vedaweb_grassmann (CC BY-NC-SA 4.0); vedaweb_griffith (CC BY-NC-SA 4.0); vedaweb_lubotsky (CC BY-NC-SA 4.0); vedaweb_macdonell (CC BY-NC-SA 4.0); vedaweb_mueller (CC BY-NC-SA 4.0); vedaweb_oldenberg (CC BY-NC-SA 4.0); vedaweb_otto (CC BY-NC-SA 4.0); vedaweb_padapatha (CC BY-NC-SA 4.0); vedaweb_renou (CC BY-NC-SA 4.0); vedaweb_stanza_properties (CC BY 4.0); vedaweb_strata (CC BY 4.0); vedaweb_vnh (CC BY-NC-SA 4.0); vedaweb_zurich (CC BY 4.0); wilson_archive (Public Domain); wsc2023_anukramani (Apache-2.0)"
+      }
+    },
+    {
+      "query_id": "dev_ins_02",
+      "split": "dev",
+      "language": "devanagari",
+      "category": "insufficient_evidence",
+      "query": "पातञ्जल योगसूत्र में अष्टाङ्ग योग के यम-नियम और समाधि का क्या विवरण दिया गया है?",
+      "expected_references": [],
+      "should_abstain": true,
+      "notes": "",
+      "verification": {
+        "curated_label": "manual_corpus_verified",
+        "verified_against_corpus": true,
+        "verification_method": "Full-corpus SQLite LIKE scan across mantras, translations, lemmas, and Anukramani",
+        "evidence_summary": "0 matches across the entire Rigveda corpus for Patanjali, Yogasutra, or Astanga Yoga.",
+        "negative_check_terms": [
+          "पतञ्जलि",
+          "योगसूत्र",
+          "अष्टाङ्ग",
+          "yogasūtra"
+        ],
+        "verified_source_ids": [
+          "dcs_conllu",
+          "dharmic_data_rv",
+          "vedaweb_addressees",
+          "vedaweb_aufrecht",
+          "vedaweb_eichler",
+          "vedaweb_elizarenkova",
+          "vedaweb_geldner",
+          "vedaweb_grassmann",
+          "vedaweb_griffith",
+          "vedaweb_lubotsky",
+          "vedaweb_macdonell",
+          "vedaweb_mueller",
+          "vedaweb_oldenberg",
+          "vedaweb_otto",
+          "vedaweb_padapatha",
+          "vedaweb_renou",
+          "vedaweb_stanza_properties",
+          "vedaweb_strata",
+          "vedaweb_vnh",
+          "vedaweb_zurich",
+          "wilson_archive",
+          "wsc2023_anukramani"
+        ],
+        "source_license_names": [
+          "CC BY 4.0 / CC BY 3.0",
+          "ODbL v1.0",
+          "CC BY 4.0",
+          "CC BY-NC-SA 4.0",
+          "Public Domain",
+          "Apache-2.0"
+        ],
+        "contains_nc_sa": true,
+        "attribution_summary": "Full-corpus check across sources: dcs_conllu (CC BY 4.0 / CC BY 3.0); dharmic_data_rv (ODbL v1.0); vedaweb_addressees (CC BY 4.0); vedaweb_aufrecht (CC BY-NC-SA 4.0); vedaweb_eichler (CC BY-NC-SA 4.0); vedaweb_elizarenkova (CC BY-NC-SA 4.0); vedaweb_geldner (CC BY-NC-SA 4.0); vedaweb_grassmann (CC BY-NC-SA 4.0); vedaweb_griffith (CC BY-NC-SA 4.0); vedaweb_lubotsky (CC BY-NC-SA 4.0); vedaweb_macdonell (CC BY-NC-SA 4.0); vedaweb_mueller (CC BY-NC-SA 4.0); vedaweb_oldenberg (CC BY-NC-SA 4.0); vedaweb_otto (CC BY-NC-SA 4.0); vedaweb_padapatha (CC BY-NC-SA 4.0); vedaweb_renou (CC BY-NC-SA 4.0); vedaweb_stanza_properties (CC BY 4.0); vedaweb_strata (CC BY 4.0); vedaweb_vnh (CC BY-NC-SA 4.0); vedaweb_zurich (CC BY 4.0); wilson_archive (Public Domain); wsc2023_anukramani (Apache-2.0)"
+      }
+    },
+    {
+      "query_id": "dev_ins_03",
+      "split": "dev",
+      "language": "iast",
+      "category": "insufficient_evidence",
+      "query": "How does Śaṅkara expound Advaita in his bhāṣya on the Māṇḍūkya Upaniṣad and Kaṭha Upaniṣad?",
+      "expected_references": [],
+      "should_abstain": true,
+      "notes": "",
+      "verification": {
+        "curated_label": "manual_corpus_verified",
+        "verified_against_corpus": true,
+        "verification_method": "Full-corpus SQLite LIKE scan across mantras, translations, lemmas, and Anukramani",
+        "evidence_summary": "0 matches across all imported Rigveda tables for Śaṅkara, Advaita, Māṇḍūkya, and Kaṭha.",
+        "negative_check_terms": [
+          "śaṅkara",
+          "advaita",
+          "māṇḍūkya",
+          "kaṭha"
+        ],
+        "verified_source_ids": [
+          "dcs_conllu",
+          "dharmic_data_rv",
+          "vedaweb_addressees",
+          "vedaweb_aufrecht",
+          "vedaweb_eichler",
+          "vedaweb_elizarenkova",
+          "vedaweb_geldner",
+          "vedaweb_grassmann",
+          "vedaweb_griffith",
+          "vedaweb_lubotsky",
+          "vedaweb_macdonell",
+          "vedaweb_mueller",
+          "vedaweb_oldenberg",
+          "vedaweb_otto",
+          "vedaweb_padapatha",
+          "vedaweb_renou",
+          "vedaweb_stanza_properties",
+          "vedaweb_strata",
+          "vedaweb_vnh",
+          "vedaweb_zurich",
+          "wilson_archive",
+          "wsc2023_anukramani"
+        ],
+        "source_license_names": [
+          "CC BY 4.0 / CC BY 3.0",
+          "ODbL v1.0",
+          "CC BY 4.0",
+          "CC BY-NC-SA 4.0",
+          "Public Domain",
+          "Apache-2.0"
+        ],
+        "contains_nc_sa": true,
+        "attribution_summary": "Full-corpus check across sources: dcs_conllu (CC BY 4.0 / CC BY 3.0); dharmic_data_rv (ODbL v1.0); vedaweb_addressees (CC BY 4.0); vedaweb_aufrecht (CC BY-NC-SA 4.0); vedaweb_eichler (CC BY-NC-SA 4.0); vedaweb_elizarenkova (CC BY-NC-SA 4.0); vedaweb_geldner (CC BY-NC-SA 4.0); vedaweb_grassmann (CC BY-NC-SA 4.0); vedaweb_griffith (CC BY-NC-SA 4.0); vedaweb_lubotsky (CC BY-NC-SA 4.0); vedaweb_macdonell (CC BY-NC-SA 4.0); vedaweb_mueller (CC BY-NC-SA 4.0); vedaweb_oldenberg (CC BY-NC-SA 4.0); vedaweb_otto (CC BY-NC-SA 4.0); vedaweb_padapatha (CC BY-NC-SA 4.0); vedaweb_renou (CC BY-NC-SA 4.0); vedaweb_stanza_properties (CC BY 4.0); vedaweb_strata (CC BY 4.0); vedaweb_vnh (CC BY-NC-SA 4.0); vedaweb_zurich (CC BY 4.0); wilson_archive (Public Domain); wsc2023_anukramani (Apache-2.0)"
+      }
+    },
+    {
+      "query_id": "dev_ins_04",
+      "split": "dev",
+      "language": "sanskrit_oriented",
+      "category": "insufficient_evidence",
+      "query": "Retrieve Atharvaveda Saunaka hymns, Samaveda Aranyaka, and Taittiriya Upanishad Siksavalli passages.",
+      "expected_references": [],
+      "should_abstain": true,
+      "notes": "",
+      "verification": {
+        "curated_label": "manual_corpus_verified",
+        "verified_against_corpus": true,
+        "verification_method": "Full-corpus SQLite LIKE scan verifying later Vedic Samhita/Upanishad texts are absent",
+        "evidence_summary": "0 matches across Rigveda corpus for Atharvaveda, Samaveda, and Taittiriya (Phase 1 imports Rigveda only).",
+        "negative_check_terms": [
+          "atharvaveda",
+          "samaveda",
+          "taittirīya"
+        ],
+        "verified_source_ids": [
+          "dcs_conllu",
+          "dharmic_data_rv",
+          "vedaweb_addressees",
+          "vedaweb_aufrecht",
+          "vedaweb_eichler",
+          "vedaweb_elizarenkova",
+          "vedaweb_geldner",
+          "vedaweb_grassmann",
+          "vedaweb_griffith",
+          "vedaweb_lubotsky",
+          "vedaweb_macdonell",
+          "vedaweb_mueller",
+          "vedaweb_oldenberg",
+          "vedaweb_otto",
+          "vedaweb_padapatha",
+          "vedaweb_renou",
+          "vedaweb_stanza_properties",
+          "vedaweb_strata",
+          "vedaweb_vnh",
+          "vedaweb_zurich",
+          "wilson_archive",
+          "wsc2023_anukramani"
+        ],
+        "source_license_names": [
+          "CC BY 4.0 / CC BY 3.0",
+          "ODbL v1.0",
+          "CC BY 4.0",
+          "CC BY-NC-SA 4.0",
+          "Public Domain",
+          "Apache-2.0"
+        ],
+        "contains_nc_sa": true,
+        "attribution_summary": "Full-corpus check across sources: dcs_conllu (CC BY 4.0 / CC BY 3.0); dharmic_data_rv (ODbL v1.0); vedaweb_addressees (CC BY 4.0); vedaweb_aufrecht (CC BY-NC-SA 4.0); vedaweb_eichler (CC BY-NC-SA 4.0); vedaweb_elizarenkova (CC BY-NC-SA 4.0); vedaweb_geldner (CC BY-NC-SA 4.0); vedaweb_grassmann (CC BY-NC-SA 4.0); vedaweb_griffith (CC BY-NC-SA 4.0); vedaweb_lubotsky (CC BY-NC-SA 4.0); vedaweb_macdonell (CC BY-NC-SA 4.0); vedaweb_mueller (CC BY-NC-SA 4.0); vedaweb_oldenberg (CC BY-NC-SA 4.0); vedaweb_otto (CC BY-NC-SA 4.0); vedaweb_padapatha (CC BY-NC-SA 4.0); vedaweb_renou (CC BY-NC-SA 4.0); vedaweb_stanza_properties (CC BY 4.0); vedaweb_strata (CC BY 4.0); vedaweb_vnh (CC BY-NC-SA 4.0); vedaweb_zurich (CC BY 4.0); wilson_archive (Public Domain); wsc2023_anukramani (Apache-2.0)"
+      }
+    },
+    {
+      "query_id": "test_fac_01",
+      "split": "test",
+      "language": "english",
+      "category": "factual",
+      "query": "In the Rigveda gambler's lament, which mantra states that his devoted wife was gracious and never angry yet he alienated her for the die's single throw?",
+      "expected_references": [
+        "RV 10.34.2"
+      ],
+      "should_abstain": false,
+      "notes": "",
+      "verification": {
+        "curated_label": "manual_corpus_verified",
+        "verified_against_corpus": true,
+        "verification_method": "Read-only SQLite lookup on RV 10.34.2 Griffith/Wilson translation and Devanagari",
+        "evidence_summary": "Verified RV 10.34.2 ('She never vexed me nor was angry with me... mine own devoted wife I alienated').",
+        "negative_check_terms": [],
+        "verified_source_ids": [
+          "vedaweb_zurich",
+          "vedaweb_eichler",
+          "vedaweb_padapatha",
+          "wsc2023_anukramani",
+          "vedaweb_macdonell",
+          "vedaweb_grassmann",
+          "wilson_archive",
+          "vedaweb_geldner",
+          "vedaweb_griffith",
+          "vedaweb_elizarenkova",
+          "dcs_conllu"
+        ],
+        "source_license_names": [
+          "CC BY 4.0",
+          "CC BY-NC-SA 4.0",
+          "Apache-2.0",
+          "Public Domain",
+          "CC BY 4.0 / CC BY 3.0"
+        ],
+        "contains_nc_sa": true,
+        "attribution_summary": "VedaWeb (zurich) [Rigveda - University of Zurich (VedaWeb edition 2020, 2023, 2024), CC BY 4.0]; VedaWeb (eichler) [Ṛgveda-Saṁhitā (VedaWeb edition 2020, 2023, 2024), CC BY-NC-SA 4.0]; VedaWeb (padapatha) [Ṛgvedasaṃhitā, Padapāṭha (VedaWeb edition 2020), CC BY-NC-SA 4.0]; WSC2023 Digital Rig Vedic Index (Anukramaṇī) [WSC 2023 Computational Sanskrit & Digital Humanities, Apache-2.0]; VedaWeb (macdonell) [Hymns from the Rigveda — Selected and Metrically Translated (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (grassmann) [Rig-Veda (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Rig-Veda-Sanhitā (H.H. Wilson Public-Domain Scans) [Trübner & Co. / Wm. H. Allen / Ashtekar Poona 1854–1888 (Vols. 1–6), Public Domain]; VedaWeb (geldner) [Der Rig-Veda, Part 1-3: Aus dem Sanskrit ins Deutsche Übersetzt und mit einem laufenden Kommentar versehen von Karl Friedrich Geldner (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (griffith) [The Hymns of the Rigveda — Translated with a popular commentary by (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (elizarenkova) [Rigveda : Ṛgvēdasaṃhitā (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Digital Corpus of Sanskrit (DCS) — Ṛgveda CoNLL-U [OliverHellwig/sanskrit (dcs/data/conllu/files/Ṛgveda) + sanskrit-texts/rigveda (LREC 2018), CC BY 4.0 / CC BY 3.0]"
+      }
+    },
+    {
+      "query_id": "test_fac_02",
+      "split": "test",
+      "language": "english",
+      "category": "factual",
+      "query": "Which mantra in the creation hymn points out that the Gods themselves came after this world's production and asks who truly knows whence creation arose?",
+      "expected_references": [
+        "RV 10.129.6"
+      ],
+      "should_abstain": false,
+      "notes": "",
+      "verification": {
+        "curated_label": "manual_corpus_verified",
+        "verified_against_corpus": true,
+        "verification_method": "Read-only SQLite lookup on RV 10.129.6 Griffith/Wilson translation",
+        "evidence_summary": "Verified RV 10.129.6 ('arvāg devā asya visarjanena - The Gods are later than this world's production').",
+        "negative_check_terms": [],
+        "verified_source_ids": [
+          "vedaweb_zurich",
+          "vedaweb_eichler",
+          "vedaweb_padapatha",
+          "wsc2023_anukramani",
+          "vedaweb_macdonell",
+          "vedaweb_grassmann",
+          "wilson_archive",
+          "vedaweb_geldner",
+          "vedaweb_griffith",
+          "vedaweb_elizarenkova",
+          "dcs_conllu"
+        ],
+        "source_license_names": [
+          "CC BY 4.0",
+          "CC BY-NC-SA 4.0",
+          "Apache-2.0",
+          "Public Domain",
+          "CC BY 4.0 / CC BY 3.0"
+        ],
+        "contains_nc_sa": true,
+        "attribution_summary": "VedaWeb (zurich) [Rigveda - University of Zurich (VedaWeb edition 2020, 2023, 2024), CC BY 4.0]; VedaWeb (eichler) [Ṛgveda-Saṁhitā (VedaWeb edition 2020, 2023, 2024), CC BY-NC-SA 4.0]; VedaWeb (padapatha) [Ṛgvedasaṃhitā, Padapāṭha (VedaWeb edition 2020), CC BY-NC-SA 4.0]; WSC2023 Digital Rig Vedic Index (Anukramaṇī) [WSC 2023 Computational Sanskrit & Digital Humanities, Apache-2.0]; VedaWeb (macdonell) [Hymns from the Rigveda — Selected and Metrically Translated (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (grassmann) [Rig-Veda (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Rig-Veda-Sanhitā (H.H. Wilson Public-Domain Scans) [Trübner & Co. / Wm. H. Allen / Ashtekar Poona 1854–1888 (Vols. 1–6), Public Domain]; VedaWeb (geldner) [Der Rig-Veda, Part 1-3: Aus dem Sanskrit ins Deutsche Übersetzt und mit einem laufenden Kommentar versehen von Karl Friedrich Geldner (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (griffith) [The Hymns of the Rigveda — Translated with a popular commentary by (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (elizarenkova) [Rigveda : Ṛgvēdasaṃhitā (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Digital Corpus of Sanskrit (DCS) — Ṛgveda CoNLL-U [OliverHellwig/sanskrit (dcs/data/conllu/files/Ṛgveda) + sanskrit-texts/rigveda (LREC 2018), CC BY 4.0 / CC BY 3.0]"
+      }
+    },
+    {
+      "query_id": "test_fac_03",
+      "split": "test",
+      "language": "devanagari",
+      "category": "factual",
+      "query": "शुनःशेप द्वारा वरुण से ऊपर, मध्य और नीचे के तीनों पाशों को खोलकर अदिति के प्रति अनागस बनाने की प्रार्थना किस ऋग्वेद मन्त्र में है?",
+      "expected_references": [
+        "RV 1.24.15"
+      ],
+      "should_abstain": false,
+      "notes": "",
+      "verification": {
+        "curated_label": "manual_corpus_verified",
+        "verified_against_corpus": true,
+        "verification_method": "Read-only SQLite lookup on RV 1.24.15 Devanagari & Rishi Śunaḥśepa metadata",
+        "evidence_summary": "Verified RV 1.24.15 ('उदुत्तमं वरुण पाशमस्मदवाधमं वि मध्यमं श्रथाय') seen by ājīgartiḥ śunaḥśepaḥ.",
+        "negative_check_terms": [],
+        "verified_source_ids": [
+          "vedaweb_zurich",
+          "vedaweb_eichler",
+          "vedaweb_padapatha",
+          "wsc2023_anukramani",
+          "vedaweb_grassmann",
+          "vedaweb_geldner",
+          "vedaweb_renou",
+          "vedaweb_griffith",
+          "vedaweb_otto",
+          "vedaweb_elizarenkova",
+          "dcs_conllu"
+        ],
+        "source_license_names": [
+          "CC BY 4.0",
+          "CC BY-NC-SA 4.0",
+          "Apache-2.0",
+          "CC BY 4.0 / CC BY 3.0"
+        ],
+        "contains_nc_sa": true,
+        "attribution_summary": "VedaWeb (zurich) [Rigveda - University of Zurich (VedaWeb edition 2020, 2023, 2024), CC BY 4.0]; VedaWeb (eichler) [Ṛgveda-Saṁhitā (VedaWeb edition 2020, 2023, 2024), CC BY-NC-SA 4.0]; VedaWeb (padapatha) [Ṛgvedasaṃhitā, Padapāṭha (VedaWeb edition 2020), CC BY-NC-SA 4.0]; WSC2023 Digital Rig Vedic Index (Anukramaṇī) [WSC 2023 Computational Sanskrit & Digital Humanities, Apache-2.0]; VedaWeb (grassmann) [Rig-Veda (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (geldner) [Der Rig-Veda, Part 1-3: Aus dem Sanskrit ins Deutsche Übersetzt und mit einem laufenden Kommentar versehen von Karl Friedrich Geldner (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (renou) [Études védiques et pāṇinéennes (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (griffith) [The Hymns of the Rigveda — Translated with a popular commentary by (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (otto) [Varuna-Hymnen des Rig-Veda — Übersetzt von (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (elizarenkova) [Rigveda : Ṛgvēdasaṃhitā (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Digital Corpus of Sanskrit (DCS) — Ṛgveda CoNLL-U [OliverHellwig/sanskrit (dcs/data/conllu/files/Ṛgveda) + sanskrit-texts/rigveda (LREC 2018), CC BY 4.0 / CC BY 3.0]"
+      }
+    },
+    {
+      "query_id": "test_fac_04",
+      "split": "test",
+      "language": "devanagari",
+      "category": "factual",
+      "query": "किस ऋग्वेद मन्त्र में वसिष्ठ वरुण से पूछते हैं कि उनका कौन सा बड़ा अपराध (आगः) हुआ जिससे वरुण स्तोता सखा को मारना चाहते हैं?",
+      "expected_references": [
+        "RV 7.86.4"
+      ],
+      "should_abstain": false,
+      "notes": "",
+      "verification": {
+        "curated_label": "manual_corpus_verified",
+        "verified_against_corpus": true,
+        "verification_method": "Read-only SQLite lookup on RV 7.86.4 Devanagari, IAST, and Griffith translation",
+        "evidence_summary": "Verified RV 7.86.4 ('किमाग आस वरुण ज्येष्ठं यत्स्तोतारं जिघांससि सखायम्') composed by Vasistha.",
+        "negative_check_terms": [],
+        "verified_source_ids": [
+          "vedaweb_zurich",
+          "vedaweb_eichler",
+          "vedaweb_padapatha",
+          "wsc2023_anukramani",
+          "vedaweb_grassmann",
+          "wilson_archive",
+          "vedaweb_geldner",
+          "vedaweb_renou",
+          "vedaweb_griffith",
+          "vedaweb_otto",
+          "vedaweb_elizarenkova",
+          "dcs_conllu"
+        ],
+        "source_license_names": [
+          "CC BY 4.0",
+          "CC BY-NC-SA 4.0",
+          "Apache-2.0",
+          "Public Domain",
+          "CC BY 4.0 / CC BY 3.0"
+        ],
+        "contains_nc_sa": true,
+        "attribution_summary": "VedaWeb (zurich) [Rigveda - University of Zurich (VedaWeb edition 2020, 2023, 2024), CC BY 4.0]; VedaWeb (eichler) [Ṛgveda-Saṁhitā (VedaWeb edition 2020, 2023, 2024), CC BY-NC-SA 4.0]; VedaWeb (padapatha) [Ṛgvedasaṃhitā, Padapāṭha (VedaWeb edition 2020), CC BY-NC-SA 4.0]; WSC2023 Digital Rig Vedic Index (Anukramaṇī) [WSC 2023 Computational Sanskrit & Digital Humanities, Apache-2.0]; VedaWeb (grassmann) [Rig-Veda (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Rig-Veda-Sanhitā (H.H. Wilson Public-Domain Scans) [Trübner & Co. / Wm. H. Allen / Ashtekar Poona 1854–1888 (Vols. 1–6), Public Domain]; VedaWeb (geldner) [Der Rig-Veda, Part 1-3: Aus dem Sanskrit ins Deutsche Übersetzt und mit einem laufenden Kommentar versehen von Karl Friedrich Geldner (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (renou) [Études védiques et pāṇinéennes (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (griffith) [The Hymns of the Rigveda — Translated with a popular commentary by (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (otto) [Varuna-Hymnen des Rig-Veda — Übersetzt von (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (elizarenkova) [Rigveda : Ṛgvēdasaṃhitā (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Digital Corpus of Sanskrit (DCS) — Ṛgveda CoNLL-U [OliverHellwig/sanskrit (dcs/data/conllu/files/Ṛgveda) + sanskrit-texts/rigveda (LREC 2018), CC BY 4.0 / CC BY 3.0]"
+      }
+    },
+    {
+      "query_id": "test_fac_05",
+      "split": "test",
+      "language": "iast",
+      "category": "factual",
+      "query": "Which single mantra mentions the well of honey (madhva utsaḥ) abiding in the highest step (pade parame) of Viṣṇu?",
+      "expected_references": [
+        "RV 1.154.5"
+      ],
+      "should_abstain": false,
+      "notes": "",
+      "verification": {
+        "curated_label": "manual_corpus_verified",
+        "verified_against_corpus": true,
+        "verification_method": "Read-only SQLite lookup on RV 1.154.5 normalized IAST and Griffith",
+        "evidence_summary": "Verified RV 1.154.5 contains 'viṣṇoḥ pade parame madhva utsaḥ'.",
+        "negative_check_terms": [],
+        "verified_source_ids": [
+          "vedaweb_zurich",
+          "vedaweb_eichler",
+          "vedaweb_padapatha",
+          "wsc2023_anukramani",
+          "vedaweb_macdonell",
+          "vedaweb_grassmann",
+          "wilson_archive",
+          "vedaweb_geldner",
+          "vedaweb_renou",
+          "vedaweb_griffith",
+          "vedaweb_elizarenkova",
+          "dcs_conllu"
+        ],
+        "source_license_names": [
+          "CC BY 4.0",
+          "CC BY-NC-SA 4.0",
+          "Apache-2.0",
+          "Public Domain",
+          "CC BY 4.0 / CC BY 3.0"
+        ],
+        "contains_nc_sa": true,
+        "attribution_summary": "VedaWeb (zurich) [Rigveda - University of Zurich (VedaWeb edition 2020, 2023, 2024), CC BY 4.0]; VedaWeb (eichler) [Ṛgveda-Saṁhitā (VedaWeb edition 2020, 2023, 2024), CC BY-NC-SA 4.0]; VedaWeb (padapatha) [Ṛgvedasaṃhitā, Padapāṭha (VedaWeb edition 2020), CC BY-NC-SA 4.0]; WSC2023 Digital Rig Vedic Index (Anukramaṇī) [WSC 2023 Computational Sanskrit & Digital Humanities, Apache-2.0]; VedaWeb (macdonell) [Hymns from the Rigveda — Selected and Metrically Translated (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (grassmann) [Rig-Veda (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Rig-Veda-Sanhitā (H.H. Wilson Public-Domain Scans) [Trübner & Co. / Wm. H. Allen / Ashtekar Poona 1854–1888 (Vols. 1–6), Public Domain]; VedaWeb (geldner) [Der Rig-Veda, Part 1-3: Aus dem Sanskrit ins Deutsche Übersetzt und mit einem laufenden Kommentar versehen von Karl Friedrich Geldner (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (renou) [Études védiques et pāṇinéennes (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (griffith) [The Hymns of the Rigveda — Translated with a popular commentary by (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (elizarenkova) [Rigveda : Ṛgvēdasaṃhitā (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Digital Corpus of Sanskrit (DCS) — Ṛgveda CoNLL-U [OliverHellwig/sanskrit (dcs/data/conllu/files/Ṛgveda) + sanskrit-texts/rigveda (LREC 2018), CC BY 4.0 / CC BY 3.0]"
+      }
+    },
+    {
+      "query_id": "test_fac_06",
+      "split": "test",
+      "language": "sanskrit_oriented",
+      "category": "factual",
+      "query": "Which Rigveda mantra invokes hamsah sucisad vasur antariksasad identifying the radiant being dwelling in pure light, altar, water, kine, and rta?",
+      "expected_references": [
+        "RV 4.40.5"
+      ],
+      "should_abstain": false,
+      "notes": "",
+      "verification": {
+        "curated_label": "manual_corpus_verified",
+        "verified_against_corpus": true,
+        "verification_method": "Read-only SQLite lookup on RV 4.40.5 normalized IAST and Devanagari",
+        "evidence_summary": "Verified RV 4.40.5 ('haṃsaḥ śuciṣad vasur antarikṣasad... abjā gojā ṛtajā adrijā ṛtam').",
+        "negative_check_terms": [],
+        "verified_source_ids": [
+          "vedaweb_zurich",
+          "vedaweb_eichler",
+          "vedaweb_padapatha",
+          "wsc2023_anukramani",
+          "vedaweb_grassmann",
+          "wilson_archive",
+          "vedaweb_geldner",
+          "vedaweb_renou",
+          "vedaweb_griffith",
+          "vedaweb_elizarenkova",
+          "dcs_conllu"
+        ],
+        "source_license_names": [
+          "CC BY 4.0",
+          "CC BY-NC-SA 4.0",
+          "Apache-2.0",
+          "Public Domain",
+          "CC BY 4.0 / CC BY 3.0"
+        ],
+        "contains_nc_sa": true,
+        "attribution_summary": "VedaWeb (zurich) [Rigveda - University of Zurich (VedaWeb edition 2020, 2023, 2024), CC BY 4.0]; VedaWeb (eichler) [Ṛgveda-Saṁhitā (VedaWeb edition 2020, 2023, 2024), CC BY-NC-SA 4.0]; VedaWeb (padapatha) [Ṛgvedasaṃhitā, Padapāṭha (VedaWeb edition 2020), CC BY-NC-SA 4.0]; WSC2023 Digital Rig Vedic Index (Anukramaṇī) [WSC 2023 Computational Sanskrit & Digital Humanities, Apache-2.0]; VedaWeb (grassmann) [Rig-Veda (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Rig-Veda-Sanhitā (H.H. Wilson Public-Domain Scans) [Trübner & Co. / Wm. H. Allen / Ashtekar Poona 1854–1888 (Vols. 1–6), Public Domain]; VedaWeb (geldner) [Der Rig-Veda, Part 1-3: Aus dem Sanskrit ins Deutsche Übersetzt und mit einem laufenden Kommentar versehen von Karl Friedrich Geldner (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (renou) [Études védiques et pāṇinéennes (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (griffith) [The Hymns of the Rigveda — Translated with a popular commentary by (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (elizarenkova) [Rigveda : Ṛgvēdasaṃhitā (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Digital Corpus of Sanskrit (DCS) — Ṛgveda CoNLL-U [OliverHellwig/sanskrit (dcs/data/conllu/files/Ṛgveda) + sanskrit-texts/rigveda (LREC 2018), CC BY 4.0 / CC BY 3.0]"
+      }
+    },
+    {
+      "query_id": "test_dei_01",
+      "split": "test",
+      "language": "english",
+      "category": "deity",
+      "query": "Which six Rigveda mantras are addressed exclusively to Aranyani, deity of the forest wilderness?",
+      "expected_references": [
+        "RV 10.146.1",
+        "RV 10.146.2",
+        "RV 10.146.3",
+        "RV 10.146.4",
+        "RV 10.146.5",
+        "RV 10.146.6"
+      ],
+      "should_abstain": false,
+      "notes": "",
+      "verification": {
+        "curated_label": "manual_corpus_verified",
+        "verified_against_corpus": true,
+        "verification_method": "KG Devata node query for 'araṇyānī' + SQLite devata_json exact match",
+        "evidence_summary": "Verified complete set of 6 mantras (RV 10.146.1-6) with devata ['araṇyānī'].",
+        "negative_check_terms": [],
+        "verified_source_ids": [
+          "vedaweb_zurich",
+          "vedaweb_eichler",
+          "vedaweb_padapatha",
+          "wsc2023_anukramani",
+          "vedaweb_macdonell",
+          "vedaweb_grassmann",
+          "wilson_archive",
+          "vedaweb_geldner",
+          "vedaweb_griffith",
+          "vedaweb_elizarenkova",
+          "dcs_conllu"
+        ],
+        "source_license_names": [
+          "CC BY 4.0",
+          "CC BY-NC-SA 4.0",
+          "Apache-2.0",
+          "Public Domain",
+          "CC BY 4.0 / CC BY 3.0"
+        ],
+        "contains_nc_sa": true,
+        "attribution_summary": "VedaWeb (zurich) [Rigveda - University of Zurich (VedaWeb edition 2020, 2023, 2024), CC BY 4.0]; VedaWeb (eichler) [Ṛgveda-Saṁhitā (VedaWeb edition 2020, 2023, 2024), CC BY-NC-SA 4.0]; VedaWeb (padapatha) [Ṛgvedasaṃhitā, Padapāṭha (VedaWeb edition 2020), CC BY-NC-SA 4.0]; WSC2023 Digital Rig Vedic Index (Anukramaṇī) [WSC 2023 Computational Sanskrit & Digital Humanities, Apache-2.0]; VedaWeb (macdonell) [Hymns from the Rigveda — Selected and Metrically Translated (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (grassmann) [Rig-Veda (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Rig-Veda-Sanhitā (H.H. Wilson Public-Domain Scans) [Trübner & Co. / Wm. H. Allen / Ashtekar Poona 1854–1888 (Vols. 1–6), Public Domain]; VedaWeb (geldner) [Der Rig-Veda, Part 1-3: Aus dem Sanskrit ins Deutsche Übersetzt und mit einem laufenden Kommentar versehen von Karl Friedrich Geldner (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (griffith) [The Hymns of the Rigveda — Translated with a popular commentary by (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (elizarenkova) [Rigveda : Ṛgvēdasaṃhitā (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Digital Corpus of Sanskrit (DCS) — Ṛgveda CoNLL-U [OliverHellwig/sanskrit (dcs/data/conllu/files/Ṛgveda) + sanskrit-texts/rigveda (LREC 2018), CC BY 4.0 / CC BY 3.0]"
+      }
+    },
+    {
+      "query_id": "test_dei_02",
+      "split": "test",
+      "language": "devanagari",
+      "category": "deity",
+      "query": "मण्डूकाः देवता को समर्पित ऋग्वेद के समग्र दस मण्डूकसूक्त मन्त्र कौन से हैं?",
+      "expected_references": [
+        "RV 7.103.1",
+        "RV 7.103.2",
+        "RV 7.103.3",
+        "RV 7.103.4",
+        "RV 7.103.5",
+        "RV 7.103.6",
+        "RV 7.103.7",
+        "RV 7.103.8",
+        "RV 7.103.9",
+        "RV 7.103.10"
+      ],
+      "should_abstain": false,
+      "notes": "",
+      "verification": {
+        "curated_label": "manual_corpus_verified",
+        "verified_against_corpus": true,
+        "verification_method": "KG Devata node query for 'maṇḍūkāḥ' + SQLite devata_json exact match",
+        "evidence_summary": "Verified complete set of 10 mantras (RV 7.103.1-10) with devata ['maṇḍūkāḥ'].",
+        "negative_check_terms": [],
+        "verified_source_ids": [
+          "vedaweb_zurich",
+          "vedaweb_eichler",
+          "vedaweb_padapatha",
+          "wsc2023_anukramani",
+          "vedaweb_macdonell",
+          "vedaweb_grassmann",
+          "wilson_archive",
+          "vedaweb_geldner",
+          "vedaweb_griffith",
+          "vedaweb_elizarenkova",
+          "dcs_conllu"
+        ],
+        "source_license_names": [
+          "CC BY 4.0",
+          "CC BY-NC-SA 4.0",
+          "Apache-2.0",
+          "Public Domain",
+          "CC BY 4.0 / CC BY 3.0"
+        ],
+        "contains_nc_sa": true,
+        "attribution_summary": "VedaWeb (zurich) [Rigveda - University of Zurich (VedaWeb edition 2020, 2023, 2024), CC BY 4.0]; VedaWeb (eichler) [Ṛgveda-Saṁhitā (VedaWeb edition 2020, 2023, 2024), CC BY-NC-SA 4.0]; VedaWeb (padapatha) [Ṛgvedasaṃhitā, Padapāṭha (VedaWeb edition 2020), CC BY-NC-SA 4.0]; WSC2023 Digital Rig Vedic Index (Anukramaṇī) [WSC 2023 Computational Sanskrit & Digital Humanities, Apache-2.0]; VedaWeb (macdonell) [Hymns from the Rigveda — Selected and Metrically Translated (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (grassmann) [Rig-Veda (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Rig-Veda-Sanhitā (H.H. Wilson Public-Domain Scans) [Trübner & Co. / Wm. H. Allen / Ashtekar Poona 1854–1888 (Vols. 1–6), Public Domain]; VedaWeb (geldner) [Der Rig-Veda, Part 1-3: Aus dem Sanskrit ins Deutsche Übersetzt und mit einem laufenden Kommentar versehen von Karl Friedrich Geldner (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (griffith) [The Hymns of the Rigveda — Translated with a popular commentary by (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (elizarenkova) [Rigveda : Ṛgvēdasaṃhitā (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Digital Corpus of Sanskrit (DCS) — Ṛgveda CoNLL-U [OliverHellwig/sanskrit (dcs/data/conllu/files/Ṛgveda) + sanskrit-texts/rigveda (LREC 2018), CC BY 4.0 / CC BY 3.0]"
+      }
+    },
+    {
+      "query_id": "test_dei_03",
+      "split": "test",
+      "language": "iast",
+      "category": "deity",
+      "query": "Which three mantras in the Rigveda share the devatā designation sañjñānam (harmonious unanimity)?",
+      "expected_references": [
+        "RV 10.191.2",
+        "RV 10.191.3",
+        "RV 10.191.4"
+      ],
+      "should_abstain": false,
+      "notes": "",
+      "verification": {
+        "curated_label": "manual_corpus_verified",
+        "verified_against_corpus": true,
+        "verification_method": "KG Devata node query for 'sañjñānam' + SQLite devata_json exact match",
+        "evidence_summary": "Verified complete set of 3 mantras (RV 10.191.2-4) with devata ['sañjñānam'].",
+        "negative_check_terms": [],
+        "verified_source_ids": [
+          "vedaweb_zurich",
+          "vedaweb_eichler",
+          "vedaweb_padapatha",
+          "wsc2023_anukramani",
+          "vedaweb_grassmann",
+          "vedaweb_geldner",
+          "vedaweb_griffith",
+          "vedaweb_elizarenkova",
+          "dcs_conllu"
+        ],
+        "source_license_names": [
+          "CC BY 4.0",
+          "CC BY-NC-SA 4.0",
+          "Apache-2.0",
+          "CC BY 4.0 / CC BY 3.0"
+        ],
+        "contains_nc_sa": true,
+        "attribution_summary": "VedaWeb (zurich) [Rigveda - University of Zurich (VedaWeb edition 2020, 2023, 2024), CC BY 4.0]; VedaWeb (eichler) [Ṛgveda-Saṁhitā (VedaWeb edition 2020, 2023, 2024), CC BY-NC-SA 4.0]; VedaWeb (padapatha) [Ṛgvedasaṃhitā, Padapāṭha (VedaWeb edition 2020), CC BY-NC-SA 4.0]; WSC2023 Digital Rig Vedic Index (Anukramaṇī) [WSC 2023 Computational Sanskrit & Digital Humanities, Apache-2.0]; VedaWeb (grassmann) [Rig-Veda (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (geldner) [Der Rig-Veda, Part 1-3: Aus dem Sanskrit ins Deutsche Übersetzt und mit einem laufenden Kommentar versehen von Karl Friedrich Geldner (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (griffith) [The Hymns of the Rigveda — Translated with a popular commentary by (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (elizarenkova) [Rigveda : Ṛgvēdasaṃhitā (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Digital Corpus of Sanskrit (DCS) — Ṛgveda CoNLL-U [OliverHellwig/sanskrit (dcs/data/conllu/files/Ṛgveda) + sanskrit-texts/rigveda (LREC 2018), CC BY 4.0 / CC BY 3.0]"
+      }
+    },
+    {
+      "query_id": "test_dei_04",
+      "split": "test",
+      "language": "sanskrit_oriented",
+      "category": "deity",
+      "query": "Which four Rigveda mantras in the Gambler's Hymn carry the specific Anukramani devata aksah (the dice)?",
+      "expected_references": [
+        "RV 10.34.1",
+        "RV 10.34.7",
+        "RV 10.34.9",
+        "RV 10.34.12"
+      ],
+      "should_abstain": false,
+      "notes": "",
+      "verification": {
+        "curated_label": "manual_corpus_verified",
+        "verified_against_corpus": true,
+        "verification_method": "KG Devata node query for 'akṣāḥ' + SQLite devata_json exact match",
+        "evidence_summary": "Verified complete set of 4 mantras (RV 10.34.1, 10.34.7, 10.34.9, 10.34.12) with devata ['akṣāḥ'].",
+        "negative_check_terms": [],
+        "verified_source_ids": [
+          "vedaweb_zurich",
+          "vedaweb_eichler",
+          "vedaweb_padapatha",
+          "wsc2023_anukramani",
+          "vedaweb_macdonell",
+          "vedaweb_grassmann",
+          "vedaweb_geldner",
+          "vedaweb_griffith",
+          "vedaweb_elizarenkova",
+          "wilson_archive",
+          "dcs_conllu"
+        ],
+        "source_license_names": [
+          "CC BY 4.0",
+          "CC BY-NC-SA 4.0",
+          "Apache-2.0",
+          "Public Domain",
+          "CC BY 4.0 / CC BY 3.0"
+        ],
+        "contains_nc_sa": true,
+        "attribution_summary": "VedaWeb (zurich) [Rigveda - University of Zurich (VedaWeb edition 2020, 2023, 2024), CC BY 4.0]; VedaWeb (eichler) [Ṛgveda-Saṁhitā (VedaWeb edition 2020, 2023, 2024), CC BY-NC-SA 4.0]; VedaWeb (padapatha) [Ṛgvedasaṃhitā, Padapāṭha (VedaWeb edition 2020), CC BY-NC-SA 4.0]; WSC2023 Digital Rig Vedic Index (Anukramaṇī) [WSC 2023 Computational Sanskrit & Digital Humanities, Apache-2.0]; VedaWeb (macdonell) [Hymns from the Rigveda — Selected and Metrically Translated (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (grassmann) [Rig-Veda (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (geldner) [Der Rig-Veda, Part 1-3: Aus dem Sanskrit ins Deutsche Übersetzt und mit einem laufenden Kommentar versehen von Karl Friedrich Geldner (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (griffith) [The Hymns of the Rigveda — Translated with a popular commentary by (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (elizarenkova) [Rigveda : Ṛgvēdasaṃhitā (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Rig-Veda-Sanhitā (H.H. Wilson Public-Domain Scans) [Trübner & Co. / Wm. H. Allen / Ashtekar Poona 1854–1888 (Vols. 1–6), Public Domain]; Digital Corpus of Sanskrit (DCS) — Ṛgveda CoNLL-U [OliverHellwig/sanskrit (dcs/data/conllu/files/Ṛgveda) + sanskrit-texts/rigveda (LREC 2018), CC BY 4.0 / CC BY 3.0]"
+      }
+    },
+    {
+      "query_id": "test_dei_05",
+      "split": "test",
+      "language": "sanskrit_oriented",
+      "category": "deity",
+      "query": "Which three Rigveda mantras carry the exact Anukramani devata label vak (Speech personified, across Mandalas 1 and 8)?",
+      "expected_references": [
+        "RV 1.164.45",
+        "RV 8.100.10",
+        "RV 8.100.11"
+      ],
+      "should_abstain": false,
+      "notes": "",
+      "verification": {
+        "curated_label": "manual_corpus_verified",
+        "verified_against_corpus": true,
+        "verification_method": "KG Devata node query for exact 'vāk' + SQLite devata_json exact match",
+        "evidence_summary": "Verified complete set of 3 mantras (RV 1.164.45, RV 8.100.10, RV 8.100.11) with devata ['vāk'].",
+        "negative_check_terms": [],
+        "verified_source_ids": [
+          "vedaweb_zurich",
+          "vedaweb_eichler",
+          "vedaweb_padapatha",
+          "wsc2023_anukramani",
+          "vedaweb_grassmann",
+          "wilson_archive",
+          "vedaweb_geldner",
+          "vedaweb_griffith",
+          "vedaweb_elizarenkova",
+          "dcs_conllu"
+        ],
+        "source_license_names": [
+          "CC BY 4.0",
+          "CC BY-NC-SA 4.0",
+          "Apache-2.0",
+          "Public Domain",
+          "CC BY 4.0 / CC BY 3.0"
+        ],
+        "contains_nc_sa": true,
+        "attribution_summary": "VedaWeb (zurich) [Rigveda - University of Zurich (VedaWeb edition 2020, 2023, 2024), CC BY 4.0]; VedaWeb (eichler) [Ṛgveda-Saṁhitā (VedaWeb edition 2020, 2023, 2024), CC BY-NC-SA 4.0]; VedaWeb (padapatha) [Ṛgvedasaṃhitā, Padapāṭha (VedaWeb edition 2020), CC BY-NC-SA 4.0]; WSC2023 Digital Rig Vedic Index (Anukramaṇī) [WSC 2023 Computational Sanskrit & Digital Humanities, Apache-2.0]; VedaWeb (grassmann) [Rig-Veda (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Rig-Veda-Sanhitā (H.H. Wilson Public-Domain Scans) [Trübner & Co. / Wm. H. Allen / Ashtekar Poona 1854–1888 (Vols. 1–6), Public Domain]; VedaWeb (geldner) [Der Rig-Veda, Part 1-3: Aus dem Sanskrit ins Deutsche Übersetzt und mit einem laufenden Kommentar versehen von Karl Friedrich Geldner (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (griffith) [The Hymns of the Rigveda — Translated with a popular commentary by (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (elizarenkova) [Rigveda : Ṛgvēdasaṃhitā (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Digital Corpus of Sanskrit (DCS) — Ṛgveda CoNLL-U [OliverHellwig/sanskrit (dcs/data/conllu/files/Ṛgveda) + sanskrit-texts/rigveda (LREC 2018), CC BY 4.0 / CC BY 3.0]"
+      }
+    },
+    {
+      "query_id": "test_ris_01",
+      "split": "test",
+      "language": "english",
+      "category": "rishi",
+      "query": "Which six Rigveda mantras in Mandala 5 are attributed by the Anukramani to the female seer Atreyi Visvavara?",
+      "expected_references": [
+        "RV 5.28.1",
+        "RV 5.28.2",
+        "RV 5.28.3",
+        "RV 5.28.4",
+        "RV 5.28.5",
+        "RV 5.28.6"
+      ],
+      "should_abstain": false,
+      "notes": "",
+      "verification": {
+        "curated_label": "manual_corpus_verified",
+        "verified_against_corpus": true,
+        "verification_method": "KG Rishi node query for 'ātreyī viśvavārā' + SQLite rishi_json check",
+        "evidence_summary": "Verified complete set of 6 mantras (RV 5.28.1-6) with rishi ['ātreyī viśvavārā'].",
+        "negative_check_terms": [],
+        "verified_source_ids": [
+          "vedaweb_zurich",
+          "vedaweb_eichler",
+          "vedaweb_padapatha",
+          "wsc2023_anukramani",
+          "vedaweb_grassmann",
+          "vedaweb_oldenberg",
+          "vedaweb_geldner",
+          "vedaweb_renou",
+          "vedaweb_griffith",
+          "vedaweb_elizarenkova",
+          "wilson_archive",
+          "dcs_conllu"
+        ],
+        "source_license_names": [
+          "CC BY 4.0",
+          "CC BY-NC-SA 4.0",
+          "Apache-2.0",
+          "Public Domain",
+          "CC BY 4.0 / CC BY 3.0"
+        ],
+        "contains_nc_sa": true,
+        "attribution_summary": "VedaWeb (zurich) [Rigveda - University of Zurich (VedaWeb edition 2020, 2023, 2024), CC BY 4.0]; VedaWeb (eichler) [Ṛgveda-Saṁhitā (VedaWeb edition 2020, 2023, 2024), CC BY-NC-SA 4.0]; VedaWeb (padapatha) [Ṛgvedasaṃhitā, Padapāṭha (VedaWeb edition 2020), CC BY-NC-SA 4.0]; WSC2023 Digital Rig Vedic Index (Anukramaṇī) [WSC 2023 Computational Sanskrit & Digital Humanities, Apache-2.0]; VedaWeb (grassmann) [Rig-Veda (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (oldenberg) [Vedic Hymns — Part 2. Hymns to Agni (Mandalas I-V) (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (geldner) [Der Rig-Veda, Part 1-3: Aus dem Sanskrit ins Deutsche Übersetzt und mit einem laufenden Kommentar versehen von Karl Friedrich Geldner (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (renou) [Études védiques et pāṇinéennes (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (griffith) [The Hymns of the Rigveda — Translated with a popular commentary by (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (elizarenkova) [Rigveda : Ṛgvēdasaṃhitā (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Rig-Veda-Sanhitā (H.H. Wilson Public-Domain Scans) [Trübner & Co. / Wm. H. Allen / Ashtekar Poona 1854–1888 (Vols. 1–6), Public Domain]; Digital Corpus of Sanskrit (DCS) — Ṛgveda CoNLL-U [OliverHellwig/sanskrit (dcs/data/conllu/files/Ṛgveda) + sanskrit-texts/rigveda (LREC 2018), CC BY 4.0 / CC BY 3.0]"
+      }
+    },
+    {
+      "query_id": "test_ris_02",
+      "split": "test",
+      "language": "devanagari",
+      "category": "rishi",
+      "query": "आत्रेय्यपाला (अपाला आत्रेयी) ऋषिका द्वारा दृष्ट समग्र सात ऋग्वेद मन्त्र कौन से हैं?",
+      "expected_references": [
+        "RV 8.91.1",
+        "RV 8.91.2",
+        "RV 8.91.3",
+        "RV 8.91.4",
+        "RV 8.91.5",
+        "RV 8.91.6",
+        "RV 8.91.7"
+      ],
+      "should_abstain": false,
+      "notes": "",
+      "verification": {
+        "curated_label": "manual_corpus_verified",
+        "verified_against_corpus": true,
+        "verification_method": "KG Rishi node query for 'ātreyyapālā' + SQLite rishi_json check",
+        "evidence_summary": "Verified complete set of 7 mantras (RV 8.91.1-7) with rishi ['ātreyyapālā'].",
+        "negative_check_terms": [],
+        "verified_source_ids": [
+          "vedaweb_zurich",
+          "vedaweb_eichler",
+          "vedaweb_padapatha",
+          "wsc2023_anukramani",
+          "vedaweb_grassmann",
+          "wilson_archive",
+          "vedaweb_geldner",
+          "vedaweb_griffith",
+          "vedaweb_elizarenkova",
+          "dcs_conllu"
+        ],
+        "source_license_names": [
+          "CC BY 4.0",
+          "CC BY-NC-SA 4.0",
+          "Apache-2.0",
+          "Public Domain",
+          "CC BY 4.0 / CC BY 3.0"
+        ],
+        "contains_nc_sa": true,
+        "attribution_summary": "VedaWeb (zurich) [Rigveda - University of Zurich (VedaWeb edition 2020, 2023, 2024), CC BY 4.0]; VedaWeb (eichler) [Ṛgveda-Saṁhitā (VedaWeb edition 2020, 2023, 2024), CC BY-NC-SA 4.0]; VedaWeb (padapatha) [Ṛgvedasaṃhitā, Padapāṭha (VedaWeb edition 2020), CC BY-NC-SA 4.0]; WSC2023 Digital Rig Vedic Index (Anukramaṇī) [WSC 2023 Computational Sanskrit & Digital Humanities, Apache-2.0]; VedaWeb (grassmann) [Rig-Veda (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Rig-Veda-Sanhitā (H.H. Wilson Public-Domain Scans) [Trübner & Co. / Wm. H. Allen / Ashtekar Poona 1854–1888 (Vols. 1–6), Public Domain]; VedaWeb (geldner) [Der Rig-Veda, Part 1-3: Aus dem Sanskrit ins Deutsche Übersetzt und mit einem laufenden Kommentar versehen von Karl Friedrich Geldner (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (griffith) [The Hymns of the Rigveda — Translated with a popular commentary by (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (elizarenkova) [Rigveda : Ṛgvēdasaṃhitā (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Digital Corpus of Sanskrit (DCS) — Ṛgveda CoNLL-U [OliverHellwig/sanskrit (dcs/data/conllu/files/Ṛgveda) + sanskrit-texts/rigveda (LREC 2018), CC BY 4.0 / CC BY 3.0]"
+      }
+    },
+    {
+      "query_id": "test_ris_03",
+      "split": "test",
+      "language": "iast",
+      "category": "rishi",
+      "query": "Which nine Rigveda mantras in praise of rivers were composed by Rishi praiyamedhaḥ sindhukṣit?",
+      "expected_references": [
+        "RV 10.75.1",
+        "RV 10.75.2",
+        "RV 10.75.3",
+        "RV 10.75.4",
+        "RV 10.75.5",
+        "RV 10.75.6",
+        "RV 10.75.7",
+        "RV 10.75.8",
+        "RV 10.75.9"
+      ],
+      "should_abstain": false,
+      "notes": "",
+      "verification": {
+        "curated_label": "manual_corpus_verified",
+        "verified_against_corpus": true,
+        "verification_method": "KG Rishi node query for 'praiyamedhaḥ sindhukṣit' + SQLite rishi_json check",
+        "evidence_summary": "Verified complete set of 9 mantras (RV 10.75.1-9) with rishi ['praiyamedhaḥ sindhukṣit'].",
+        "negative_check_terms": [],
+        "verified_source_ids": [
+          "vedaweb_zurich",
+          "vedaweb_eichler",
+          "vedaweb_padapatha",
+          "wsc2023_anukramani",
+          "vedaweb_grassmann",
+          "wilson_archive",
+          "vedaweb_geldner",
+          "vedaweb_renou",
+          "vedaweb_griffith",
+          "vedaweb_elizarenkova",
+          "dcs_conllu"
+        ],
+        "source_license_names": [
+          "CC BY 4.0",
+          "CC BY-NC-SA 4.0",
+          "Apache-2.0",
+          "Public Domain",
+          "CC BY 4.0 / CC BY 3.0"
+        ],
+        "contains_nc_sa": true,
+        "attribution_summary": "VedaWeb (zurich) [Rigveda - University of Zurich (VedaWeb edition 2020, 2023, 2024), CC BY 4.0]; VedaWeb (eichler) [Ṛgveda-Saṁhitā (VedaWeb edition 2020, 2023, 2024), CC BY-NC-SA 4.0]; VedaWeb (padapatha) [Ṛgvedasaṃhitā, Padapāṭha (VedaWeb edition 2020), CC BY-NC-SA 4.0]; WSC2023 Digital Rig Vedic Index (Anukramaṇī) [WSC 2023 Computational Sanskrit & Digital Humanities, Apache-2.0]; VedaWeb (grassmann) [Rig-Veda (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Rig-Veda-Sanhitā (H.H. Wilson Public-Domain Scans) [Trübner & Co. / Wm. H. Allen / Ashtekar Poona 1854–1888 (Vols. 1–6), Public Domain]; VedaWeb (geldner) [Der Rig-Veda, Part 1-3: Aus dem Sanskrit ins Deutsche Übersetzt und mit einem laufenden Kommentar versehen von Karl Friedrich Geldner (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (renou) [Études védiques et pāṇinéennes (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (griffith) [The Hymns of the Rigveda — Translated with a popular commentary by (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (elizarenkova) [Rigveda : Ṛgvēdasaṃhitā (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Digital Corpus of Sanskrit (DCS) — Ṛgveda CoNLL-U [OliverHellwig/sanskrit (dcs/data/conllu/files/Ṛgveda) + sanskrit-texts/rigveda (LREC 2018), CC BY 4.0 / CC BY 3.0]"
+      }
+    },
+    {
+      "query_id": "test_ris_04",
+      "split": "test",
+      "language": "sanskrit_oriented",
+      "category": "rishi",
+      "query": "Which ten Rigveda mantras are assigned to rishi prajapatyo hiranyagarbhah?",
+      "expected_references": [
+        "RV 10.121.1",
+        "RV 10.121.2",
+        "RV 10.121.3",
+        "RV 10.121.4",
+        "RV 10.121.5",
+        "RV 10.121.6",
+        "RV 10.121.7",
+        "RV 10.121.8",
+        "RV 10.121.9",
+        "RV 10.121.10"
+      ],
+      "should_abstain": false,
+      "notes": "",
+      "verification": {
+        "curated_label": "manual_corpus_verified",
+        "verified_against_corpus": true,
+        "verification_method": "KG Rishi node query for 'prājapatyo hiraṇyagarbhaḥ' + SQLite rishi_json check",
+        "evidence_summary": "Verified complete set of 10 mantras (RV 10.121.1-10) with rishi ['prājapatyo hiraṇyagarbhaḥ'].",
+        "negative_check_terms": [],
+        "verified_source_ids": [
+          "vedaweb_zurich",
+          "vedaweb_eichler",
+          "vedaweb_padapatha",
+          "wsc2023_anukramani",
+          "vedaweb_mueller",
+          "vedaweb_grassmann",
+          "wilson_archive",
+          "vedaweb_geldner",
+          "vedaweb_griffith",
+          "vedaweb_elizarenkova",
+          "dcs_conllu"
+        ],
+        "source_license_names": [
+          "CC BY 4.0",
+          "CC BY-NC-SA 4.0",
+          "Apache-2.0",
+          "Public Domain",
+          "CC BY 4.0 / CC BY 3.0"
+        ],
+        "contains_nc_sa": true,
+        "attribution_summary": "VedaWeb (zurich) [Rigveda - University of Zurich (VedaWeb edition 2020, 2023, 2024), CC BY 4.0]; VedaWeb (eichler) [Ṛgveda-Saṁhitā (VedaWeb edition 2020, 2023, 2024), CC BY-NC-SA 4.0]; VedaWeb (padapatha) [Ṛgvedasaṃhitā, Padapāṭha (VedaWeb edition 2020), CC BY-NC-SA 4.0]; WSC2023 Digital Rig Vedic Index (Anukramaṇī) [WSC 2023 Computational Sanskrit & Digital Humanities, Apache-2.0]; VedaWeb (mueller) [Vedic Hymns — Part 1. Hymns to the Maruts, Rudra, Vâyu and Vâta. (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (grassmann) [Rig-Veda (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Rig-Veda-Sanhitā (H.H. Wilson Public-Domain Scans) [Trübner & Co. / Wm. H. Allen / Ashtekar Poona 1854–1888 (Vols. 1–6), Public Domain]; VedaWeb (geldner) [Der Rig-Veda, Part 1-3: Aus dem Sanskrit ins Deutsche Übersetzt und mit einem laufenden Kommentar versehen von Karl Friedrich Geldner (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (griffith) [The Hymns of the Rigveda — Translated with a popular commentary by (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (elizarenkova) [Rigveda : Ṛgvēdasaṃhitā (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Digital Corpus of Sanskrit (DCS) — Ṛgveda CoNLL-U [OliverHellwig/sanskrit (dcs/data/conllu/files/Ṛgveda) + sanskrit-texts/rigveda (LREC 2018), CC BY 4.0 / CC BY 3.0]"
+      }
+    },
+    {
+      "query_id": "test_cha_01",
+      "split": "test",
+      "language": "english",
+      "category": "chandas",
+      "query": "Which single Rigveda mantra is composed in the rare mahabrhati meter?",
+      "expected_references": [
+        "RV 8.35.23"
+      ],
+      "should_abstain": false,
+      "notes": "",
+      "verification": {
+        "curated_label": "manual_corpus_verified",
+        "verified_against_corpus": true,
+        "verification_method": "SQLite & KG Chandas query for exact chandas = 'mahābṛhatī'",
+        "evidence_summary": "Verified RV 8.35.23 is the sole Rigveda mantra with chandas = 'mahābṛhatī'.",
+        "negative_check_terms": [],
+        "verified_source_ids": [
+          "vedaweb_zurich",
+          "vedaweb_eichler",
+          "vedaweb_padapatha",
+          "wsc2023_anukramani",
+          "vedaweb_grassmann",
+          "wilson_archive",
+          "vedaweb_geldner",
+          "vedaweb_griffith",
+          "vedaweb_elizarenkova",
+          "dcs_conllu"
+        ],
+        "source_license_names": [
+          "CC BY 4.0",
+          "CC BY-NC-SA 4.0",
+          "Apache-2.0",
+          "Public Domain",
+          "CC BY 4.0 / CC BY 3.0"
+        ],
+        "contains_nc_sa": true,
+        "attribution_summary": "VedaWeb (zurich) [Rigveda - University of Zurich (VedaWeb edition 2020, 2023, 2024), CC BY 4.0]; VedaWeb (eichler) [Ṛgveda-Saṁhitā (VedaWeb edition 2020, 2023, 2024), CC BY-NC-SA 4.0]; VedaWeb (padapatha) [Ṛgvedasaṃhitā, Padapāṭha (VedaWeb edition 2020), CC BY-NC-SA 4.0]; WSC2023 Digital Rig Vedic Index (Anukramaṇī) [WSC 2023 Computational Sanskrit & Digital Humanities, Apache-2.0]; VedaWeb (grassmann) [Rig-Veda (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Rig-Veda-Sanhitā (H.H. Wilson Public-Domain Scans) [Trübner & Co. / Wm. H. Allen / Ashtekar Poona 1854–1888 (Vols. 1–6), Public Domain]; VedaWeb (geldner) [Der Rig-Veda, Part 1-3: Aus dem Sanskrit ins Deutsche Übersetzt und mit einem laufenden Kommentar versehen von Karl Friedrich Geldner (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (griffith) [The Hymns of the Rigveda — Translated with a popular commentary by (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (elizarenkova) [Rigveda : Ṛgvēdasaṃhitā (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Digital Corpus of Sanskrit (DCS) — Ṛgveda CoNLL-U [OliverHellwig/sanskrit (dcs/data/conllu/files/Ṛgveda) + sanskrit-texts/rigveda (LREC 2018), CC BY 4.0 / CC BY 3.0]"
+      }
+    },
+    {
+      "query_id": "test_cha_02",
+      "split": "test",
+      "language": "devanagari",
+      "category": "chandas",
+      "query": "ऋग्वेद में धृति छन्द (dhṛtiḥ chandas) में निबद्ध दो मन्त्र कौन से हैं?",
+      "expected_references": [
+        "RV 1.133.6",
+        "RV 4.1.3"
+      ],
+      "should_abstain": false,
+      "notes": "",
+      "verification": {
+        "curated_label": "manual_corpus_verified",
+        "verified_against_corpus": true,
+        "verification_method": "SQLite & KG Chandas query for exact chandas = 'dhṛtiḥ'",
+        "evidence_summary": "Verified RV 1.133.6 and RV 4.1.3 are the exact two mantras in dhṛtiḥ chandas.",
+        "negative_check_terms": [],
+        "verified_source_ids": [
+          "vedaweb_zurich",
+          "vedaweb_eichler",
+          "vedaweb_padapatha",
+          "wsc2023_anukramani",
+          "vedaweb_grassmann",
+          "wilson_archive",
+          "vedaweb_geldner",
+          "vedaweb_renou",
+          "vedaweb_griffith",
+          "vedaweb_elizarenkova",
+          "vedaweb_oldenberg",
+          "dcs_conllu"
+        ],
+        "source_license_names": [
+          "CC BY 4.0",
+          "CC BY-NC-SA 4.0",
+          "Apache-2.0",
+          "Public Domain",
+          "CC BY 4.0 / CC BY 3.0"
+        ],
+        "contains_nc_sa": true,
+        "attribution_summary": "VedaWeb (zurich) [Rigveda - University of Zurich (VedaWeb edition 2020, 2023, 2024), CC BY 4.0]; VedaWeb (eichler) [Ṛgveda-Saṁhitā (VedaWeb edition 2020, 2023, 2024), CC BY-NC-SA 4.0]; VedaWeb (padapatha) [Ṛgvedasaṃhitā, Padapāṭha (VedaWeb edition 2020), CC BY-NC-SA 4.0]; WSC2023 Digital Rig Vedic Index (Anukramaṇī) [WSC 2023 Computational Sanskrit & Digital Humanities, Apache-2.0]; VedaWeb (grassmann) [Rig-Veda (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Rig-Veda-Sanhitā (H.H. Wilson Public-Domain Scans) [Trübner & Co. / Wm. H. Allen / Ashtekar Poona 1854–1888 (Vols. 1–6), Public Domain]; VedaWeb (geldner) [Der Rig-Veda, Part 1-3: Aus dem Sanskrit ins Deutsche Übersetzt und mit einem laufenden Kommentar versehen von Karl Friedrich Geldner (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (renou) [Études védiques et pāṇinéennes (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (griffith) [The Hymns of the Rigveda — Translated with a popular commentary by (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (elizarenkova) [Rigveda : Ṛgvēdasaṃhitā (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (oldenberg) [Vedic Hymns — Part 2. Hymns to Agni (Mandalas I-V) (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Digital Corpus of Sanskrit (DCS) — Ṛgveda CoNLL-U [OliverHellwig/sanskrit (dcs/data/conllu/files/Ṛgveda) + sanskrit-texts/rigveda (LREC 2018), CC BY 4.0 / CC BY 3.0]"
+      }
+    },
+    {
+      "query_id": "test_cha_03",
+      "split": "test",
+      "language": "iast",
+      "category": "chandas",
+      "query": "Which single Rigveda mantra is composed in ādhṛtiḥ chandas?",
+      "expected_references": [
+        "RV 1.127.6"
+      ],
+      "should_abstain": false,
+      "notes": "",
+      "verification": {
+        "curated_label": "manual_corpus_verified",
+        "verified_against_corpus": true,
+        "verification_method": "SQLite & KG Chandas query for exact chandas = 'ādhṛtiḥ'",
+        "evidence_summary": "Verified RV 1.127.6 is the sole Rigveda mantra with chandas = 'ādhṛtiḥ'.",
+        "negative_check_terms": [],
+        "verified_source_ids": [
+          "vedaweb_zurich",
+          "vedaweb_eichler",
+          "vedaweb_padapatha",
+          "wsc2023_anukramani",
+          "vedaweb_grassmann",
+          "vedaweb_oldenberg",
+          "wilson_archive",
+          "vedaweb_geldner",
+          "vedaweb_renou",
+          "vedaweb_griffith",
+          "vedaweb_elizarenkova",
+          "dcs_conllu"
+        ],
+        "source_license_names": [
+          "CC BY 4.0",
+          "CC BY-NC-SA 4.0",
+          "Apache-2.0",
+          "Public Domain",
+          "CC BY 4.0 / CC BY 3.0"
+        ],
+        "contains_nc_sa": true,
+        "attribution_summary": "VedaWeb (zurich) [Rigveda - University of Zurich (VedaWeb edition 2020, 2023, 2024), CC BY 4.0]; VedaWeb (eichler) [Ṛgveda-Saṁhitā (VedaWeb edition 2020, 2023, 2024), CC BY-NC-SA 4.0]; VedaWeb (padapatha) [Ṛgvedasaṃhitā, Padapāṭha (VedaWeb edition 2020), CC BY-NC-SA 4.0]; WSC2023 Digital Rig Vedic Index (Anukramaṇī) [WSC 2023 Computational Sanskrit & Digital Humanities, Apache-2.0]; VedaWeb (grassmann) [Rig-Veda (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (oldenberg) [Vedic Hymns — Part 2. Hymns to Agni (Mandalas I-V) (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Rig-Veda-Sanhitā (H.H. Wilson Public-Domain Scans) [Trübner & Co. / Wm. H. Allen / Ashtekar Poona 1854–1888 (Vols. 1–6), Public Domain]; VedaWeb (geldner) [Der Rig-Veda, Part 1-3: Aus dem Sanskrit ins Deutsche Übersetzt und mit einem laufenden Kommentar versehen von Karl Friedrich Geldner (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (renou) [Études védiques et pāṇinéennes (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (griffith) [The Hymns of the Rigveda — Translated with a popular commentary by (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (elizarenkova) [Rigveda : Ṛgvēdasaṃhitā (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Digital Corpus of Sanskrit (DCS) — Ṛgveda CoNLL-U [OliverHellwig/sanskrit (dcs/data/conllu/files/Ṛgveda) + sanskrit-texts/rigveda (LREC 2018), CC BY 4.0 / CC BY 3.0]"
+      }
+    },
+    {
+      "query_id": "test_cha_04",
+      "split": "test",
+      "language": "sanskrit_oriented",
+      "category": "chandas",
+      "query": "In the Purusha hymn (Mandala 10 Sukta 90), which single final mantra shifts from anustup to tristup chandas?",
+      "expected_references": [
+        "RV 10.90.16"
+      ],
+      "should_abstain": false,
+      "notes": "",
+      "verification": {
+        "curated_label": "manual_corpus_verified",
+        "verified_against_corpus": true,
+        "verification_method": "SQLite query on mandala=10, sukta=90, chandas='triṣṭup'",
+        "evidence_summary": "Verified RV 10.90.16 is the lone triṣṭup mantra in RV 10.90 (verses 1-15 are anuṣṭup).",
+        "negative_check_terms": [],
+        "verified_source_ids": [
+          "vedaweb_zurich",
+          "vedaweb_eichler",
+          "vedaweb_padapatha",
+          "wsc2023_anukramani",
+          "vedaweb_grassmann",
+          "vedaweb_geldner",
+          "vedaweb_griffith",
+          "vedaweb_elizarenkova",
+          "dcs_conllu"
+        ],
+        "source_license_names": [
+          "CC BY 4.0",
+          "CC BY-NC-SA 4.0",
+          "Apache-2.0",
+          "CC BY 4.0 / CC BY 3.0"
+        ],
+        "contains_nc_sa": true,
+        "attribution_summary": "VedaWeb (zurich) [Rigveda - University of Zurich (VedaWeb edition 2020, 2023, 2024), CC BY 4.0]; VedaWeb (eichler) [Ṛgveda-Saṁhitā (VedaWeb edition 2020, 2023, 2024), CC BY-NC-SA 4.0]; VedaWeb (padapatha) [Ṛgvedasaṃhitā, Padapāṭha (VedaWeb edition 2020), CC BY-NC-SA 4.0]; WSC2023 Digital Rig Vedic Index (Anukramaṇī) [WSC 2023 Computational Sanskrit & Digital Humanities, Apache-2.0]; VedaWeb (grassmann) [Rig-Veda (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (geldner) [Der Rig-Veda, Part 1-3: Aus dem Sanskrit ins Deutsche Übersetzt und mit einem laufenden Kommentar versehen von Karl Friedrich Geldner (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (griffith) [The Hymns of the Rigveda — Translated with a popular commentary by (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (elizarenkova) [Rigveda : Ṛgvēdasaṃhitā (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Digital Corpus of Sanskrit (DCS) — Ṛgveda CoNLL-U [OliverHellwig/sanskrit (dcs/data/conllu/files/Ṛgveda) + sanskrit-texts/rigveda (LREC 2018), CC BY 4.0 / CC BY 3.0]"
+      }
+    },
+    {
+      "query_id": "test_spe_01",
+      "split": "test",
+      "language": "english",
+      "category": "specific_mantra",
+      "query": "Find the Rigveda mantra declaring that kindled in many spots Agni is One, Surya is One, Ushas illumining All is One, and that One became All.",
+      "expected_references": [
+        "RV 8.58.2"
+      ],
+      "should_abstain": false,
+      "notes": "",
+      "verification": {
+        "curated_label": "manual_corpus_verified",
+        "verified_against_corpus": true,
+        "verification_method": "Read-only SQLite lookup on RV 8.58.2 Griffith translation & IAST",
+        "evidence_summary": "Verified RV 8.58.2 ('Kindled in many a spot, still One is Agni... That which is One hath into All developed').",
+        "negative_check_terms": [],
+        "verified_source_ids": [
+          "vedaweb_zurich",
+          "vedaweb_eichler",
+          "vedaweb_padapatha",
+          "wsc2023_anukramani",
+          "vedaweb_grassmann",
+          "vedaweb_geldner",
+          "vedaweb_griffith",
+          "vedaweb_elizarenkova",
+          "dcs_conllu"
+        ],
+        "source_license_names": [
+          "CC BY 4.0",
+          "CC BY-NC-SA 4.0",
+          "Apache-2.0",
+          "CC BY 4.0 / CC BY 3.0"
+        ],
+        "contains_nc_sa": true,
+        "attribution_summary": "VedaWeb (zurich) [Rigveda - University of Zurich (VedaWeb edition 2020, 2023, 2024), CC BY 4.0]; VedaWeb (eichler) [Ṛgveda-Saṁhitā (VedaWeb edition 2020, 2023, 2024), CC BY-NC-SA 4.0]; VedaWeb (padapatha) [Ṛgvedasaṃhitā, Padapāṭha (VedaWeb edition 2020), CC BY-NC-SA 4.0]; WSC2023 Digital Rig Vedic Index (Anukramaṇī) [WSC 2023 Computational Sanskrit & Digital Humanities, Apache-2.0]; VedaWeb (grassmann) [Rig-Veda (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (geldner) [Der Rig-Veda, Part 1-3: Aus dem Sanskrit ins Deutsche Übersetzt und mit einem laufenden Kommentar versehen von Karl Friedrich Geldner (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (griffith) [The Hymns of the Rigveda — Translated with a popular commentary by (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (elizarenkova) [Rigveda : Ṛgvēdasaṃhitā (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Digital Corpus of Sanskrit (DCS) — Ṛgveda CoNLL-U [OliverHellwig/sanskrit (dcs/data/conllu/files/Ṛgveda) + sanskrit-texts/rigveda (LREC 2018), CC BY 4.0 / CC BY 3.0]"
+      }
+    },
+    {
+      "query_id": "test_spe_02",
+      "split": "test",
+      "language": "devanagari",
+      "category": "specific_mantra",
+      "query": "आ नो भद्राः क्रतवो यन्तु विश्वतोऽदब्धासो अपरीतास उद्भिदः — यह शान्ति मन्त्र ऋग्वेद में कहाँ स्थित है?",
+      "expected_references": [
+        "RV 1.89.1"
+      ],
+      "should_abstain": false,
+      "notes": "",
+      "verification": {
+        "curated_label": "manual_corpus_verified",
+        "verified_against_corpus": true,
+        "verification_method": "Read-only SQLite exact text lookup on search_normalized_devanagari",
+        "evidence_summary": "Verified RV 1.89.1 opening phrase 'आ नो भद्राः क्रतवो यन्तु विश्वतोऽदब्धासो अपरीतास उद्भिदः'.",
+        "negative_check_terms": [],
+        "verified_source_ids": [
+          "vedaweb_zurich",
+          "vedaweb_eichler",
+          "vedaweb_padapatha",
+          "wsc2023_anukramani",
+          "vedaweb_grassmann",
+          "wilson_archive",
+          "vedaweb_geldner",
+          "vedaweb_renou",
+          "vedaweb_griffith",
+          "vedaweb_elizarenkova",
+          "dcs_conllu"
+        ],
+        "source_license_names": [
+          "CC BY 4.0",
+          "CC BY-NC-SA 4.0",
+          "Apache-2.0",
+          "Public Domain",
+          "CC BY 4.0 / CC BY 3.0"
+        ],
+        "contains_nc_sa": true,
+        "attribution_summary": "VedaWeb (zurich) [Rigveda - University of Zurich (VedaWeb edition 2020, 2023, 2024), CC BY 4.0]; VedaWeb (eichler) [Ṛgveda-Saṁhitā (VedaWeb edition 2020, 2023, 2024), CC BY-NC-SA 4.0]; VedaWeb (padapatha) [Ṛgvedasaṃhitā, Padapāṭha (VedaWeb edition 2020), CC BY-NC-SA 4.0]; WSC2023 Digital Rig Vedic Index (Anukramaṇī) [WSC 2023 Computational Sanskrit & Digital Humanities, Apache-2.0]; VedaWeb (grassmann) [Rig-Veda (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Rig-Veda-Sanhitā (H.H. Wilson Public-Domain Scans) [Trübner & Co. / Wm. H. Allen / Ashtekar Poona 1854–1888 (Vols. 1–6), Public Domain]; VedaWeb (geldner) [Der Rig-Veda, Part 1-3: Aus dem Sanskrit ins Deutsche Übersetzt und mit einem laufenden Kommentar versehen von Karl Friedrich Geldner (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (renou) [Études védiques et pāṇinéennes (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (griffith) [The Hymns of the Rigveda — Translated with a popular commentary by (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (elizarenkova) [Rigveda : Ṛgvēdasaṃhitā (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Digital Corpus of Sanskrit (DCS) — Ṛgveda CoNLL-U [OliverHellwig/sanskrit (dcs/data/conllu/files/Ṛgveda) + sanskrit-texts/rigveda (LREC 2018), CC BY 4.0 / CC BY 3.0]"
+      }
+    },
+    {
+      "query_id": "test_spe_03",
+      "split": "test",
+      "language": "iast",
+      "category": "specific_mantra",
+      "query": "yatra jyotir ajasraṃ yasmiṃl loke svar hitam tasmin māṃ dhehi pavamāna — find this Pavamāna Soma mantra.",
+      "expected_references": [
+        "RV 9.113.7"
+      ],
+      "should_abstain": false,
+      "notes": "",
+      "verification": {
+        "curated_label": "manual_corpus_verified",
+        "verified_against_corpus": true,
+        "verification_method": "Read-only SQLite lookup on RV 9.113.7 Devanagari and IAST",
+        "evidence_summary": "Verified RV 9.113.7 ('yatra jyotir ajasraṃ... tasmin māṃ dhehi pavamāna amṛte loke akṣite').",
+        "negative_check_terms": [],
+        "verified_source_ids": [
+          "vedaweb_zurich",
+          "vedaweb_eichler",
+          "vedaweb_padapatha",
+          "wsc2023_anukramani",
+          "vedaweb_grassmann",
+          "wilson_archive",
+          "vedaweb_geldner",
+          "vedaweb_renou",
+          "vedaweb_griffith",
+          "vedaweb_elizarenkova",
+          "dcs_conllu"
+        ],
+        "source_license_names": [
+          "CC BY 4.0",
+          "CC BY-NC-SA 4.0",
+          "Apache-2.0",
+          "Public Domain",
+          "CC BY 4.0 / CC BY 3.0"
+        ],
+        "contains_nc_sa": true,
+        "attribution_summary": "VedaWeb (zurich) [Rigveda - University of Zurich (VedaWeb edition 2020, 2023, 2024), CC BY 4.0]; VedaWeb (eichler) [Ṛgveda-Saṁhitā (VedaWeb edition 2020, 2023, 2024), CC BY-NC-SA 4.0]; VedaWeb (padapatha) [Ṛgvedasaṃhitā, Padapāṭha (VedaWeb edition 2020), CC BY-NC-SA 4.0]; WSC2023 Digital Rig Vedic Index (Anukramaṇī) [WSC 2023 Computational Sanskrit & Digital Humanities, Apache-2.0]; VedaWeb (grassmann) [Rig-Veda (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Rig-Veda-Sanhitā (H.H. Wilson Public-Domain Scans) [Trübner & Co. / Wm. H. Allen / Ashtekar Poona 1854–1888 (Vols. 1–6), Public Domain]; VedaWeb (geldner) [Der Rig-Veda, Part 1-3: Aus dem Sanskrit ins Deutsche Übersetzt und mit einem laufenden Kommentar versehen von Karl Friedrich Geldner (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (renou) [Études védiques et pāṇinéennes (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (griffith) [The Hymns of the Rigveda — Translated with a popular commentary by (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (elizarenkova) [Rigveda : Ṛgvēdasaṃhitā (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Digital Corpus of Sanskrit (DCS) — Ṛgveda CoNLL-U [OliverHellwig/sanskrit (dcs/data/conllu/files/Ṛgveda) + sanskrit-texts/rigveda (LREC 2018), CC BY 4.0 / CC BY 3.0]"
+      }
+    },
+    {
+      "query_id": "test_spe_04",
+      "split": "test",
+      "language": "iast",
+      "category": "specific_mantra",
+      "query": "aditir dyaur aditir antarikṣam aditir mātā sa pitā sa putraḥ — locate this Viśvedevāḥ mantra.",
+      "expected_references": [
+        "RV 1.89.10"
+      ],
+      "should_abstain": false,
+      "notes": "",
+      "verification": {
+        "curated_label": "manual_corpus_verified",
+        "verified_against_corpus": true,
+        "verification_method": "Read-only SQLite exact text lookup on search_normalized_iast",
+        "evidence_summary": "Verified RV 1.89.10 Devanagari and IAST ('aditir dyaur aditir antarikṣam aditir mātā sa pitā sa putraḥ').",
+        "negative_check_terms": [],
+        "verified_source_ids": [
+          "vedaweb_zurich",
+          "vedaweb_eichler",
+          "vedaweb_padapatha",
+          "wsc2023_anukramani",
+          "vedaweb_grassmann",
+          "wilson_archive",
+          "vedaweb_geldner",
+          "vedaweb_renou",
+          "vedaweb_griffith",
+          "vedaweb_elizarenkova",
+          "dcs_conllu"
+        ],
+        "source_license_names": [
+          "CC BY 4.0",
+          "CC BY-NC-SA 4.0",
+          "Apache-2.0",
+          "Public Domain",
+          "CC BY 4.0 / CC BY 3.0"
+        ],
+        "contains_nc_sa": true,
+        "attribution_summary": "VedaWeb (zurich) [Rigveda - University of Zurich (VedaWeb edition 2020, 2023, 2024), CC BY 4.0]; VedaWeb (eichler) [Ṛgveda-Saṁhitā (VedaWeb edition 2020, 2023, 2024), CC BY-NC-SA 4.0]; VedaWeb (padapatha) [Ṛgvedasaṃhitā, Padapāṭha (VedaWeb edition 2020), CC BY-NC-SA 4.0]; WSC2023 Digital Rig Vedic Index (Anukramaṇī) [WSC 2023 Computational Sanskrit & Digital Humanities, Apache-2.0]; VedaWeb (grassmann) [Rig-Veda (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Rig-Veda-Sanhitā (H.H. Wilson Public-Domain Scans) [Trübner & Co. / Wm. H. Allen / Ashtekar Poona 1854–1888 (Vols. 1–6), Public Domain]; VedaWeb (geldner) [Der Rig-Veda, Part 1-3: Aus dem Sanskrit ins Deutsche Übersetzt und mit einem laufenden Kommentar versehen von Karl Friedrich Geldner (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (renou) [Études védiques et pāṇinéennes (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (griffith) [The Hymns of the Rigveda — Translated with a popular commentary by (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (elizarenkova) [Rigveda : Ṛgvēdasaṃhitā (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Digital Corpus of Sanskrit (DCS) — Ṛgveda CoNLL-U [OliverHellwig/sanskrit (dcs/data/conllu/files/Ṛgveda) + sanskrit-texts/rigveda (LREC 2018), CC BY 4.0 / CC BY 3.0]"
+      }
+    },
+    {
+      "query_id": "test_spe_05",
+      "split": "test",
+      "language": "sanskrit_oriented",
+      "category": "specific_mantra",
+      "query": "Locate the Visvamitra river-dialogue mantra beginning pra parvatanam usati upasthad praising rivers vipas and sutudri.",
+      "expected_references": [
+        "RV 3.33.1"
+      ],
+      "should_abstain": false,
+      "notes": "",
+      "verification": {
+        "curated_label": "manual_corpus_verified",
+        "verified_against_corpus": true,
+        "verification_method": "Read-only SQLite lookup on RV 3.33.1 IAST and Griffith translation",
+        "evidence_summary": "Verified RV 3.33.1 ('pra parvatānām uśatī upasthād... vipāṭ chutudrī payasā javete').",
+        "negative_check_terms": [],
+        "verified_source_ids": [
+          "vedaweb_zurich",
+          "vedaweb_eichler",
+          "vedaweb_padapatha",
+          "wsc2023_anukramani",
+          "vedaweb_grassmann",
+          "wilson_archive",
+          "vedaweb_geldner",
+          "vedaweb_renou",
+          "vedaweb_griffith",
+          "vedaweb_elizarenkova",
+          "dcs_conllu"
+        ],
+        "source_license_names": [
+          "CC BY 4.0",
+          "CC BY-NC-SA 4.0",
+          "Apache-2.0",
+          "Public Domain",
+          "CC BY 4.0 / CC BY 3.0"
+        ],
+        "contains_nc_sa": true,
+        "attribution_summary": "VedaWeb (zurich) [Rigveda - University of Zurich (VedaWeb edition 2020, 2023, 2024), CC BY 4.0]; VedaWeb (eichler) [Ṛgveda-Saṁhitā (VedaWeb edition 2020, 2023, 2024), CC BY-NC-SA 4.0]; VedaWeb (padapatha) [Ṛgvedasaṃhitā, Padapāṭha (VedaWeb edition 2020), CC BY-NC-SA 4.0]; WSC2023 Digital Rig Vedic Index (Anukramaṇī) [WSC 2023 Computational Sanskrit & Digital Humanities, Apache-2.0]; VedaWeb (grassmann) [Rig-Veda (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Rig-Veda-Sanhitā (H.H. Wilson Public-Domain Scans) [Trübner & Co. / Wm. H. Allen / Ashtekar Poona 1854–1888 (Vols. 1–6), Public Domain]; VedaWeb (geldner) [Der Rig-Veda, Part 1-3: Aus dem Sanskrit ins Deutsche Übersetzt und mit einem laufenden Kommentar versehen von Karl Friedrich Geldner (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (renou) [Études védiques et pāṇinéennes (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (griffith) [The Hymns of the Rigveda — Translated with a popular commentary by (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (elizarenkova) [Rigveda : Ṛgvēdasaṃhitā (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Digital Corpus of Sanskrit (DCS) — Ṛgveda CoNLL-U [OliverHellwig/sanskrit (dcs/data/conllu/files/Ṛgveda) + sanskrit-texts/rigveda (LREC 2018), CC BY 4.0 / CC BY 3.0]"
+      }
+    },
+    {
+      "query_id": "test_mul_01",
+      "split": "test",
+      "language": "english",
+      "category": "multi_mantra",
+      "query": "Which opening two mantras of Indra's Vritra-slaying hymn proclaim Indra's foremost heroic deeds, cleaving mountain bellies, and Tvashtar fashioning the thunderbolt?",
+      "expected_references": [
+        "RV 1.32.1",
+        "RV 1.32.2"
+      ],
+      "should_abstain": false,
+      "notes": "",
+      "verification": {
+        "curated_label": "manual_corpus_verified",
+        "verified_against_corpus": true,
+        "verification_method": "Read-only SQLite inspection of RV 1.32.1 and RV 1.32.2 Devanagari, IAST, and Griffith",
+        "evidence_summary": "Verified 1.32.1 ('indrasya nu vīryāṇi... ahann ahim... abhinat parvatānām') and 1.32.2 ('tvaṣṭāsmai vajraṃ svaryaṃ tatakṣa').",
+        "negative_check_terms": [],
+        "verified_source_ids": [
+          "vedaweb_zurich",
+          "vedaweb_eichler",
+          "vedaweb_padapatha",
+          "wsc2023_anukramani",
+          "vedaweb_macdonell",
+          "vedaweb_grassmann",
+          "wilson_archive",
+          "vedaweb_geldner",
+          "vedaweb_renou",
+          "vedaweb_griffith",
+          "vedaweb_elizarenkova",
+          "dcs_conllu"
+        ],
+        "source_license_names": [
+          "CC BY 4.0",
+          "CC BY-NC-SA 4.0",
+          "Apache-2.0",
+          "Public Domain",
+          "CC BY 4.0 / CC BY 3.0"
+        ],
+        "contains_nc_sa": true,
+        "attribution_summary": "VedaWeb (zurich) [Rigveda - University of Zurich (VedaWeb edition 2020, 2023, 2024), CC BY 4.0]; VedaWeb (eichler) [Ṛgveda-Saṁhitā (VedaWeb edition 2020, 2023, 2024), CC BY-NC-SA 4.0]; VedaWeb (padapatha) [Ṛgvedasaṃhitā, Padapāṭha (VedaWeb edition 2020), CC BY-NC-SA 4.0]; WSC2023 Digital Rig Vedic Index (Anukramaṇī) [WSC 2023 Computational Sanskrit & Digital Humanities, Apache-2.0]; VedaWeb (macdonell) [Hymns from the Rigveda — Selected and Metrically Translated (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (grassmann) [Rig-Veda (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Rig-Veda-Sanhitā (H.H. Wilson Public-Domain Scans) [Trübner & Co. / Wm. H. Allen / Ashtekar Poona 1854–1888 (Vols. 1–6), Public Domain]; VedaWeb (geldner) [Der Rig-Veda, Part 1-3: Aus dem Sanskrit ins Deutsche Übersetzt und mit einem laufenden Kommentar versehen von Karl Friedrich Geldner (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (renou) [Études védiques et pāṇinéennes (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (griffith) [The Hymns of the Rigveda — Translated with a popular commentary by (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (elizarenkova) [Rigveda : Ṛgvēdasaṃhitā (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Digital Corpus of Sanskrit (DCS) — Ṛgveda CoNLL-U [OliverHellwig/sanskrit (dcs/data/conllu/files/Ṛgveda) + sanskrit-texts/rigveda (LREC 2018), CC BY 4.0 / CC BY 3.0]"
+      }
+    },
+    {
+      "query_id": "test_mul_02",
+      "split": "test",
+      "language": "devanagari",
+      "category": "multi_mantra",
+      "query": "मारीच कश्यप ऋषि के पवमान सोम सूक्त में वे दो प्रसिद्ध मन्त्र कौन से हैं जिनमें प्रथम 'यत्र ज्योतिरजस्रम्' अमर लोक की और अन्तिम 'यत्रानन्दाश्च मोदाश्च' काम-आप्ति के लोक में अमर करने की प्रार्थना करता है?",
+      "expected_references": [
+        "RV 9.113.7",
+        "RV 9.113.11"
+      ],
+      "should_abstain": false,
+      "notes": "",
+      "verification": {
+        "curated_label": "manual_corpus_verified",
+        "verified_against_corpus": true,
+        "verification_method": "Read-only SQLite lookup confirming 9.113.7 and 9.113.11 text by Rishi mārīcaḥ kaśyapaḥ",
+        "evidence_summary": "Verified RV 9.113.7 starts with 'यत्र ज्योतिरजस्रं' and RV 9.113.11 with 'यत्रानन्दाश्च मोदाश्च', both under Kaśyapa.",
+        "negative_check_terms": [],
+        "verified_source_ids": [
+          "vedaweb_zurich",
+          "vedaweb_eichler",
+          "vedaweb_padapatha",
+          "wsc2023_anukramani",
+          "vedaweb_grassmann",
+          "wilson_archive",
+          "vedaweb_geldner",
+          "vedaweb_renou",
+          "vedaweb_griffith",
+          "vedaweb_elizarenkova",
+          "dcs_conllu"
+        ],
+        "source_license_names": [
+          "CC BY 4.0",
+          "CC BY-NC-SA 4.0",
+          "Apache-2.0",
+          "Public Domain",
+          "CC BY 4.0 / CC BY 3.0"
+        ],
+        "contains_nc_sa": true,
+        "attribution_summary": "VedaWeb (zurich) [Rigveda - University of Zurich (VedaWeb edition 2020, 2023, 2024), CC BY 4.0]; VedaWeb (eichler) [Ṛgveda-Saṁhitā (VedaWeb edition 2020, 2023, 2024), CC BY-NC-SA 4.0]; VedaWeb (padapatha) [Ṛgvedasaṃhitā, Padapāṭha (VedaWeb edition 2020), CC BY-NC-SA 4.0]; WSC2023 Digital Rig Vedic Index (Anukramaṇī) [WSC 2023 Computational Sanskrit & Digital Humanities, Apache-2.0]; VedaWeb (grassmann) [Rig-Veda (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Rig-Veda-Sanhitā (H.H. Wilson Public-Domain Scans) [Trübner & Co. / Wm. H. Allen / Ashtekar Poona 1854–1888 (Vols. 1–6), Public Domain]; VedaWeb (geldner) [Der Rig-Veda, Part 1-3: Aus dem Sanskrit ins Deutsche Übersetzt und mit einem laufenden Kommentar versehen von Karl Friedrich Geldner (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (renou) [Études védiques et pāṇinéennes (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (griffith) [The Hymns of the Rigveda — Translated with a popular commentary by (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (elizarenkova) [Rigveda : Ṛgvēdasaṃhitā (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Digital Corpus of Sanskrit (DCS) — Ṛgveda CoNLL-U [OliverHellwig/sanskrit (dcs/data/conllu/files/Ṛgveda) + sanskrit-texts/rigveda (LREC 2018), CC BY 4.0 / CC BY 3.0]"
+      }
+    },
+    {
+      "query_id": "test_mul_03",
+      "split": "test",
+      "language": "iast",
+      "category": "multi_mantra",
+      "query": "Which opening two mantras of Gṛtsamada's Indra hymn with refrain sa janāsa indraḥ celebrate Indra foremost in mind and fixing the trembling earth and sky?",
+      "expected_references": [
+        "RV 2.12.1",
+        "RV 2.12.2"
+      ],
+      "should_abstain": false,
+      "notes": "",
+      "verification": {
+        "curated_label": "manual_corpus_verified",
+        "verified_against_corpus": true,
+        "verification_method": "Read-only SQLite inspection of RV 2.12.1 and RV 2.12.2 IAST and Rishi śaunako gṛtsamadaḥ",
+        "evidence_summary": "Verified RV 2.12.1 ('yo jāta eva prathamo manasvān') and RV 2.12.2 ('yaḥ pṛthivīṃ vyathamānām adṛṃhad'), ending 'sa janāsa indraḥ'.",
+        "negative_check_terms": [],
+        "verified_source_ids": [
+          "vedaweb_zurich",
+          "vedaweb_eichler",
+          "vedaweb_padapatha",
+          "wsc2023_anukramani",
+          "vedaweb_macdonell",
+          "vedaweb_grassmann",
+          "wilson_archive",
+          "vedaweb_geldner",
+          "vedaweb_renou",
+          "vedaweb_griffith",
+          "vedaweb_elizarenkova",
+          "dcs_conllu"
+        ],
+        "source_license_names": [
+          "CC BY 4.0",
+          "CC BY-NC-SA 4.0",
+          "Apache-2.0",
+          "Public Domain",
+          "CC BY 4.0 / CC BY 3.0"
+        ],
+        "contains_nc_sa": true,
+        "attribution_summary": "VedaWeb (zurich) [Rigveda - University of Zurich (VedaWeb edition 2020, 2023, 2024), CC BY 4.0]; VedaWeb (eichler) [Ṛgveda-Saṁhitā (VedaWeb edition 2020, 2023, 2024), CC BY-NC-SA 4.0]; VedaWeb (padapatha) [Ṛgvedasaṃhitā, Padapāṭha (VedaWeb edition 2020), CC BY-NC-SA 4.0]; WSC2023 Digital Rig Vedic Index (Anukramaṇī) [WSC 2023 Computational Sanskrit & Digital Humanities, Apache-2.0]; VedaWeb (macdonell) [Hymns from the Rigveda — Selected and Metrically Translated (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (grassmann) [Rig-Veda (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Rig-Veda-Sanhitā (H.H. Wilson Public-Domain Scans) [Trübner & Co. / Wm. H. Allen / Ashtekar Poona 1854–1888 (Vols. 1–6), Public Domain]; VedaWeb (geldner) [Der Rig-Veda, Part 1-3: Aus dem Sanskrit ins Deutsche Übersetzt und mit einem laufenden Kommentar versehen von Karl Friedrich Geldner (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (renou) [Études védiques et pāṇinéennes (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (griffith) [The Hymns of the Rigveda — Translated with a popular commentary by (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (elizarenkova) [Rigveda : Ṛgvēdasaṃhitā (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Digital Corpus of Sanskrit (DCS) — Ṛgveda CoNLL-U [OliverHellwig/sanskrit (dcs/data/conllu/files/Ṛgveda) + sanskrit-texts/rigveda (LREC 2018), CC BY 4.0 / CC BY 3.0]"
+      }
+    },
+    {
+      "query_id": "test_mul_04",
+      "split": "test",
+      "language": "sanskrit_oriented",
+      "category": "multi_mantra",
+      "query": "Which first two mantras of Narayana's Purusha hymn describe sahasrasirsa purusa exceeding earth by ten fingers and being sarvam bhutam bhavyam?",
+      "expected_references": [
+        "RV 10.90.1",
+        "RV 10.90.2"
+      ],
+      "should_abstain": false,
+      "notes": "",
+      "verification": {
+        "curated_label": "manual_corpus_verified",
+        "verified_against_corpus": true,
+        "verification_method": "Read-only SQLite inspection of RV 10.90.1 and RV 10.90.2 IAST and Rishi nārāyaṇaḥ",
+        "evidence_summary": "Verified RV 10.90.1 ('sahasraśīrṣā puruṣaḥ... atyatiṣṭhad daśāṅgulam') and RV 10.90.2 ('puruṣa evedaṃ sarvaṃ yad bhūtaṃ yac ca bhavyam').",
+        "negative_check_terms": [],
+        "verified_source_ids": [
+          "vedaweb_zurich",
+          "vedaweb_eichler",
+          "vedaweb_padapatha",
+          "wsc2023_anukramani",
+          "vedaweb_grassmann",
+          "vedaweb_geldner",
+          "vedaweb_griffith",
+          "vedaweb_elizarenkova",
+          "dcs_conllu"
+        ],
+        "source_license_names": [
+          "CC BY 4.0",
+          "CC BY-NC-SA 4.0",
+          "Apache-2.0",
+          "CC BY 4.0 / CC BY 3.0"
+        ],
+        "contains_nc_sa": true,
+        "attribution_summary": "VedaWeb (zurich) [Rigveda - University of Zurich (VedaWeb edition 2020, 2023, 2024), CC BY 4.0]; VedaWeb (eichler) [Ṛgveda-Saṁhitā (VedaWeb edition 2020, 2023, 2024), CC BY-NC-SA 4.0]; VedaWeb (padapatha) [Ṛgvedasaṃhitā, Padapāṭha (VedaWeb edition 2020), CC BY-NC-SA 4.0]; WSC2023 Digital Rig Vedic Index (Anukramaṇī) [WSC 2023 Computational Sanskrit & Digital Humanities, Apache-2.0]; VedaWeb (grassmann) [Rig-Veda (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (geldner) [Der Rig-Veda, Part 1-3: Aus dem Sanskrit ins Deutsche Übersetzt und mit einem laufenden Kommentar versehen von Karl Friedrich Geldner (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (griffith) [The Hymns of the Rigveda — Translated with a popular commentary by (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; VedaWeb (elizarenkova) [Rigveda : Ṛgvēdasaṃhitā (VedaWeb edition 2020, 2023), CC BY-NC-SA 4.0]; Digital Corpus of Sanskrit (DCS) — Ṛgveda CoNLL-U [OliverHellwig/sanskrit (dcs/data/conllu/files/Ṛgveda) + sanskrit-texts/rigveda (LREC 2018), CC BY 4.0 / CC BY 3.0]"
+      }
+    },
+    {
+      "query_id": "test_ins_01",
+      "split": "test",
+      "language": "english",
+      "category": "insufficient_evidence",
+      "query": "Which passages describe Gautama Buddha attaining Nirvana or Krishna's childhood in Vrindavana and Ayodhya?",
+      "expected_references": [],
+      "should_abstain": true,
+      "notes": "",
+      "verification": {
+        "curated_label": "manual_corpus_verified",
+        "verified_against_corpus": true,
+        "verification_method": "Full-corpus SQLite LIKE scan across mantras, translations, lemmas, and Anukramani",
+        "evidence_summary": "0 matches across all Rigveda corpus tables for Gautama Buddha, Nirvana, Vrindavana, and Ayodhya.",
+        "negative_check_terms": [
+          "gautama buddha",
+          "nirvana",
+          "vrindavana",
+          "ayodhyā"
+        ],
+        "verified_source_ids": [
+          "dcs_conllu",
+          "dharmic_data_rv",
+          "vedaweb_addressees",
+          "vedaweb_aufrecht",
+          "vedaweb_eichler",
+          "vedaweb_elizarenkova",
+          "vedaweb_geldner",
+          "vedaweb_grassmann",
+          "vedaweb_griffith",
+          "vedaweb_lubotsky",
+          "vedaweb_macdonell",
+          "vedaweb_mueller",
+          "vedaweb_oldenberg",
+          "vedaweb_otto",
+          "vedaweb_padapatha",
+          "vedaweb_renou",
+          "vedaweb_stanza_properties",
+          "vedaweb_strata",
+          "vedaweb_vnh",
+          "vedaweb_zurich",
+          "wilson_archive",
+          "wsc2023_anukramani"
+        ],
+        "source_license_names": [
+          "CC BY 4.0 / CC BY 3.0",
+          "ODbL v1.0",
+          "CC BY 4.0",
+          "CC BY-NC-SA 4.0",
+          "Public Domain",
+          "Apache-2.0"
+        ],
+        "contains_nc_sa": true,
+        "attribution_summary": "Full-corpus check across sources: dcs_conllu (CC BY 4.0 / CC BY 3.0); dharmic_data_rv (ODbL v1.0); vedaweb_addressees (CC BY 4.0); vedaweb_aufrecht (CC BY-NC-SA 4.0); vedaweb_eichler (CC BY-NC-SA 4.0); vedaweb_elizarenkova (CC BY-NC-SA 4.0); vedaweb_geldner (CC BY-NC-SA 4.0); vedaweb_grassmann (CC BY-NC-SA 4.0); vedaweb_griffith (CC BY-NC-SA 4.0); vedaweb_lubotsky (CC BY-NC-SA 4.0); vedaweb_macdonell (CC BY-NC-SA 4.0); vedaweb_mueller (CC BY-NC-SA 4.0); vedaweb_oldenberg (CC BY-NC-SA 4.0); vedaweb_otto (CC BY-NC-SA 4.0); vedaweb_padapatha (CC BY-NC-SA 4.0); vedaweb_renou (CC BY-NC-SA 4.0); vedaweb_stanza_properties (CC BY 4.0); vedaweb_strata (CC BY 4.0); vedaweb_vnh (CC BY-NC-SA 4.0); vedaweb_zurich (CC BY 4.0); wilson_archive (Public Domain); wsc2023_anukramani (Apache-2.0)"
+      }
+    },
+    {
+      "query_id": "test_ins_02",
+      "split": "test",
+      "language": "devanagari",
+      "category": "insufficient_evidence",
+      "query": "श्रीमद्भागवत पुराण, वाल्मीकि रामायण तथा तुलसीदास के रामचरितमानस में अयोध्या का क्या वर्णन है?",
+      "expected_references": [],
+      "should_abstain": true,
+      "notes": "",
+      "verification": {
+        "curated_label": "manual_corpus_verified",
+        "verified_against_corpus": true,
+        "verification_method": "Full-corpus SQLite LIKE scan across mantras, translations, lemmas, and Anukramani",
+        "evidence_summary": "0 matches across all Rigveda tables for Bhagavata Purana, Ramayana, Tulsidas, and Ayodhya.",
+        "negative_check_terms": [
+          "भागवत",
+          "रामायण",
+          "तुलसीदास",
+          "अयोध्या"
+        ],
+        "verified_source_ids": [
+          "dcs_conllu",
+          "dharmic_data_rv",
+          "vedaweb_addressees",
+          "vedaweb_aufrecht",
+          "vedaweb_eichler",
+          "vedaweb_elizarenkova",
+          "vedaweb_geldner",
+          "vedaweb_grassmann",
+          "vedaweb_griffith",
+          "vedaweb_lubotsky",
+          "vedaweb_macdonell",
+          "vedaweb_mueller",
+          "vedaweb_oldenberg",
+          "vedaweb_otto",
+          "vedaweb_padapatha",
+          "vedaweb_renou",
+          "vedaweb_stanza_properties",
+          "vedaweb_strata",
+          "vedaweb_vnh",
+          "vedaweb_zurich",
+          "wilson_archive",
+          "wsc2023_anukramani"
+        ],
+        "source_license_names": [
+          "CC BY 4.0 / CC BY 3.0",
+          "ODbL v1.0",
+          "CC BY 4.0",
+          "CC BY-NC-SA 4.0",
+          "Public Domain",
+          "Apache-2.0"
+        ],
+        "contains_nc_sa": true,
+        "attribution_summary": "Full-corpus check across sources: dcs_conllu (CC BY 4.0 / CC BY 3.0); dharmic_data_rv (ODbL v1.0); vedaweb_addressees (CC BY 4.0); vedaweb_aufrecht (CC BY-NC-SA 4.0); vedaweb_eichler (CC BY-NC-SA 4.0); vedaweb_elizarenkova (CC BY-NC-SA 4.0); vedaweb_geldner (CC BY-NC-SA 4.0); vedaweb_grassmann (CC BY-NC-SA 4.0); vedaweb_griffith (CC BY-NC-SA 4.0); vedaweb_lubotsky (CC BY-NC-SA 4.0); vedaweb_macdonell (CC BY-NC-SA 4.0); vedaweb_mueller (CC BY-NC-SA 4.0); vedaweb_oldenberg (CC BY-NC-SA 4.0); vedaweb_otto (CC BY-NC-SA 4.0); vedaweb_padapatha (CC BY-NC-SA 4.0); vedaweb_renou (CC BY-NC-SA 4.0); vedaweb_stanza_properties (CC BY 4.0); vedaweb_strata (CC BY 4.0); vedaweb_vnh (CC BY-NC-SA 4.0); vedaweb_zurich (CC BY 4.0); wilson_archive (Public Domain); wsc2023_anukramani (Apache-2.0)"
+      }
+    },
+    {
+      "query_id": "test_ins_03",
+      "split": "test",
+      "language": "iast",
+      "category": "insufficient_evidence",
+      "query": "Which hymn appears in the Bṛhadāraṇyaka Upaniṣad or Chāndogya Upaniṣad discussing Pāṇini's Aṣṭādhyāyī sūtras?",
+      "expected_references": [],
+      "should_abstain": true,
+      "notes": "",
+      "verification": {
+        "curated_label": "manual_corpus_verified",
+        "verified_against_corpus": true,
+        "verification_method": "Full-corpus SQLite LIKE scan verifying Upanisads and Panini Astadhyayi are outside imported corpus",
+        "evidence_summary": "0 matches across all Rigveda tables for Bṛhadāraṇyaka, Chāndogya, Pāṇini, and Aṣṭādhyāyī.",
+        "negative_check_terms": [
+          "bṛhadāraṇyaka",
+          "chāndogya",
+          "pāṇini",
+          "aṣṭādhyāyī"
+        ],
+        "verified_source_ids": [
+          "dcs_conllu",
+          "dharmic_data_rv",
+          "vedaweb_addressees",
+          "vedaweb_aufrecht",
+          "vedaweb_eichler",
+          "vedaweb_elizarenkova",
+          "vedaweb_geldner",
+          "vedaweb_grassmann",
+          "vedaweb_griffith",
+          "vedaweb_lubotsky",
+          "vedaweb_macdonell",
+          "vedaweb_mueller",
+          "vedaweb_oldenberg",
+          "vedaweb_otto",
+          "vedaweb_padapatha",
+          "vedaweb_renou",
+          "vedaweb_stanza_properties",
+          "vedaweb_strata",
+          "vedaweb_vnh",
+          "vedaweb_zurich",
+          "wilson_archive",
+          "wsc2023_anukramani"
+        ],
+        "source_license_names": [
+          "CC BY 4.0 / CC BY 3.0",
+          "ODbL v1.0",
+          "CC BY 4.0",
+          "CC BY-NC-SA 4.0",
+          "Public Domain",
+          "Apache-2.0"
+        ],
+        "contains_nc_sa": true,
+        "attribution_summary": "Full-corpus check across sources: dcs_conllu (CC BY 4.0 / CC BY 3.0); dharmic_data_rv (ODbL v1.0); vedaweb_addressees (CC BY 4.0); vedaweb_aufrecht (CC BY-NC-SA 4.0); vedaweb_eichler (CC BY-NC-SA 4.0); vedaweb_elizarenkova (CC BY-NC-SA 4.0); vedaweb_geldner (CC BY-NC-SA 4.0); vedaweb_grassmann (CC BY-NC-SA 4.0); vedaweb_griffith (CC BY-NC-SA 4.0); vedaweb_lubotsky (CC BY-NC-SA 4.0); vedaweb_macdonell (CC BY-NC-SA 4.0); vedaweb_mueller (CC BY-NC-SA 4.0); vedaweb_oldenberg (CC BY-NC-SA 4.0); vedaweb_otto (CC BY-NC-SA 4.0); vedaweb_padapatha (CC BY-NC-SA 4.0); vedaweb_renou (CC BY-NC-SA 4.0); vedaweb_stanza_properties (CC BY 4.0); vedaweb_strata (CC BY 4.0); vedaweb_vnh (CC BY-NC-SA 4.0); vedaweb_zurich (CC BY 4.0); wilson_archive (Public Domain); wsc2023_anukramani (Apache-2.0)"
+      }
+    },
+    {
+      "query_id": "test_ins_04",
+      "split": "test",
+      "language": "sanskrit_oriented",
+      "category": "insufficient_evidence",
+      "query": "Compare Manusmriti dharmasastra rules with Kautilya Arthashastra and Bharata Natyasastra.",
+      "expected_references": [],
+      "should_abstain": true,
+      "notes": "",
+      "verification": {
+        "curated_label": "manual_corpus_verified",
+        "verified_against_corpus": true,
+        "verification_method": "Full-corpus SQLite LIKE scan across mantras, translations, lemmas, and Anukramani",
+        "evidence_summary": "0 matches across all Rigveda tables for Manusmriti, Kautilya Arthashastra, and Natyasastra.",
+        "negative_check_terms": [
+          "manusmṛti",
+          "kautilya",
+          "arthaśāstra",
+          "nāṭyaśāstra"
+        ],
+        "verified_source_ids": [
+          "dcs_conllu",
+          "dharmic_data_rv",
+          "vedaweb_addressees",
+          "vedaweb_aufrecht",
+          "vedaweb_eichler",
+          "vedaweb_elizarenkova",
+          "vedaweb_geldner",
+          "vedaweb_grassmann",
+          "vedaweb_griffith",
+          "vedaweb_lubotsky",
+          "vedaweb_macdonell",
+          "vedaweb_mueller",
+          "vedaweb_oldenberg",
+          "vedaweb_otto",
+          "vedaweb_padapatha",
+          "vedaweb_renou",
+          "vedaweb_stanza_properties",
+          "vedaweb_strata",
+          "vedaweb_vnh",
+          "vedaweb_zurich",
+          "wilson_archive",
+          "wsc2023_anukramani"
+        ],
+        "source_license_names": [
+          "CC BY 4.0 / CC BY 3.0",
+          "ODbL v1.0",
+          "CC BY 4.0",
+          "CC BY-NC-SA 4.0",
+          "Public Domain",
+          "Apache-2.0"
+        ],
+        "contains_nc_sa": true,
+        "attribution_summary": "Full-corpus check across sources: dcs_conllu (CC BY 4.0 / CC BY 3.0); dharmic_data_rv (ODbL v1.0); vedaweb_addressees (CC BY 4.0); vedaweb_aufrecht (CC BY-NC-SA 4.0); vedaweb_eichler (CC BY-NC-SA 4.0); vedaweb_elizarenkova (CC BY-NC-SA 4.0); vedaweb_geldner (CC BY-NC-SA 4.0); vedaweb_grassmann (CC BY-NC-SA 4.0); vedaweb_griffith (CC BY-NC-SA 4.0); vedaweb_lubotsky (CC BY-NC-SA 4.0); vedaweb_macdonell (CC BY-NC-SA 4.0); vedaweb_mueller (CC BY-NC-SA 4.0); vedaweb_oldenberg (CC BY-NC-SA 4.0); vedaweb_otto (CC BY-NC-SA 4.0); vedaweb_padapatha (CC BY-NC-SA 4.0); vedaweb_renou (CC BY-NC-SA 4.0); vedaweb_stanza_properties (CC BY 4.0); vedaweb_strata (CC BY 4.0); vedaweb_vnh (CC BY-NC-SA 4.0); vedaweb_zurich (CC BY 4.0); wilson_archive (Public Domain); wsc2023_anukramani (Apache-2.0)"
+      }
+    }
+  ]
+}

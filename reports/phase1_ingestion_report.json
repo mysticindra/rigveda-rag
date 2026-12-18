@@ -1,0 +1,412 @@
+{
+  "generated_at_utc": "2026-11-11T23:28:33.275483+00:00",
+  "total_imported_mantras": 10552,
+  "total_suktas": 1028,
+  "coverage_by_mandala": {
+    "1": {
+      "mantras": 2006,
+      "devanagari": 2006,
+      "iast": 2006,
+      "padapatha": 2006,
+      "griffith": 2006,
+      "wilson": 1767,
+      "zurich_morph": 2006,
+      "dcs_morph": 2005,
+      "anukramani": 2005
+    },
+    "2": {
+      "mantras": 429,
+      "devanagari": 429,
+      "iast": 429,
+      "padapatha": 429,
+      "griffith": 429,
+      "wilson": 308,
+      "zurich_morph": 429,
+      "dcs_morph": 427,
+      "anukramani": 429
+    },
+    "3": {
+      "mantras": 617,
+      "devanagari": 617,
+      "iast": 617,
+      "padapatha": 617,
+      "griffith": 617,
+      "wilson": 468,
+      "zurich_morph": 617,
+      "dcs_morph": 617,
+      "anukramani": 614
+    },
+    "4": {
+      "mantras": 589,
+      "devanagari": 589,
+      "iast": 589,
+      "padapatha": 589,
+      "griffith": 589,
+      "wilson": 449,
+      "zurich_morph": 589,
+      "dcs_morph": 589,
+      "anukramani": 589
+    },
+    "5": {
+      "mantras": 727,
+      "devanagari": 727,
+      "iast": 727,
+      "padapatha": 727,
+      "griffith": 727,
+      "wilson": 577,
+      "zurich_morph": 727,
+      "dcs_morph": 727,
+      "anukramani": 717
+    },
+    "6": {
+      "mantras": 765,
+      "devanagari": 765,
+      "iast": 765,
+      "padapatha": 765,
+      "griffith": 765,
+      "wilson": 598,
+      "zurich_morph": 765,
+      "dcs_morph": 764,
+      "anukramani": 762
+    },
+    "7": {
+      "mantras": 841,
+      "devanagari": 841,
+      "iast": 841,
+      "padapatha": 841,
+      "griffith": 841,
+      "wilson": 609,
+      "zurich_morph": 841,
+      "dcs_morph": 841,
+      "anukramani": 836
+    },
+    "8": {
+      "mantras": 1716,
+      "devanagari": 1716,
+      "iast": 1716,
+      "padapatha": 1716,
+      "griffith": 1716,
+      "wilson": 1136,
+      "zurich_morph": 1716,
+      "dcs_morph": 1707,
+      "anukramani": 1704
+    },
+    "9": {
+      "mantras": 1108,
+      "devanagari": 1108,
+      "iast": 1108,
+      "padapatha": 1107,
+      "griffith": 1108,
+      "wilson": 698,
+      "zurich_morph": 1108,
+      "dcs_morph": 1104,
+      "anukramani": 1108
+    },
+    "10": {
+      "mantras": 1754,
+      "devanagari": 1754,
+      "iast": 1754,
+      "padapatha": 1754,
+      "griffith": 1754,
+      "wilson": 1394,
+      "zurich_morph": 1754,
+      "dcs_morph": 1747,
+      "anukramani": 1754
+    }
+  },
+  "translation_coverage": {
+    "Karl Friedrich Geldner": {
+      "count": 10552,
+      "coverage_pct": 100.0
+    },
+    "Ralph T.H. Griffith": {
+      "count": 10552,
+      "coverage_pct": 100.0
+    },
+    "Tatyana Y. Elizarenkova": {
+      "count": 10552,
+      "coverage_pct": 100.0
+    },
+    "Hermann Grassmann": {
+      "count": 10549,
+      "coverage_pct": 99.97
+    },
+    "Horace Hayman Wilson": {
+      "count": 8004,
+      "coverage_pct": 75.85
+    },
+    "Louis Renou": {
+      "count": 6731,
+      "coverage_pct": 63.79
+    },
+    "Hermann Oldenberg": {
+      "count": 1142,
+      "coverage_pct": 10.82
+    },
+    "F. Max Müller": {
+      "count": 535,
+      "coverage_pct": 5.07
+    },
+    "Arthur A. Macdonell": {
+      "count": 416,
+      "coverage_pct": 3.94
+    },
+    "Rudolf Otto": {
+      "count": 75,
+      "coverage_pct": 0.71
+    }
+  },
+  "morphology_coverage": {
+    "zurich_mantras": 10552,
+    "dcs_conllu_mantras": 10528,
+    "dcs_total_tokens": 169958,
+    "dcs_aligned_sentences": 21250,
+    "dcs_unaligned_sentences": 3
+  },
+  "metadata_coverage": {
+    "rishi_nonempty": 10552,
+    "devata_nonempty": 10552,
+    "chandas_nonempty": 10518
+  },
+  "source_alignment_statistics": {
+    "vedaweb_total_mantras": 10552,
+    "wsc2023_total_entries": 10552,
+    "wsc2023_unmatched_in_vedaweb": 0,
+    "vedaweb_missing_in_wsc2023": 0,
+    "dharmic_matched_mantras": 10443,
+    "dharmic_exact_consonant_vowel_match_after_accent_strip": 4977,
+    "dharmic_orthographic_variants": 5466,
+    "wilson_exact_suktas": 269,
+    "wilson_partial_suktas": 614,
+    "wilson_aligned_mantras": 8004
+  },
+  "license_distribution": {
+    "registered_sources": {
+      "vedaweb_addressees": {
+        "source_name": "VedaWeb (addressees)",
+        "license": "CC BY 4.0",
+        "edition": "Rigveda - Addressees (VedaWeb edition 2020)"
+      },
+      "vedaweb_strata": {
+        "source_name": "VedaWeb (strata)",
+        "license": "CC BY 4.0",
+        "edition": "Rigveda - Strata Information (VedaWeb edition 2020)"
+      },
+      "vedaweb_stanza_properties": {
+        "source_name": "VedaWeb (stanza_properties)",
+        "license": "CC BY 4.0",
+        "edition": "Rigveda - Stanza Properties (VedaWeb edition 2020)"
+      },
+      "vedaweb_zurich": {
+        "source_name": "VedaWeb (zurich)",
+        "license": "CC BY 4.0",
+        "edition": "Rigveda - University of Zurich (VedaWeb edition 2020, 2023, 2024)"
+      },
+      "vedaweb_aufrecht": {
+        "source_name": "VedaWeb (aufrecht)",
+        "license": "CC BY-NC-SA 4.0",
+        "edition": "Ṛgveda-Saṃhitā (VedaWeb edition 2020, 2023)"
+      },
+      "vedaweb_lubotsky": {
+        "source_name": "VedaWeb (lubotsky)",
+        "license": "CC BY-NC-SA 4.0",
+        "edition": "A Rgvedic word concordance (VedaWeb edition 2020)"
+      },
+      "vedaweb_padapatha": {
+        "source_name": "VedaWeb (padapatha)",
+        "license": "CC BY-NC-SA 4.0",
+        "edition": "Ṛgvedasaṃhitā, Padapāṭha (VedaWeb edition 2020)"
+      },
+      "vedaweb_vnh": {
+        "source_name": "VedaWeb (vnh)",
+        "license": "CC BY-NC-SA 4.0",
+        "edition": "The Rigveda - Metrically Restored Text (VedaWeb edition 2020)"
+      },
+      "vedaweb_eichler": {
+        "source_name": "VedaWeb (eichler)",
+        "license": "CC BY-NC-SA 4.0",
+        "edition": "Ṛgveda-Saṁhitā (VedaWeb edition 2020, 2023, 2024)"
+      },
+      "vedaweb_geldner": {
+        "source_name": "VedaWeb (geldner)",
+        "license": "CC BY-NC-SA 4.0",
+        "edition": "Der Rig-Veda, Part 1-3: Aus dem Sanskrit ins Deutsche Übersetzt und mit einem laufenden Kommentar versehen von Karl Friedrich Geldner (VedaWeb edition 2020, 2023)"
+      },
+      "vedaweb_grassmann": {
+        "source_name": "VedaWeb (grassmann)",
+        "license": "CC BY-NC-SA 4.0",
+        "edition": "Rig-Veda (VedaWeb edition 2020, 2023)"
+      },
+      "vedaweb_otto": {
+        "source_name": "VedaWeb (otto)",
+        "license": "CC BY-NC-SA 4.0",
+        "edition": "Varuna-Hymnen des Rig-Veda — Übersetzt von (VedaWeb edition 2020, 2023)"
+      },
+      "vedaweb_griffith": {
+        "source_name": "VedaWeb (griffith)",
+        "license": "CC BY-NC-SA 4.0",
+        "edition": "The Hymns of the Rigveda — Translated with a popular commentary by (VedaWeb edition 2020, 2023)"
+      },
+      "vedaweb_macdonell": {
+        "source_name": "VedaWeb (macdonell)",
+        "license": "CC BY-NC-SA 4.0",
+        "edition": "Hymns from the Rigveda — Selected and Metrically Translated (VedaWeb edition 2020, 2023)"
+      },
+      "vedaweb_mueller": {
+        "source_name": "VedaWeb (mueller)",
+        "license": "CC BY-NC-SA 4.0",
+        "edition": "Vedic Hymns — Part 1. Hymns to the Maruts, Rudra, Vâyu and Vâta. (VedaWeb edition 2020, 2023)"
+      },
+      "vedaweb_oldenberg": {
+        "source_name": "VedaWeb (oldenberg)",
+        "license": "CC BY-NC-SA 4.0",
+        "edition": "Vedic Hymns — Part 2. Hymns to Agni (Mandalas I-V) (VedaWeb edition 2020, 2023)"
+      },
+      "vedaweb_renou": {
+        "source_name": "VedaWeb (renou)",
+        "license": "CC BY-NC-SA 4.0",
+        "edition": "Études védiques et pāṇinéennes (VedaWeb edition 2020, 2023)"
+      },
+      "vedaweb_elizarenkova": {
+        "source_name": "VedaWeb (elizarenkova)",
+        "license": "CC BY-NC-SA 4.0",
+        "edition": "Rigveda : Ṛgvēdasaṃhitā (VedaWeb edition 2020, 2023)"
+      },
+      "dcs_conllu": {
+        "source_name": "Digital Corpus of Sanskrit (DCS) — Ṛgveda CoNLL-U",
+        "license": "CC BY 4.0 / CC BY 3.0",
+        "edition": "OliverHellwig/sanskrit (dcs/data/conllu/files/Ṛgveda) + sanskrit-texts/rigveda (LREC 2018)"
+      },
+      "wsc2023_anukramani": {
+        "source_name": "WSC2023 Digital Rig Vedic Index (Anukramaṇī)",
+        "license": "Apache-2.0",
+        "edition": "WSC 2023 Computational Sanskrit & Digital Humanities"
+      },
+      "dharmic_data_rv": {
+        "source_name": "DharmicData — Rigveda Devanagari JSON",
+        "license": "ODbL v1.0",
+        "edition": "bhavykhatri/DharmicData Rigveda"
+      },
+      "wilson_archive": {
+        "source_name": "Rig-Veda-Sanhitā (H.H. Wilson Public-Domain Scans)",
+        "license": "Public Domain",
+        "edition": "Trübner & Co. / Wm. H. Allen / Ashtekar Poona 1854–1888 (Vols. 1–6)"
+      }
+    },
+    "translation_rows_by_license": {
+      "CC BY-NC-SA 4.0": 51104,
+      "Public Domain": 8004
+    }
+  },
+  "missing_and_problematic_summary": {
+    "missing_devanagari": {
+      "count": 0,
+      "sample_ids": []
+    },
+    "missing_iast": {
+      "count": 0,
+      "sample_ids": []
+    },
+    "missing_padapatha": {
+      "count": 1,
+      "sample_ids": [
+        "RV 9.97.35"
+      ]
+    },
+    "missing_griffith": {
+      "count": 0,
+      "sample_ids": []
+    },
+    "missing_wilson": {
+      "count": 2548,
+      "sample_ids": [
+        "RV 1.2.6",
+        "RV 1.4.8",
+        "RV 1.7.1",
+        "RV 1.9.1",
+        "RV 1.10.1",
+        "RV 1.10.7",
+        "RV 1.10.9",
+        "RV 1.12.6",
+        "RV 1.19.1",
+        "RV 1.20.6",
+        "RV 1.22.11",
+        "RV 1.23.11",
+        "RV 1.23.21",
+        "RV 1.24.15",
+        "RV 1.25.1"
+      ]
+    },
+    "missing_zurich_morph": {
+      "count": 0,
+      "sample_ids": []
+    },
+    "missing_dcs_morph": {
+      "count": 24,
+      "sample_ids": [
+        "RV 1.168.2",
+        "RV 2.12.4",
+        "RV 2.34.10",
+        "RV 6.45.28",
+        "RV 8.2.32",
+        "RV 8.2.37",
+        "RV 8.2.40",
+        "RV 8.2.41",
+        "RV 8.2.42",
+        "RV 8.46.29",
+        "RV 8.49.9",
+        "RV 8.49.10",
+        "RV 8.65.3",
+        "RV 9.22.1",
+        "RV 9.41.1"
+      ]
+    },
+    "missing_anukramani_chandas": {
+      "count": 34,
+      "sample_ids": [
+        "RV 1.191.12",
+        "RV 3.62.16",
+        "RV 3.62.17",
+        "RV 3.62.18",
+        "RV 5.52.7",
+        "RV 5.52.8",
+        "RV 5.52.9",
+        "RV 5.52.10",
+        "RV 5.52.11",
+        "RV 5.52.12",
+        "RV 5.52.13",
+        "RV 5.52.14",
+        "RV 5.52.15",
+        "RV 5.53.12",
+        "RV 6.53.5"
+      ]
+    }
+  },
+  "wilson_unparsed_or_partial_sample": [
+    "RV 1.2 (partial 8/9 verses)",
+    "RV 1.4 (partial 9/10 verses)",
+    "RV 1.7 (partial 9/10 verses)",
+    "RV 1.9 (partial 9/10 verses)",
+    "RV 1.10 (partial 9/12 verses)",
+    "RV 1.12 (partial 11/12 verses)",
+    "RV 1.19 (partial 8/9 verses)",
+    "RV 1.20 (partial 7/8 verses)",
+    "RV 1.22 (partial 20/21 verses)",
+    "RV 1.23 (partial 22/24 verses)",
+    "RV 1.24 (partial 14/15 verses)",
+    "RV 1.25 (partial 20/21 verses)",
+    "RV 1.26 (partial 8/10 verses)",
+    "RV 1.27 (partial 11/13 verses)",
+    "RV 1.28 (partial 8/9 verses)",
+    "RV 1.30 (partial 19/22 verses)",
+    "RV 1.31 (partial 16/18 verses)",
+    "RV 1.32 (partial 14/15 verses)",
+    "RV 1.36 (partial 18/20 verses)",
+    "RV 1.38 (partial 14/15 verses)",
+    "RV 1.40 (partial 7/8 verses)",
+    "RV 1.42 (partial 9/10 verses)",
+    "RV 1.44 (partial 12/14 verses)",
+    "RV 1.46 (partial 14/15 verses)",
+    "RV 1.47 (0/10 verses parsed)"
+  ]
+}

@@ -1,0 +1,144 @@
+project:
+  name: "VedaQuery"
+  version: "0.1.0"
+  default_corpus: "rigveda"
+
+paths:
+  data_dir: "data"
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  indices_dir: "data/indices"
+  eval_dir: "data/eval"
+  reports_dir: "reports"
+  models_dir: "models"
+  sqlite_db_path: "data/processed/vedaquery.db"
+  kg_db_path: "data/processed/vedaquery_kg.db"
+
+hardware:
+  # Auto-selects CUDA if torch.cuda.is_available() is True and free VRAM meets threshold;
+  # always retains CPU fallback.
+  device_preference: "auto"  # "auto" | "cuda" | "cpu"
+  min_free_ram_gb_for_model_load: 1.5
+  min_free_vram_gb_for_gpu_load: 1.5
+  interactive_embedding_device: "cpu"  # Keeps 6GB VRAM free for Ollama LLM during live queries
+  interactive_reranker_device: "cpu"
+
+llm:
+  # Model-independent backend configuration
+  primary_provider: "ollama"
+  fallback_provider: "huggingface_local"
+  providers:
+    ollama:
+      base_url: "http://localhost:11434"
+      model_name: "qwen3:4b"
+      alternative_models:
+        - "llama3.2:3b"
+        - "phi4-mini"
+      num_ctx: 6144
+      temperature: 0.1
+      max_tokens: 768
+      timeout_seconds: 120
+      keep_alive: "5m"
+    huggingface_local:
+      model_name: "Qwen/Qwen2-1.5B-Instruct"
+      device: "auto"
+      max_new_tokens: 512
+      temperature: 0.1
+      local_files_only: true  # Safety guard: avoids unexpected multi-GB downloads unless allowed
+
+embeddings:
+  # Baseline model only - NOT assumed optimal; benchmarked sequentially in RAG Lab
+  baseline_model: "intfloat/multilingual-e5-small"
+  normalize_embeddings: true
+  batch_size: 32
+  sequential_lab_candidates:
+    - name: "intfloat/multilingual-e5-small"
+      role: "baseline"
+      dimensions: 384
+      max_tokens: 512
+      approx_ram_gb: 0.6
+      approx_vram_gb: 0.5
+    - name: "Qwen/Qwen3-Embedding-0.6B"
+      role: "candidate"
+      dimensions: 1024
+      max_tokens: 32768
+      approx_ram_gb: 1.8
+      approx_vram_gb: 1.8
+    - name: "BAAI/bge-m3"
+      role: "candidate"
+      dimensions: 1024
+      max_tokens: 8192
+      approx_ram_gb: 2.4
+      approx_vram_gb: 2.2
+
+reranker:
+  enabled: true
+  default_model: "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"
+  lab_candidates:
+    - "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"
+    - "Alibaba-NLP/gte-multilingual-reranker-base"
+  top_n_candidates: 20
+  final_top_k: 5
+
+retrieval:
+  default_mode: "hybrid_rerank"  # "semantic" | "bm25" | "hybrid" | "hybrid_rerank"
+  rrf_k: 60
+  semantic_weight: 0.35
+  bm25_weight: 0.65
+  abstention_min_rerank_score: 0.25
+  abstention_min_rrf_score: 0.012
+
+sanskrit:
+  # Original accented Devanagari and IAST are NEVER overwritten.
+  preserve_original_accents: true
+  generate_search_normalized: true
+  generate_ascii_folded: true
+
+research_mode:
+  enabled: true
+  show_original_sanskrit: true
+  show_padapatha: true
+  show_transliteration: true
+  show_morphology: true
+  show_griffith: true
+  show_wilson: true
+  show_anukramani: true
+  isolate_ai_interpretation: true
+
+evaluation:
+  # Separate dimensions tracked independently
+  dimensions:
+    - "citation_existence"
+    - "citation_correctness"
+    - "answer_faithfulness"
+    - "factual_correctness"
+  top_k_grid: [3, 5, 10, 20]
+  chunking_strategies:
+    - "mantra_atomic"
+    - "mantra_multi_view"
+    - "sukta_sliding_window"
+    - "pada_granular"
+
+chunking:
+  strategies:
+    - "mantra_atomic"
+    - "pada_granular"
+    - "sukta_context"
+  sukta_window_size: 3
+  sukta_window_stride: 2
+  max_dense_translation_chars: 800
+
+indexing:
+  batch_size: 32
+  device_preference: "auto"  # "auto" | "cuda" | "cpu"
+  normalize_embeddings: true
+  sequential_unload: true
+  local_files_only: true
+  allow_download: false
+
+kg:
+  db_path: "data/processed/vedaquery_kg.db"
+  include_dcs_lemmas: true
+  strict_metadata_only: true
+  allow_inferred_relations: false
+

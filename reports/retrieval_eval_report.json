@@ -1,0 +1,2327 @@
+{
+  "report_version": "1.0.0",
+  "generated_at_utc": "2026-11-12T06:22:23.450036+00:00",
+  "dataset_name": "vedaquery_rigveda_retrieval_eval_v1",
+  "dataset_version": "1.0.0",
+  "embedding_model": "intfloat/multilingual-e5-small",
+  "rrf_k": 60,
+  "semantic_weight": 0.5,
+  "bm25_weight": 0.5,
+  "top_k_evaluated": 10,
+  "candidate_k": 50,
+  "total_queries": 64,
+  "answerable_queries": 56,
+  "insufficient_evidence_queries": 8,
+  "contains_nc_sa_content": true,
+  "redistribution_notice": "Contains canonical references verified against local Rigveda corpus sources including CC BY-NC-SA 4.0 layers (VedaWeb / DCS). NonCommercial ShareAlike attribution must be retained; source corpus tables remain stored strictly locally.",
+  "sources_catalog": {
+    "dcs_conllu": {
+      "source_id": "dcs_conllu",
+      "source_name": "Digital Corpus of Sanskrit (DCS) — Ṛgveda CoNLL-U",
+      "edition": "OliverHellwig/sanskrit (dcs/data/conllu/files/Ṛgveda) + sanskrit-texts/rigveda (LREC 2018)",
+      "translator_or_editor": "Oliver Hellwig, Heinrich Hettrich, Ashutosh Modi, Manfred Pinkal",
+      "license_name": "CC BY 4.0 / CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution_text": "Oliver Hellwig & Heinrich Hettrich (2018), Digital Corpus of Sanskrit / Multi-layer Annotation of the Ṛgveda (CC BY 4.0 / CC BY 3.0).",
+      "source_url": "https://github.com/OliverHellwig/sanskrit",
+      "notes": "Token alignment verified via OccId == id_tea join against sanskrit-texts/rigveda morpho-lexical/rigveda.csv."
+    },
+    "dharmic_data_rv": {
+      "source_id": "dharmic_data_rv",
+      "source_name": "DharmicData — Rigveda Devanagari JSON",
+      "edition": "bhavykhatri/DharmicData Rigveda",
+      "translator_or_editor": "Bhavya Khatri et al. (community curated)",
+      "license_name": "ODbL v1.0",
+      "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "attribution_text": "bhavykhatri/DharmicData Rigveda JSON corpus (ODC Open Database License v1.0).",
+      "source_url": "https://github.com/bhavykhatri/DharmicData",
+      "notes": ""
+    },
+    "vedaweb_addressees": {
+      "source_id": "vedaweb_addressees",
+      "source_name": "VedaWeb (addressees)",
+      "edition": "Rigveda - Addressees (VedaWeb edition 2020)",
+      "translator_or_editor": "Karl Friedrich Geldner, Prof. Dr. Daniel Kölligan",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution_text": "Cologne Center for eHumanities (CCeH), VedaWeb Project — Rigveda - Addressees [Karl Friedrich Geldner, Prof. Dr. Daniel Kölligan] (CC BY 4.0)",
+      "source_url": "https://github.com/VedaWebProject/vedaweb-data/tree/main/rigveda/info/addressees.json",
+      "notes": ""
+    },
+    "vedaweb_aufrecht": {
+      "source_id": "vedaweb_aufrecht",
+      "source_name": "VedaWeb (aufrecht)",
+      "edition": "Ṛgveda-Saṃhitā (VedaWeb edition 2020, 2023)",
+      "translator_or_editor": "Dr. Dieter Gunkel, Prof. Dr. Kevin M. Ryan",
+      "license_name": "CC BY-NC-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "attribution_text": "Cologne Center for eHumanities (CCeH), VedaWeb Project — Ṛgveda-Saṃhitā [Dr. Dieter Gunkel, Prof. Dr. Kevin M. Ryan] (CC BY-NC-SA 4.0)",
+      "source_url": "https://github.com/VedaWebProject/vedaweb-data/tree/main/rigveda/versions/aufrecht.csv",
+      "notes": ""
+    },
+    "vedaweb_eichler": {
+      "source_id": "vedaweb_eichler",
+      "source_name": "VedaWeb (eichler)",
+      "edition": "Ṛgveda-Saṁhitā (VedaWeb edition 2020, 2023, 2024)",
+      "translator_or_editor": "Prof. Dr. Daniel Kölligan, Detlef Eichler",
+      "license_name": "CC BY-NC-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "attribution_text": "Cologne Center for eHumanities (CCeH), VedaWeb Project — Ṛgveda-Saṁhitā [Prof. Dr. Daniel Kölligan, Detlef Eichler] (CC BY-NC-SA 4.0)",
+      "source_url": "https://github.com/VedaWebProject/vedaweb-data/tree/main/rigveda/versions/eichler.csv",
+      "notes": ""
+    },
+    "vedaweb_elizarenkova": {
+      "source_id": "vedaweb_elizarenkova",
+      "source_name": "VedaWeb (elizarenkova)",
+      "edition": "Rigveda : Ṛgvēdasaṃhitā (VedaWeb edition 2020, 2023)",
+      "translator_or_editor": "Tatyana Yakovlevna Elizarenkova, Jakob Halfmann",
+      "license_name": "CC BY-NC-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "attribution_text": "Cologne Center for eHumanities (CCeH), VedaWeb Project — Rigveda : Ṛgvēdasaṃhitā [Tatyana Yakovlevna Elizarenkova, Jakob Halfmann] (CC BY-NC-SA 4.0)",
+      "source_url": "https://github.com/VedaWebProject/vedaweb-data/tree/main/rigveda/translations/rus/elizarenkova.csv",
+      "notes": ""
+    },
+    "vedaweb_geldner": {
+      "source_id": "vedaweb_geldner",
+      "source_name": "VedaWeb (geldner)",
+      "edition": "Der Rig-Veda, Part 1-3: Aus dem Sanskrit ins Deutsche Übersetzt und mit einem laufenden Kommentar versehen von Karl Friedrich Geldner (VedaWeb edition 2020, 2023)",
+      "translator_or_editor": "Karl Friedrich Geldner, Prof. Dr. Daniel Kölligan, Jakob Halfmann, Natalie Korobzow",
+      "license_name": "CC BY-NC-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "attribution_text": "Cologne Center for eHumanities (CCeH), VedaWeb Project — Der Rig-Veda, Part 1-3: Aus dem Sanskrit ins Deutsche Übersetzt und mit einem laufenden Kommentar versehen von Karl Friedrich Geldner [Karl Friedrich Geldner, Prof. Dr. Daniel Kölligan, Jakob Halfmann, Natalie Korobzow] (CC BY-NC-SA 4.0)",
+      "source_url": "https://github.com/VedaWebProject/vedaweb-data/tree/main/rigveda/translations/deu/geldner.csv",
+      "notes": ""
+    },
+    "vedaweb_grassmann": {
+      "source_id": "vedaweb_grassmann",
+      "source_name": "VedaWeb (grassmann)",
+      "edition": "Rig-Veda (VedaWeb edition 2020, 2023)",
+      "translator_or_editor": "Herrmann Grassmann, Prof. Dr. Daniel Kölligan, Jakob Halfmann, Natalie Korobzow",
+      "license_name": "CC BY-NC-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "attribution_text": "Cologne Center for eHumanities (CCeH), VedaWeb Project — Rig-Veda [Herrmann Grassmann, Prof. Dr. Daniel Kölligan, Jakob Halfmann, Natalie Korobzow] (CC BY-NC-SA 4.0)",
+      "source_url": "https://github.com/VedaWebProject/vedaweb-data/tree/main/rigveda/translations/deu/grassmann.csv",
+      "notes": ""
+    },
+    "vedaweb_griffith": {
+      "source_id": "vedaweb_griffith",
+      "source_name": "VedaWeb (griffith)",
+      "edition": "The Hymns of the Rigveda — Translated with a popular commentary by (VedaWeb edition 2020, 2023)",
+      "translator_or_editor": "Ralph T. Griffith, Jakob Halfmann",
+      "license_name": "CC BY-NC-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "attribution_text": "Cologne Center for eHumanities (CCeH), VedaWeb Project — The Hymns of the Rigveda — Translated with a popular commentary by [Ralph T. Griffith, Jakob Halfmann] (CC BY-NC-SA 4.0)",
+      "source_url": "https://github.com/VedaWebProject/vedaweb-data/tree/main/rigveda/translations/eng/griffith.csv",
+      "notes": ""
+    },
+    "vedaweb_lubotsky": {
+      "source_id": "vedaweb_lubotsky",
+      "source_name": "VedaWeb (lubotsky)",
+      "edition": "A Rgvedic word concordance (VedaWeb edition 2020)",
+      "translator_or_editor": "Dr. Dieter Gunkel, Prof. Dr. Kevin M. Ryan",
+      "license_name": "CC BY-NC-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "attribution_text": "Cologne Center for eHumanities (CCeH), VedaWeb Project — A Rgvedic word concordance [Dr. Dieter Gunkel, Prof. Dr. Kevin M. Ryan] (CC BY-NC-SA 4.0)",
+      "source_url": "https://github.com/VedaWebProject/vedaweb-data/tree/main/rigveda/versions/lubotsky.csv",
+      "notes": ""
+    },
+    "vedaweb_macdonell": {
+      "source_id": "vedaweb_macdonell",
+      "source_name": "VedaWeb (macdonell)",
+      "edition": "Hymns from the Rigveda — Selected and Metrically Translated (VedaWeb edition 2020, 2023)",
+      "translator_or_editor": "Arthur A. Macdonell, Prof. Dr. Daniel Kölligan, Jakob Halfmann, Natalie Korobzow",
+      "license_name": "CC BY-NC-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "attribution_text": "Cologne Center for eHumanities (CCeH), VedaWeb Project — Hymns from the Rigveda — Selected and Metrically Translated [Arthur A. Macdonell, Prof. Dr. Daniel Kölligan, Jakob Halfmann, Natalie Korobzow] (CC BY-NC-SA 4.0)",
+      "source_url": "https://github.com/VedaWebProject/vedaweb-data/tree/main/rigveda/translations/eng/macdonell.csv",
+      "notes": ""
+    },
+    "vedaweb_mueller": {
+      "source_id": "vedaweb_mueller",
+      "source_name": "VedaWeb (mueller)",
+      "edition": "Vedic Hymns — Part 1. Hymns to the Maruts, Rudra, Vâyu and Vâta. (VedaWeb edition 2020, 2023)",
+      "translator_or_editor": "Max Müller, Prof. Dr. Daniel Kölligan, Jakob Halfmann, Natalie Korobzow",
+      "license_name": "CC BY-NC-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "attribution_text": "Cologne Center for eHumanities (CCeH), VedaWeb Project — Vedic Hymns — Part 1. Hymns to the Maruts, Rudra, Vâyu and Vâta. [Max Müller, Prof. Dr. Daniel Kölligan, Jakob Halfmann, Natalie Korobzow] (CC BY-NC-SA 4.0)",
+      "source_url": "https://github.com/VedaWebProject/vedaweb-data/tree/main/rigveda/translations/eng/mueller.csv",
+      "notes": ""
+    },
+    "vedaweb_oldenberg": {
+      "source_id": "vedaweb_oldenberg",
+      "source_name": "VedaWeb (oldenberg)",
+      "edition": "Vedic Hymns — Part 2. Hymns to Agni (Mandalas I-V) (VedaWeb edition 2020, 2023)",
+      "translator_or_editor": "Hermann Oldenberg, Prof. Dr. Daniel Kölligan, Jakob Halfmann, Natalie Korobzow",
+      "license_name": "CC BY-NC-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "attribution_text": "Cologne Center for eHumanities (CCeH), VedaWeb Project — Vedic Hymns — Part 2. Hymns to Agni (Mandalas I-V) [Hermann Oldenberg, Prof. Dr. Daniel Kölligan, Jakob Halfmann, Natalie Korobzow] (CC BY-NC-SA 4.0)",
+      "source_url": "https://github.com/VedaWebProject/vedaweb-data/tree/main/rigveda/translations/eng/oldenberg.csv",
+      "notes": ""
+    },
+    "vedaweb_otto": {
+      "source_id": "vedaweb_otto",
+      "source_name": "VedaWeb (otto)",
+      "edition": "Varuna-Hymnen des Rig-Veda — Übersetzt von (VedaWeb edition 2020, 2023)",
+      "translator_or_editor": "Rudolf Otto, Prof. Dr. Daniel Kölligan, Jakob Halfmann, Natalie Korobzow",
+      "license_name": "CC BY-NC-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "attribution_text": "Cologne Center for eHumanities (CCeH), VedaWeb Project — Varuna-Hymnen des Rig-Veda — Übersetzt von [Rudolf Otto, Prof. Dr. Daniel Kölligan, Jakob Halfmann, Natalie Korobzow] (CC BY-NC-SA 4.0)",
+      "source_url": "https://github.com/VedaWebProject/vedaweb-data/tree/main/rigveda/translations/deu/otto.csv",
+      "notes": ""
+    },
+    "vedaweb_padapatha": {
+      "source_id": "vedaweb_padapatha",
+      "source_name": "VedaWeb (padapatha)",
+      "edition": "Ṛgvedasaṃhitā, Padapāṭha (VedaWeb edition 2020)",
+      "translator_or_editor": "Dr. Dieter Gunkel, Prof. Dr. Kevin M. Ryan",
+      "license_name": "CC BY-NC-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "attribution_text": "Cologne Center for eHumanities (CCeH), VedaWeb Project — Ṛgvedasaṃhitā, Padapāṭha [Dr. Dieter Gunkel, Prof. Dr. Kevin M. Ryan] (CC BY-NC-SA 4.0)",
+      "source_url": "https://github.com/VedaWebProject/vedaweb-data/tree/main/rigveda/versions/padapatha.csv",
+      "notes": ""
+    },
+    "vedaweb_renou": {
+      "source_id": "vedaweb_renou",
+      "source_name": "VedaWeb (renou)",
+      "edition": "Études védiques et pāṇinéennes (VedaWeb edition 2020, 2023)",
+      "translator_or_editor": "Louis Renou, Prof. Dr. Daniel Kölligan, Jakob Halfmann, Natalie Korobzow",
+      "license_name": "CC BY-NC-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "attribution_text": "Cologne Center for eHumanities (CCeH), VedaWeb Project — Études védiques et pāṇinéennes [Louis Renou, Prof. Dr. Daniel Kölligan, Jakob Halfmann, Natalie Korobzow] (CC BY-NC-SA 4.0)",
+      "source_url": "https://github.com/VedaWebProject/vedaweb-data/tree/main/rigveda/translations/fra/renou.csv",
+      "notes": ""
+    },
+    "vedaweb_stanza_properties": {
+      "source_id": "vedaweb_stanza_properties",
+      "source_name": "VedaWeb (stanza_properties)",
+      "edition": "Rigveda - Stanza Properties (VedaWeb edition 2020)",
+      "translator_or_editor": "Hermann Grassmann, Hermann Oldenberg, Walther Wüst, Dr. Dieter Gunkel, Dr. Salvatore Scarlata",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution_text": "Cologne Center for eHumanities (CCeH), VedaWeb Project — Rigveda - Stanza Properties [Hermann Grassmann, Hermann Oldenberg, Walther Wüst, Dr. Dieter Gunkel, Dr. Salvatore Scarlata] (CC BY 4.0)",
+      "source_url": "https://github.com/VedaWebProject/vedaweb-data/tree/main/rigveda/info/stanza_properties.json",
+      "notes": ""
+    },
+    "vedaweb_strata": {
+      "source_id": "vedaweb_strata",
+      "source_name": "VedaWeb (strata)",
+      "edition": "Rigveda - Strata Information (VedaWeb edition 2020)",
+      "translator_or_editor": "Edward Vernon Arnold, Dr. Dieter Gunkel, Prof. Dr. Kevin M. Ryan",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution_text": "Cologne Center for eHumanities (CCeH), VedaWeb Project — Rigveda - Strata Information [Edward Vernon Arnold, Dr. Dieter Gunkel, Prof. Dr. Kevin M. Ryan] (CC BY 4.0)",
+      "source_url": "https://github.com/VedaWebProject/vedaweb-data/tree/main/rigveda/info/strata.json",
+      "notes": ""
+    },
+    "vedaweb_vnh": {
+      "source_id": "vedaweb_vnh",
+      "source_name": "VedaWeb (vnh)",
+      "edition": "The Rigveda - Metrically Restored Text (VedaWeb edition 2020)",
+      "translator_or_editor": "Dr. Dieter Gunkel, Prof. Dr. Kevin M. Ryan",
+      "license_name": "CC BY-NC-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "attribution_text": "Cologne Center for eHumanities (CCeH), VedaWeb Project — The Rigveda - Metrically Restored Text [Dr. Dieter Gunkel, Prof. Dr. Kevin M. Ryan] (CC BY-NC-SA 4.0)",
+      "source_url": "https://github.com/VedaWebProject/vedaweb-data/tree/main/rigveda/versions/vnh.csv",
+      "notes": ""
+    },
+    "vedaweb_zurich": {
+      "source_id": "vedaweb_zurich",
+      "source_name": "VedaWeb (zurich)",
+      "edition": "Rigveda - University of Zurich (VedaWeb edition 2020, 2023, 2024)",
+      "translator_or_editor": "Jakob Halfmann, Natalie Korobzow, Antje Casaretto, Anna Fischer, Pascal Coenen",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution_text": "Cologne Center for eHumanities (CCeH), VedaWeb Project — Rigveda - University of Zurich [Jakob Halfmann, Natalie Korobzow, Antje Casaretto, Anna Fischer, Pascal Coenen] (CC BY 4.0)",
+      "source_url": "https://github.com/VedaWebProject/vedaweb-data/tree/main/rigveda/versions/vedaweb_zurich.xlsx",
+      "notes": ""
+    },
+    "wilson_archive": {
+      "source_id": "wilson_archive",
+      "source_name": "Rig-Veda-Sanhitā (H.H. Wilson Public-Domain Scans)",
+      "edition": "Trübner & Co. / Wm. H. Allen / Ashtekar Poona 1854–1888 (Vols. 1–6)",
+      "translator_or_editor": "Horace Hayman Wilson (Vols. 5–6 ed. E.B. Cowell & W.F. Webster)",
+      "license_name": "Public Domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution_text": "Horace Hayman Wilson (1850–1888), Rig-Veda-Sanhitá: A Collection of Ancient Hindu Hymns (following Sāyaṇācārya), Internet Archive Public Domain scans.",
+      "source_url": "https://archive.org/details/rigvedasanhita01wils",
+      "notes": "OCR texts aligned conservatively against canonical VedaWeb Sukta stanza counts; unverified stanzas left explicitly missing."
+    },
+    "wsc2023_anukramani": {
+      "source_id": "wsc2023_anukramani",
+      "source_name": "WSC2023 Digital Rig Vedic Index (Anukramaṇī)",
+      "edition": "WSC 2023 Computational Sanskrit & Digital Humanities",
+      "translator_or_editor": "V.S.D.S. Mahesh Akavarapu, Arnab Bhattacharya",
+      "license_name": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+      "attribution_text": "Akavarapu & Bhattacharya (2023), Creation of a Digital Rig Vedic Index (Anukramani), WSC 2023 (Apache-2.0).",
+      "source_url": "https://github.com/mahesh-ak/WSC2023",
+      "notes": ""
+    }
+  },
+  "integrity_check": {
+    "all_artifacts_unchanged": true,
+    "checksums_before": {
+      "vedaquery.db": "697947fab5fa8c1f0f200e5bbd934a9788135136039d5d3a45aea6d9ae0fca81",
+      "vedaquery_kg.db": "f85fbf616b1033f2ed5be31a9f312457a37ad2c44f36fcccd831d4ca97909573",
+      "indices/mantra_atomic/faiss.index": "60d5b50af3bd55c2732d0d0ec5d3a269ddd3d909f65277d06076f168948a483e",
+      "indices/mantra_atomic/chunks.db": "d3ec8c0e19483348bcc9dc02bcb044e71599a0a6b34c02b8dff235ba7b858700",
+      "indices/mantra_atomic/bm25_index.pkl": "4040c268fee4eff4e132d40205c29c1a8fdfb1ed2a4aa460d46100ba34ccac3c",
+      "indices/mantra_atomic/manifest.json": "64861586d861d583244937e2bb8610d56984dcc12721573e593b4797bc9ad743",
+      "indices/pada_granular/faiss.index": "bb00d16184d9ebffe8d75a479e12c16755124e0a64320c4c0e1fc882bd04d01d",
+      "indices/pada_granular/chunks.db": "cd1d3c1bc3d4381ba009dfcec638a6af3c4a3c14f9307af166a79d8b168bb390",
+      "indices/pada_granular/bm25_index.pkl": "42fd0f6d7cbfcb7f7bfacc678ca17b4b9c314da6a743ad66d1045f458c69dee4",
+      "indices/pada_granular/manifest.json": "64d50d871ede0641064f0740e1be7f4d4dbf5ab11f243555e424e8b70c94fc33",
+      "indices/sukta_context/faiss.index": "000b39856b811f10e2af9adeb01df9a1be9a8e0870859154e437eca85f9d8233",
+      "indices/sukta_context/chunks.db": "f33f7f41dbd370b26e45de64b9472677a3deb0056749f5a480e0c506e1748d1f",
+      "indices/sukta_context/bm25_index.pkl": "b2672a4ea4e624e2ce434fa63c7e658e0c04e6d09987adf8ff02d1bb749a236b",
+      "indices/sukta_context/manifest.json": "10a41a999d53e24983b99bfbf99215b7fb12db442963a86d9ed2dc22d9c16f0d"
+    },
+    "checksums_after": {
+      "vedaquery.db": "697947fab5fa8c1f0f200e5bbd934a9788135136039d5d3a45aea6d9ae0fca81",
+      "vedaquery_kg.db": "f85fbf616b1033f2ed5be31a9f312457a37ad2c44f36fcccd831d4ca97909573",
+      "indices/mantra_atomic/faiss.index": "60d5b50af3bd55c2732d0d0ec5d3a269ddd3d909f65277d06076f168948a483e",
+      "indices/mantra_atomic/chunks.db": "d3ec8c0e19483348bcc9dc02bcb044e71599a0a6b34c02b8dff235ba7b858700",
+      "indices/mantra_atomic/bm25_index.pkl": "4040c268fee4eff4e132d40205c29c1a8fdfb1ed2a4aa460d46100ba34ccac3c",
+      "indices/mantra_atomic/manifest.json": "64861586d861d583244937e2bb8610d56984dcc12721573e593b4797bc9ad743",
+      "indices/pada_granular/faiss.index": "bb00d16184d9ebffe8d75a479e12c16755124e0a64320c4c0e1fc882bd04d01d",
+      "indices/pada_granular/chunks.db": "cd1d3c1bc3d4381ba009dfcec638a6af3c4a3c14f9307af166a79d8b168bb390",
+      "indices/pada_granular/bm25_index.pkl": "42fd0f6d7cbfcb7f7bfacc678ca17b4b9c314da6a743ad66d1045f458c69dee4",
+      "indices/pada_granular/manifest.json": "64d50d871ede0641064f0740e1be7f4d4dbf5ab11f243555e424e8b70c94fc33",
+      "indices/sukta_context/faiss.index": "000b39856b811f10e2af9adeb01df9a1be9a8e0870859154e437eca85f9d8233",
+      "indices/sukta_context/chunks.db": "f33f7f41dbd370b26e45de64b9472677a3deb0056749f5a480e0c506e1748d1f",
+      "indices/sukta_context/bm25_index.pkl": "b2672a4ea4e624e2ce434fa63c7e658e0c04e6d09987adf8ff02d1bb749a236b",
+      "indices/sukta_context/manifest.json": "10a41a999d53e24983b99bfbf99215b7fb12db442963a86d9ed2dc22d9c16f0d"
+    }
+  },
+  "summaries": [
+    {
+      "strategy": "mantra_atomic",
+      "mode": "semantic",
+      "overall": {
+        "query_count": 56,
+        "mean_recall_at_5": 0.415675,
+        "mean_recall_at_10": 0.450397,
+        "mrr": 0.402877,
+        "mean_ndcg_at_5": 0.377307,
+        "mean_ndcg_at_10": 0.389238,
+        "hit_rate_at_5": 0.517857,
+        "hit_rate_at_10": 0.535714,
+        "mean_latency_ms": 89.704,
+        "p95_latency_ms": 109.855
+      },
+      "by_split": {
+        "dev": {
+          "query_count": 28,
+          "mean_recall_at_5": 0.482143,
+          "mean_recall_at_10": 0.517857,
+          "mrr": 0.444444,
+          "mean_ndcg_at_5": 0.429228,
+          "mean_ndcg_at_10": 0.442796,
+          "hit_rate_at_5": 0.571429,
+          "hit_rate_at_10": 0.607143,
+          "mean_latency_ms": 92.408,
+          "p95_latency_ms": 112.247
+        },
+        "test": {
+          "query_count": 28,
+          "mean_recall_at_5": 0.349206,
+          "mean_recall_at_10": 0.382937,
+          "mrr": 0.36131,
+          "mean_ndcg_at_5": 0.325387,
+          "mean_ndcg_at_10": 0.335679,
+          "hit_rate_at_5": 0.464286,
+          "hit_rate_at_10": 0.464286,
+          "mean_latency_ms": 86.999,
+          "p95_latency_ms": 102.397
+        }
+      },
+      "by_language": {
+        "devanagari": {
+          "query_count": 14,
+          "mean_recall_at_5": 0.25,
+          "mean_recall_at_10": 0.285714,
+          "mrr": 0.228571,
+          "mean_ndcg_at_5": 0.214286,
+          "mean_ndcg_at_10": 0.229886,
+          "hit_rate_at_5": 0.285714,
+          "hit_rate_at_10": 0.285714,
+          "mean_latency_ms": 86.905,
+          "p95_latency_ms": 117.434
+        },
+        "english": {
+          "query_count": 14,
+          "mean_recall_at_5": 0.547619,
+          "mean_recall_at_10": 0.583333,
+          "mrr": 0.615079,
+          "mean_ndcg_at_5": 0.565229,
+          "mean_ndcg_at_10": 0.571382,
+          "hit_rate_at_5": 0.642857,
+          "hit_rate_at_10": 0.714286,
+          "mean_latency_ms": 95.603,
+          "p95_latency_ms": 142.32
+        },
+        "iast": {
+          "query_count": 14,
+          "mean_recall_at_5": 0.460317,
+          "mean_recall_at_10": 0.503968,
+          "mrr": 0.369048,
+          "mean_ndcg_at_5": 0.371728,
+          "mean_ndcg_at_10": 0.387122,
+          "hit_rate_at_5": 0.642857,
+          "hit_rate_at_10": 0.642857,
+          "mean_latency_ms": 88.199,
+          "p95_latency_ms": 107.775
+        },
+        "sanskrit_oriented": {
+          "query_count": 14,
+          "mean_recall_at_5": 0.404762,
+          "mean_recall_at_10": 0.428571,
+          "mrr": 0.398809,
+          "mean_ndcg_at_5": 0.357986,
+          "mean_ndcg_at_10": 0.368561,
+          "hit_rate_at_5": 0.5,
+          "hit_rate_at_10": 0.5,
+          "mean_latency_ms": 88.107,
+          "p95_latency_ms": 102.694
+        }
+      },
+      "by_category": {
+        "chandas": {
+          "query_count": 8,
+          "mean_recall_at_5": 0.0,
+          "mean_recall_at_10": 0.0,
+          "mrr": 0.0,
+          "mean_ndcg_at_5": 0.0,
+          "mean_ndcg_at_10": 0.0,
+          "hit_rate_at_5": 0.0,
+          "hit_rate_at_10": 0.0,
+          "mean_latency_ms": 80.919,
+          "p95_latency_ms": 101.025
+        },
+        "deity": {
+          "query_count": 10,
+          "mean_recall_at_5": 0.516667,
+          "mean_recall_at_10": 0.55,
+          "mrr": 0.5,
+          "mean_ndcg_at_5": 0.443221,
+          "mean_ndcg_at_10": 0.450488,
+          "hit_rate_at_5": 0.7,
+          "hit_rate_at_10": 0.7,
+          "mean_latency_ms": 76.631,
+          "p95_latency_ms": 85.547
+        },
+        "factual": {
+          "query_count": 12,
+          "mean_recall_at_5": 0.916667,
+          "mean_recall_at_10": 0.916667,
+          "mrr": 0.808333,
+          "mean_ndcg_at_5": 0.834815,
+          "mean_ndcg_at_10": 0.834815,
+          "hit_rate_at_5": 0.916667,
+          "hit_rate_at_10": 0.916667,
+          "mean_latency_ms": 95.977,
+          "p95_latency_ms": 152.538
+        },
+        "multi_mantra": {
+          "query_count": 8,
+          "mean_recall_at_5": 0.375,
+          "mean_recall_at_10": 0.5,
+          "mrr": 0.427083,
+          "mean_ndcg_at_5": 0.313704,
+          "mean_ndcg_at_10": 0.3623,
+          "hit_rate_at_5": 0.75,
+          "hit_rate_at_10": 0.75,
+          "mean_latency_ms": 104.724,
+          "p95_latency_ms": 117.678
+        },
+        "rishi": {
+          "query_count": 8,
+          "mean_recall_at_5": 0.013889,
+          "mean_recall_at_10": 0.090278,
+          "mrr": 0.055556,
+          "mean_ndcg_at_5": 0.021198,
+          "mean_ndcg_at_10": 0.047031,
+          "hit_rate_at_5": 0.125,
+          "hit_rate_at_10": 0.25,
+          "mean_latency_ms": 76.078,
+          "p95_latency_ms": 83.177
+        },
+        "specific_mantra": {
+          "query_count": 10,
+          "mean_recall_at_5": 0.4,
+          "mean_recall_at_10": 0.4,
+          "mrr": 0.4,
+          "mean_ndcg_at_5": 0.4,
+          "mean_ndcg_at_10": 0.4,
+          "hit_rate_at_5": 0.4,
+          "hit_rate_at_10": 0.4,
+          "mean_latency_ms": 101.161,
+          "p95_latency_ms": 111.649
+        }
+      },
+      "insufficient_evidence_stats": {
+        "query_count": 8,
+        "mean_top1_score": 0.838348,
+        "median_top1_score": 0.837543,
+        "max_top1_score": 0.872944,
+        "min_top1_score": 0.796725,
+        "mean_top1_semantic_score": 0.838348,
+        "max_top1_semantic_score": 0.872944,
+        "mean_top1_bm25_score": null,
+        "max_top1_bm25_score": null,
+        "abstention_threshold_used": 0.15,
+        "above_abstention_threshold_count": 8,
+        "mean_latency_ms": 93.843
+      },
+      "provenance_preserved_rate": 1.0
+    },
+    {
+      "strategy": "mantra_atomic",
+      "mode": "bm25",
+      "overall": {
+        "query_count": 56,
+        "mean_recall_at_5": 0.72612,
+        "mean_recall_at_10": 0.800043,
+        "mrr": 0.771925,
+        "mean_ndcg_at_5": 0.715547,
+        "mean_ndcg_at_10": 0.731389,
+        "hit_rate_at_5": 0.875,
+        "hit_rate_at_10": 0.892857,
+        "mean_latency_ms": 264.058,
+        "p95_latency_ms": 544.325
+      },
+      "by_split": {
+        "dev": {
+          "query_count": 28,
+          "mean_recall_at_5": 0.835034,
+          "mean_recall_at_10": 0.869048,
+          "mrr": 0.792857,
+          "mean_ndcg_at_5": 0.795728,
+          "mean_ndcg_at_10": 0.802608,
+          "hit_rate_at_5": 0.892857,
+          "hit_rate_at_10": 0.892857,
+          "mean_latency_ms": 260.075,
+          "p95_latency_ms": 474.637
+        },
+        "test": {
+          "query_count": 28,
+          "mean_recall_at_5": 0.617205,
+          "mean_recall_at_10": 0.731037,
+          "mrr": 0.750992,
+          "mean_ndcg_at_5": 0.635367,
+          "mean_ndcg_at_10": 0.660171,
+          "hit_rate_at_5": 0.857143,
+          "hit_rate_at_10": 0.892857,
+          "mean_latency_ms": 268.041,
+          "p95_latency_ms": 583.114
+        }
+      },
+      "by_language": {
+        "devanagari": {
+          "query_count": 14,
+          "mean_recall_at_5": 0.553061,
+          "mean_recall_at_10": 0.64898,
+          "mrr": 0.603175,
+          "mean_ndcg_at_5": 0.513319,
+          "mean_ndcg_at_10": 0.537732,
+          "hit_rate_at_5": 0.714286,
+          "hit_rate_at_10": 0.785714,
+          "mean_latency_ms": 440.829,
+          "p95_latency_ms": 651.434
+        },
+        "english": {
+          "query_count": 14,
+          "mean_recall_at_5": 0.714286,
+          "mean_recall_at_10": 0.738095,
+          "mrr": 0.716667,
+          "mean_ndcg_at_5": 0.668336,
+          "mean_ndcg_at_10": 0.667098,
+          "hit_rate_at_5": 0.857143,
+          "hit_rate_at_10": 0.857143,
+          "mean_latency_ms": 213.933,
+          "p95_latency_ms": 291.807
+        },
+        "iast": {
+          "query_count": 14,
+          "mean_recall_at_5": 0.912132,
+          "mean_recall_at_10": 1.0,
+          "mrr": 0.946429,
+          "mean_ndcg_at_5": 0.924989,
+          "mean_ndcg_at_10": 0.94059,
+          "hit_rate_at_5": 1.0,
+          "hit_rate_at_10": 1.0,
+          "mean_latency_ms": 215.083,
+          "p95_latency_ms": 303.96
+        },
+        "sanskrit_oriented": {
+          "query_count": 14,
+          "mean_recall_at_5": 0.725,
+          "mean_recall_at_10": 0.813095,
+          "mrr": 0.821429,
+          "mean_ndcg_at_5": 0.755545,
+          "mean_ndcg_at_10": 0.780138,
+          "hit_rate_at_5": 0.928571,
+          "hit_rate_at_10": 0.928571,
+          "mean_latency_ms": 186.388,
+          "p95_latency_ms": 254.696
+        }
+      },
+      "by_category": {
+        "chandas": {
+          "query_count": 8,
+          "mean_recall_at_5": 0.6875,
+          "mean_recall_at_10": 0.6875,
+          "mrr": 0.410417,
+          "mean_ndcg_at_5": 0.459344,
+          "mean_ndcg_at_10": 0.459344,
+          "hit_rate_at_5": 0.75,
+          "hit_rate_at_10": 0.75,
+          "mean_latency_ms": 183.942,
+          "p95_latency_ms": 275.656
+        },
+        "deity": {
+          "query_count": 10,
+          "mean_recall_at_5": 0.635,
+          "mean_recall_at_10": 0.688333,
+          "mrr": 0.9,
+          "mean_ndcg_at_5": 0.697364,
+          "mean_ndcg_at_10": 0.704684,
+          "hit_rate_at_5": 0.9,
+          "hit_rate_at_10": 0.9,
+          "mean_latency_ms": 232.725,
+          "p95_latency_ms": 356.314
+        },
+        "factual": {
+          "query_count": 12,
+          "mean_recall_at_5": 0.833333,
+          "mean_recall_at_10": 0.916667,
+          "mrr": 0.759259,
+          "mean_ndcg_at_5": 0.771822,
+          "mean_ndcg_at_10": 0.796907,
+          "hit_rate_at_5": 0.833333,
+          "hit_rate_at_10": 0.916667,
+          "mean_latency_ms": 315.087,
+          "p95_latency_ms": 566.642
+        },
+        "multi_mantra": {
+          "query_count": 8,
+          "mean_recall_at_5": 0.770833,
+          "mean_recall_at_10": 0.854167,
+          "mrr": 0.854167,
+          "mean_ndcg_at_5": 0.748852,
+          "mean_ndcg_at_10": 0.779938,
+          "hit_rate_at_5": 1.0,
+          "hit_rate_at_10": 1.0,
+          "mean_latency_ms": 355.731,
+          "p95_latency_ms": 677.103
+        },
+        "rishi": {
+          "query_count": 8,
+          "mean_recall_at_5": 0.330754,
+          "mean_recall_at_10": 0.573214,
+          "mrr": 0.625,
+          "mean_ndcg_at_5": 0.521197,
+          "mean_ndcg_at_10": 0.554227,
+          "hit_rate_at_5": 0.75,
+          "hit_rate_at_10": 0.75,
+          "mean_latency_ms": 191.007,
+          "p95_latency_ms": 333.193
+        },
+        "specific_mantra": {
+          "query_count": 10,
+          "mean_recall_at_5": 1.0,
+          "mean_recall_at_10": 1.0,
+          "mrr": 1.0,
+          "mean_ndcg_at_5": 1.0,
+          "mean_ndcg_at_10": 1.0,
+          "hit_rate_at_5": 1.0,
+          "hit_rate_at_10": 1.0,
+          "mean_latency_ms": 283.351,
+          "p95_latency_ms": 456.272
+        }
+      },
+      "insufficient_evidence_stats": {
+        "query_count": 8,
+        "mean_top1_score": 24.346802,
+        "median_top1_score": 20.940779,
+        "max_top1_score": 36.047633,
+        "min_top1_score": 16.686645,
+        "mean_top1_semantic_score": null,
+        "max_top1_semantic_score": null,
+        "mean_top1_bm25_score": 24.346802,
+        "max_top1_bm25_score": 36.047633,
+        "abstention_threshold_used": null,
+        "above_abstention_threshold_count": 0,
+        "mean_latency_ms": 231.857
+      },
+      "provenance_preserved_rate": 1.0
+    },
+    {
+      "strategy": "mantra_atomic",
+      "mode": "hybrid",
+      "overall": {
+        "query_count": 56,
+        "mean_recall_at_5": 0.66014,
+        "mean_recall_at_10": 0.780492,
+        "mrr": 0.660169,
+        "mean_ndcg_at_5": 0.606991,
+        "mean_ndcg_at_10": 0.650232,
+        "hit_rate_at_5": 0.821429,
+        "hit_rate_at_10": 0.928571,
+        "mean_latency_ms": 306.486,
+        "p95_latency_ms": 654.335
+      },
+      "by_split": {
+        "dev": {
+          "query_count": 28,
+          "mean_recall_at_5": 0.74256,
+          "mean_recall_at_10": 0.850128,
+          "mrr": 0.719444,
+          "mean_ndcg_at_5": 0.690352,
+          "mean_ndcg_at_10": 0.736707,
+          "hit_rate_at_5": 0.857143,
+          "hit_rate_at_10": 0.928571,
+          "mean_latency_ms": 302.771,
+          "p95_latency_ms": 548.567
+        },
+        "test": {
+          "query_count": 28,
+          "mean_recall_at_5": 0.577721,
+          "mean_recall_at_10": 0.710856,
+          "mrr": 0.600893,
+          "mean_ndcg_at_5": 0.523629,
+          "mean_ndcg_at_10": 0.563758,
+          "hit_rate_at_5": 0.785714,
+          "hit_rate_at_10": 0.928571,
+          "mean_latency_ms": 310.201,
+          "p95_latency_ms": 716.839
+        }
+      },
+      "by_language": {
+        "devanagari": {
+          "query_count": 14,
+          "mean_recall_at_5": 0.553061,
+          "mean_recall_at_10": 0.695918,
+          "mrr": 0.494048,
+          "mean_ndcg_at_5": 0.46164,
+          "mean_ndcg_at_10": 0.514476,
+          "hit_rate_at_5": 0.714286,
+          "hit_rate_at_10": 0.857143,
+          "mean_latency_ms": 484.225,
+          "p95_latency_ms": 766.196
+        },
+        "english": {
+          "query_count": 14,
+          "mean_recall_at_5": 0.630952,
+          "mean_recall_at_10": 0.75,
+          "mrr": 0.698413,
+          "mean_ndcg_at_5": 0.628551,
+          "mean_ndcg_at_10": 0.670152,
+          "hit_rate_at_5": 0.857143,
+          "hit_rate_at_10": 0.928571,
+          "mean_latency_ms": 238.037,
+          "p95_latency_ms": 298.833
+        },
+        "iast": {
+          "query_count": 14,
+          "mean_recall_at_5": 0.75,
+          "mean_recall_at_10": 0.919501,
+          "mrr": 0.741071,
+          "mean_ndcg_at_5": 0.689952,
+          "mean_ndcg_at_10": 0.747643,
+          "hit_rate_at_5": 0.857143,
+          "hit_rate_at_10": 1.0,
+          "mean_latency_ms": 279.283,
+          "p95_latency_ms": 364.193
+        },
+        "sanskrit_oriented": {
+          "query_count": 14,
+          "mean_recall_at_5": 0.706548,
+          "mean_recall_at_10": 0.756548,
+          "mrr": 0.707143,
+          "mean_ndcg_at_5": 0.64782,
+          "mean_ndcg_at_10": 0.668659,
+          "hit_rate_at_5": 0.857143,
+          "hit_rate_at_10": 0.928571,
+          "mean_latency_ms": 224.399,
+          "p95_latency_ms": 291.296
+        }
+      },
+      "by_category": {
+        "chandas": {
+          "query_count": 8,
+          "mean_recall_at_5": 0.3125,
+          "mean_recall_at_10": 0.6875,
+          "mrr": 0.217014,
+          "mean_ndcg_at_5": 0.192222,
+          "mean_ndcg_at_10": 0.323885,
+          "hit_rate_at_5": 0.375,
+          "hit_rate_at_10": 0.75,
+          "mean_latency_ms": 206.812,
+          "p95_latency_ms": 294.755
+        },
+        "deity": {
+          "query_count": 10,
+          "mean_recall_at_5": 0.593333,
+          "mean_recall_at_10": 0.668333,
+          "mrr": 0.75,
+          "mean_ndcg_at_5": 0.642303,
+          "mean_ndcg_at_10": 0.668886,
+          "hit_rate_at_5": 0.8,
+          "hit_rate_at_10": 0.9,
+          "mean_latency_ms": 260.293,
+          "p95_latency_ms": 351.188
+        },
+        "factual": {
+          "query_count": 12,
+          "mean_recall_at_5": 1.0,
+          "mean_recall_at_10": 1.0,
+          "mrr": 0.895833,
+          "mean_ndcg_at_5": 0.921801,
+          "mean_ndcg_at_10": 0.921801,
+          "hit_rate_at_5": 1.0,
+          "hit_rate_at_10": 1.0,
+          "mean_latency_ms": 359.846,
+          "p95_latency_ms": 696.307
+        },
+        "multi_mantra": {
+          "query_count": 8,
+          "mean_recall_at_5": 0.645833,
+          "mean_recall_at_10": 0.875,
+          "mrr": 0.75,
+          "mean_ndcg_at_5": 0.635076,
+          "mean_ndcg_at_10": 0.733862,
+          "hit_rate_at_5": 0.875,
+          "hit_rate_at_10": 1.0,
+          "mean_latency_ms": 411.425,
+          "p95_latency_ms": 747.688
+        },
+        "rishi": {
+          "query_count": 8,
+          "mean_recall_at_5": 0.170982,
+          "mean_recall_at_10": 0.315526,
+          "mrr": 0.4625,
+          "mean_ndcg_at_5": 0.2425,
+          "mean_ndcg_at_10": 0.281513,
+          "hit_rate_at_5": 0.75,
+          "hit_rate_at_10": 0.875,
+          "mean_latency_ms": 243.581,
+          "p95_latency_ms": 359.727
+        },
+        "specific_mantra": {
+          "query_count": 10,
+          "mean_recall_at_5": 1.0,
+          "mean_recall_at_10": 1.0,
+          "mrr": 0.728333,
+          "mean_ndcg_at_5": 0.794846,
+          "mean_ndcg_at_10": 0.794846,
+          "hit_rate_at_5": 1.0,
+          "hit_rate_at_10": 1.0,
+          "mean_latency_ms": 334.758,
+          "p95_latency_ms": 529.235
+        }
+      },
+      "insufficient_evidence_stats": {
+        "query_count": 8,
+        "mean_top1_score": 0.010856,
+        "median_top1_score": 0.012216,
+        "max_top1_score": 0.012698,
+        "min_top1_score": 0.008197,
+        "mean_top1_semantic_score": 0.833271,
+        "max_top1_semantic_score": 0.872944,
+        "mean_top1_bm25_score": 17.766717,
+        "max_top1_bm25_score": 24.425662,
+        "abstention_threshold_used": 0.012,
+        "above_abstention_threshold_count": 5,
+        "mean_latency_ms": 261.879
+      },
+      "provenance_preserved_rate": 1.0
+    },
+    {
+      "strategy": "pada_granular",
+      "mode": "semantic",
+      "overall": {
+        "query_count": 56,
+        "mean_recall_at_5": 0.17077,
+        "mean_recall_at_10": 0.188202,
+        "mrr": 0.138095,
+        "mean_ndcg_at_5": 0.131933,
+        "mean_ndcg_at_10": 0.131951,
+        "hit_rate_at_5": 0.232143,
+        "hit_rate_at_10": 0.232143,
+        "mean_latency_ms": 97.193,
+        "p95_latency_ms": 120.603
+      },
+      "by_split": {
+        "dev": {
+          "query_count": 28,
+          "mean_recall_at_5": 0.16773,
+          "mean_recall_at_10": 0.172832,
+          "mrr": 0.117262,
+          "mean_ndcg_at_5": 0.12453,
+          "mean_ndcg_at_10": 0.120064,
+          "hit_rate_at_5": 0.214286,
+          "hit_rate_at_10": 0.214286,
+          "mean_latency_ms": 97.51,
+          "p95_latency_ms": 121.273
+        },
+        "test": {
+          "query_count": 28,
+          "mean_recall_at_5": 0.17381,
+          "mean_recall_at_10": 0.203571,
+          "mrr": 0.158929,
+          "mean_ndcg_at_5": 0.139336,
+          "mean_ndcg_at_10": 0.143837,
+          "hit_rate_at_5": 0.25,
+          "hit_rate_at_10": 0.25,
+          "mean_latency_ms": 96.876,
+          "p95_latency_ms": 118.902
+        }
+      },
+      "by_language": {
+        "devanagari": {
+          "query_count": 14,
+          "mean_recall_at_5": 0.0,
+          "mean_recall_at_10": 0.0,
+          "mrr": 0.0,
+          "mean_ndcg_at_5": 0.0,
+          "mean_ndcg_at_10": 0.0,
+          "hit_rate_at_5": 0.0,
+          "hit_rate_at_10": 0.0,
+          "mean_latency_ms": 100.195,
+          "p95_latency_ms": 120.067
+        },
+        "english": {
+          "query_count": 14,
+          "mean_recall_at_5": 0.0,
+          "mean_recall_at_10": 0.0,
+          "mrr": 0.0,
+          "mean_ndcg_at_5": 0.0,
+          "mean_ndcg_at_10": 0.0,
+          "hit_rate_at_5": 0.0,
+          "hit_rate_at_10": 0.0,
+          "mean_latency_ms": 99.331,
+          "p95_latency_ms": 134.239
+        },
+        "iast": {
+          "query_count": 14,
+          "mean_recall_at_5": 0.481293,
+          "mean_recall_at_10": 0.515306,
+          "mrr": 0.389286,
+          "mean_ndcg_at_5": 0.39008,
+          "mean_ndcg_at_10": 0.393918,
+          "hit_rate_at_5": 0.571429,
+          "hit_rate_at_10": 0.571429,
+          "mean_latency_ms": 91.276,
+          "p95_latency_ms": 109.514
+        },
+        "sanskrit_oriented": {
+          "query_count": 14,
+          "mean_recall_at_5": 0.201786,
+          "mean_recall_at_10": 0.2375,
+          "mrr": 0.163095,
+          "mean_ndcg_at_5": 0.137651,
+          "mean_ndcg_at_10": 0.133885,
+          "hit_rate_at_5": 0.357143,
+          "hit_rate_at_10": 0.357143,
+          "mean_latency_ms": 97.972,
+          "p95_latency_ms": 115.23
+        }
+      },
+      "by_category": {
+        "chandas": {
+          "query_count": 8,
+          "mean_recall_at_5": 0.0,
+          "mean_recall_at_10": 0.0,
+          "mrr": 0.0,
+          "mean_ndcg_at_5": 0.0,
+          "mean_ndcg_at_10": 0.0,
+          "hit_rate_at_5": 0.0,
+          "hit_rate_at_10": 0.0,
+          "mean_latency_ms": 101.841,
+          "p95_latency_ms": 113.581
+        },
+        "deity": {
+          "query_count": 10,
+          "mean_recall_at_5": 0.266667,
+          "mean_recall_at_10": 0.3,
+          "mrr": 0.2,
+          "mean_ndcg_at_5": 0.216165,
+          "mean_ndcg_at_10": 0.22973,
+          "hit_rate_at_5": 0.3,
+          "hit_rate_at_10": 0.3,
+          "mean_latency_ms": 88.853,
+          "p95_latency_ms": 112.836
+        },
+        "factual": {
+          "query_count": 12,
+          "mean_recall_at_5": 0.166667,
+          "mean_recall_at_10": 0.166667,
+          "mrr": 0.0375,
+          "mean_ndcg_at_5": 0.068127,
+          "mean_ndcg_at_10": 0.068127,
+          "hit_rate_at_5": 0.166667,
+          "hit_rate_at_10": 0.166667,
+          "mean_latency_ms": 93.147,
+          "p95_latency_ms": 120.73
+        },
+        "multi_mantra": {
+          "query_count": 8,
+          "mean_recall_at_5": 0.125,
+          "mean_recall_at_10": 0.1875,
+          "mrr": 0.1875,
+          "mean_ndcg_at_5": 0.125,
+          "mean_ndcg_at_10": 0.148072,
+          "hit_rate_at_5": 0.25,
+          "hit_rate_at_10": 0.25,
+          "mean_latency_ms": 91.404,
+          "p95_latency_ms": 102.412
+        },
+        "rishi": {
+          "query_count": 8,
+          "mean_recall_at_5": 0.112054,
+          "mean_recall_at_10": 0.129911,
+          "mrr": 0.291667,
+          "mean_ndcg_at_5": 0.19894,
+          "mean_ndcg_at_10": 0.159037,
+          "hit_rate_at_5": 0.375,
+          "hit_rate_at_10": 0.375,
+          "mean_latency_ms": 102.779,
+          "p95_latency_ms": 114.398
+        },
+        "specific_mantra": {
+          "query_count": 10,
+          "mean_recall_at_5": 0.3,
+          "mean_recall_at_10": 0.3,
+          "mrr": 0.145,
+          "mean_ndcg_at_5": 0.181753,
+          "mean_ndcg_at_10": 0.181753,
+          "hit_rate_at_5": 0.3,
+          "hit_rate_at_10": 0.3,
+          "mean_latency_ms": 106.834,
+          "p95_latency_ms": 124.0
+        }
+      },
+      "insufficient_evidence_stats": {
+        "query_count": 8,
+        "mean_top1_score": 0.817596,
+        "median_top1_score": 0.812374,
+        "max_top1_score": 0.859015,
+        "min_top1_score": 0.784231,
+        "mean_top1_semantic_score": 0.817596,
+        "max_top1_semantic_score": 0.859015,
+        "mean_top1_bm25_score": null,
+        "max_top1_bm25_score": null,
+        "abstention_threshold_used": 0.15,
+        "above_abstention_threshold_count": 8,
+        "mean_latency_ms": 85.356
+      },
+      "provenance_preserved_rate": 1.0
+    },
+    {
+      "strategy": "pada_granular",
+      "mode": "bm25",
+      "overall": {
+        "query_count": 56,
+        "mean_recall_at_5": 0.453408,
+        "mean_recall_at_10": 0.544863,
+        "mrr": 0.503146,
+        "mean_ndcg_at_5": 0.464476,
+        "mean_ndcg_at_10": 0.483979,
+        "hit_rate_at_5": 0.553571,
+        "hit_rate_at_10": 0.625,
+        "mean_latency_ms": 631.631,
+        "p95_latency_ms": 1544.465
+      },
+      "by_split": {
+        "dev": {
+          "query_count": 28,
+          "mean_recall_at_5": 0.509992,
+          "mean_recall_at_10": 0.61841,
+          "mrr": 0.522166,
+          "mean_ndcg_at_5": 0.497031,
+          "mean_ndcg_at_10": 0.529149,
+          "hit_rate_at_5": 0.607143,
+          "hit_rate_at_10": 0.678571,
+          "mean_latency_ms": 618.079,
+          "p95_latency_ms": 1256.082
+        },
+        "test": {
+          "query_count": 28,
+          "mean_recall_at_5": 0.396825,
+          "mean_recall_at_10": 0.471315,
+          "mrr": 0.484127,
+          "mean_ndcg_at_5": 0.43192,
+          "mean_ndcg_at_10": 0.43881,
+          "hit_rate_at_5": 0.5,
+          "hit_rate_at_10": 0.571429,
+          "mean_latency_ms": 645.183,
+          "p95_latency_ms": 1559.321
+        }
+      },
+      "by_language": {
+        "devanagari": {
+          "query_count": 14,
+          "mean_recall_at_5": 0.407143,
+          "mean_recall_at_10": 0.427551,
+          "mrr": 0.355555,
+          "mean_ndcg_at_5": 0.34842,
+          "mean_ndcg_at_10": 0.346135,
+          "hit_rate_at_5": 0.5,
+          "hit_rate_at_10": 0.571429,
+          "mean_latency_ms": 1142.504,
+          "p95_latency_ms": 1801.968
+        },
+        "english": {
+          "query_count": 14,
+          "mean_recall_at_5": 0.083333,
+          "mean_recall_at_10": 0.273809,
+          "mrr": 0.111111,
+          "mean_ndcg_at_5": 0.083955,
+          "mean_ndcg_at_10": 0.14357,
+          "hit_rate_at_5": 0.142857,
+          "hit_rate_at_10": 0.285714,
+          "mean_latency_ms": 482.226,
+          "p95_latency_ms": 659.848
+        },
+        "iast": {
+          "query_count": 14,
+          "mean_recall_at_5": 0.786848,
+          "mean_recall_at_10": 0.902494,
+          "mrr": 0.867347,
+          "mean_ndcg_at_5": 0.834607,
+          "mean_ndcg_at_10": 0.854677,
+          "hit_rate_at_5": 0.857143,
+          "hit_rate_at_10": 0.928571,
+          "mean_latency_ms": 477.777,
+          "p95_latency_ms": 668.17
+        },
+        "sanskrit_oriented": {
+          "query_count": 14,
+          "mean_recall_at_5": 0.536309,
+          "mean_recall_at_10": 0.575595,
+          "mrr": 0.678571,
+          "mean_ndcg_at_5": 0.590921,
+          "mean_ndcg_at_10": 0.591535,
+          "hit_rate_at_5": 0.714286,
+          "hit_rate_at_10": 0.714286,
+          "mean_latency_ms": 424.017,
+          "p95_latency_ms": 573.833
+        }
+      },
+      "by_category": {
+        "chandas": {
+          "query_count": 8,
+          "mean_recall_at_5": 0.5,
+          "mean_recall_at_10": 0.75,
+          "mrr": 0.361111,
+          "mean_ndcg_at_5": 0.385943,
+          "mean_ndcg_at_10": 0.4612,
+          "hit_rate_at_5": 0.5,
+          "hit_rate_at_10": 0.75,
+          "mean_latency_ms": 420.88,
+          "p95_latency_ms": 698.458
+        },
+        "deity": {
+          "query_count": 10,
+          "mean_recall_at_5": 0.32,
+          "mean_recall_at_10": 0.42,
+          "mrr": 0.414286,
+          "mean_ndcg_at_5": 0.350005,
+          "mean_ndcg_at_10": 0.363919,
+          "hit_rate_at_5": 0.4,
+          "hit_rate_at_10": 0.5,
+          "mean_latency_ms": 516.381,
+          "p95_latency_ms": 776.215
+        },
+        "factual": {
+          "query_count": 12,
+          "mean_recall_at_5": 0.416667,
+          "mean_recall_at_10": 0.416667,
+          "mrr": 0.416667,
+          "mean_ndcg_at_5": 0.416667,
+          "mean_ndcg_at_10": 0.416667,
+          "hit_rate_at_5": 0.416667,
+          "hit_rate_at_10": 0.416667,
+          "mean_latency_ms": 783.97,
+          "p95_latency_ms": 1551.893
+        },
+        "multi_mantra": {
+          "query_count": 8,
+          "mean_recall_at_5": 0.291667,
+          "mean_recall_at_10": 0.291667,
+          "mrr": 0.4,
+          "mean_ndcg_at_5": 0.289953,
+          "mean_ndcg_at_10": 0.289953,
+          "hit_rate_at_5": 0.5,
+          "hit_rate_at_10": 0.5,
+          "mean_latency_ms": 888.636,
+          "p95_latency_ms": 1875.132
+        },
+        "rishi": {
+          "query_count": 8,
+          "mean_recall_at_5": 0.357193,
+          "mean_recall_at_10": 0.622371,
+          "mrr": 0.618055,
+          "mean_ndcg_at_5": 0.512929,
+          "mean_ndcg_at_10": 0.556803,
+          "hit_rate_at_5": 0.75,
+          "hit_rate_at_10": 0.875,
+          "mean_latency_ms": 453.248,
+          "p95_latency_ms": 811.007
+        },
+        "specific_mantra": {
+          "query_count": 10,
+          "mean_recall_at_5": 0.8,
+          "mean_recall_at_10": 0.8,
+          "mrr": 0.8,
+          "mean_ndcg_at_5": 0.8,
+          "mean_ndcg_at_10": 0.8,
+          "hit_rate_at_5": 0.8,
+          "hit_rate_at_10": 0.8,
+          "mean_latency_ms": 669.777,
+          "p95_latency_ms": 1193.588
+        }
+      },
+      "insufficient_evidence_stats": {
+        "query_count": 8,
+        "mean_top1_score": 20.593669,
+        "median_top1_score": 18.059342,
+        "max_top1_score": 31.565997,
+        "min_top1_score": 10.887974,
+        "mean_top1_semantic_score": null,
+        "max_top1_semantic_score": null,
+        "mean_top1_bm25_score": 20.593669,
+        "max_top1_bm25_score": 31.565997,
+        "abstention_threshold_used": null,
+        "above_abstention_threshold_count": 0,
+        "mean_latency_ms": 534.41
+      },
+      "provenance_preserved_rate": 1.0
+    },
+    {
+      "strategy": "pada_granular",
+      "mode": "hybrid",
+      "overall": {
+        "query_count": 56,
+        "mean_recall_at_5": 0.420699,
+        "mean_recall_at_10": 0.477686,
+        "mrr": 0.389186,
+        "mean_ndcg_at_5": 0.382633,
+        "mean_ndcg_at_10": 0.392018,
+        "hit_rate_at_5": 0.535714,
+        "hit_rate_at_10": 0.553571,
+        "mean_latency_ms": 723.761,
+        "p95_latency_ms": 1565.295
+      },
+      "by_split": {
+        "dev": {
+          "query_count": 28,
+          "mean_recall_at_5": 0.45727,
+          "mean_recall_at_10": 0.512117,
+          "mrr": 0.405159,
+          "mean_ndcg_at_5": 0.406255,
+          "mean_ndcg_at_10": 0.420516,
+          "hit_rate_at_5": 0.535714,
+          "hit_rate_at_10": 0.571429,
+          "mean_latency_ms": 726.488,
+          "p95_latency_ms": 1310.674
+        },
+        "test": {
+          "query_count": 28,
+          "mean_recall_at_5": 0.384127,
+          "mean_recall_at_10": 0.443254,
+          "mrr": 0.373214,
+          "mean_ndcg_at_5": 0.359011,
+          "mean_ndcg_at_10": 0.36352,
+          "hit_rate_at_5": 0.535714,
+          "hit_rate_at_10": 0.535714,
+          "mean_latency_ms": 721.034,
+          "p95_latency_ms": 1637.687
+        }
+      },
+      "by_language": {
+        "devanagari": {
+          "query_count": 14,
+          "mean_recall_at_5": 0.3,
+          "mean_recall_at_10": 0.407143,
+          "mrr": 0.250794,
+          "mean_ndcg_at_5": 0.247527,
+          "mean_ndcg_at_10": 0.277526,
+          "hit_rate_at_5": 0.428571,
+          "hit_rate_at_10": 0.5,
+          "mean_latency_ms": 1207.924,
+          "p95_latency_ms": 1769.727
+        },
+        "english": {
+          "query_count": 14,
+          "mean_recall_at_5": 0.059524,
+          "mean_recall_at_10": 0.083333,
+          "mrr": 0.038095,
+          "mean_ndcg_at_5": 0.038427,
+          "mean_ndcg_at_10": 0.049823,
+          "hit_rate_at_5": 0.142857,
+          "hit_rate_at_10": 0.142857,
+          "mean_latency_ms": 602.301,
+          "p95_latency_ms": 840.569
+        },
+        "iast": {
+          "query_count": 14,
+          "mean_recall_at_5": 0.796485,
+          "mean_recall_at_10": 0.832766,
+          "mrr": 0.755952,
+          "mean_ndcg_at_5": 0.733132,
+          "mean_ndcg_at_10": 0.736546,
+          "hit_rate_at_5": 0.928571,
+          "hit_rate_at_10": 0.928571,
+          "mean_latency_ms": 553.099,
+          "p95_latency_ms": 766.549
+        },
+        "sanskrit_oriented": {
+          "query_count": 14,
+          "mean_recall_at_5": 0.526786,
+          "mean_recall_at_10": 0.5875,
+          "mrr": 0.511905,
+          "mean_ndcg_at_5": 0.511445,
+          "mean_ndcg_at_10": 0.504177,
+          "hit_rate_at_5": 0.642857,
+          "hit_rate_at_10": 0.642857,
+          "mean_latency_ms": 531.721,
+          "p95_latency_ms": 673.316
+        }
+      },
+      "by_category": {
+        "chandas": {
+          "query_count": 8,
+          "mean_recall_at_5": 0.375,
+          "mean_recall_at_10": 0.5,
+          "mrr": 0.154167,
+          "mean_ndcg_at_5": 0.208478,
+          "mean_ndcg_at_10": 0.253704,
+          "hit_rate_at_5": 0.5,
+          "hit_rate_at_10": 0.5,
+          "mean_latency_ms": 517.014,
+          "p95_latency_ms": 794.565
+        },
+        "deity": {
+          "query_count": 10,
+          "mean_recall_at_5": 0.42,
+          "mean_recall_at_10": 0.42,
+          "mrr": 0.45,
+          "mean_ndcg_at_5": 0.432752,
+          "mean_ndcg_at_10": 0.420112,
+          "hit_rate_at_5": 0.5,
+          "hit_rate_at_10": 0.5,
+          "mean_latency_ms": 602.973,
+          "p95_latency_ms": 885.679
+        },
+        "factual": {
+          "query_count": 12,
+          "mean_recall_at_5": 0.416667,
+          "mean_recall_at_10": 0.416667,
+          "mrr": 0.319444,
+          "mean_ndcg_at_5": 0.344244,
+          "mean_ndcg_at_10": 0.344244,
+          "hit_rate_at_5": 0.416667,
+          "hit_rate_at_10": 0.416667,
+          "mean_latency_ms": 895.093,
+          "p95_latency_ms": 1601.491
+        },
+        "multi_mantra": {
+          "query_count": 8,
+          "mean_recall_at_5": 0.125,
+          "mean_recall_at_10": 0.25,
+          "mrr": 0.086805,
+          "mean_ndcg_at_5": 0.07133,
+          "mean_ndcg_at_10": 0.118581,
+          "hit_rate_at_5": 0.25,
+          "hit_rate_at_10": 0.375,
+          "mean_latency_ms": 965.707,
+          "p95_latency_ms": 1823.683
+        },
+        "rishi": {
+          "query_count": 8,
+          "mean_recall_at_5": 0.294891,
+          "mean_recall_at_10": 0.4438,
+          "mrr": 0.566667,
+          "mean_ndcg_at_5": 0.433583,
+          "mean_ndcg_at_10": 0.422601,
+          "hit_rate_at_5": 0.75,
+          "hit_rate_at_10": 0.75,
+          "mean_latency_ms": 568.025,
+          "p95_latency_ms": 992.598
+        },
+        "specific_mantra": {
+          "query_count": 10,
+          "mean_recall_at_5": 0.8,
+          "mean_recall_at_10": 0.8,
+          "mrr": 0.7,
+          "mean_ndcg_at_5": 0.726186,
+          "mean_ndcg_at_10": 0.726186,
+          "hit_rate_at_5": 0.8,
+          "hit_rate_at_10": 0.8,
+          "mean_latency_ms": 735.381,
+          "p95_latency_ms": 1255.452
+        }
+      },
+      "insufficient_evidence_stats": {
+        "query_count": 8,
+        "mean_top1_score": 0.011292,
+        "median_top1_score": 0.010463,
+        "max_top1_score": 0.015659,
+        "min_top1_score": 0.008197,
+        "mean_top1_semantic_score": 0.817786,
+        "max_top1_semantic_score": 0.859015,
+        "mean_top1_bm25_score": 19.998212,
+        "max_top1_bm25_score": 27.419142,
+        "abstention_threshold_used": 0.012,
+        "above_abstention_threshold_count": 4,
+        "mean_latency_ms": 633.528
+      },
+      "provenance_preserved_rate": 1.0
+    },
+    {
+      "strategy": "sukta_context",
+      "mode": "semantic",
+      "overall": {
+        "query_count": 56,
+        "mean_recall_at_5": 0.339286,
+        "mean_recall_at_10": 0.39881,
+        "mrr": 0.317262,
+        "mean_ndcg_at_5": 0.282487,
+        "mean_ndcg_at_10": 0.295242,
+        "hit_rate_at_5": 0.357143,
+        "hit_rate_at_10": 0.410714,
+        "mean_latency_ms": 89.337,
+        "p95_latency_ms": 123.755
+      },
+      "by_split": {
+        "dev": {
+          "query_count": 28,
+          "mean_recall_at_5": 0.315476,
+          "mean_recall_at_10": 0.35119,
+          "mrr": 0.309524,
+          "mean_ndcg_at_5": 0.28033,
+          "mean_ndcg_at_10": 0.290922,
+          "hit_rate_at_5": 0.321429,
+          "hit_rate_at_10": 0.357143,
+          "mean_latency_ms": 93.162,
+          "p95_latency_ms": 148.383
+        },
+        "test": {
+          "query_count": 28,
+          "mean_recall_at_5": 0.363095,
+          "mean_recall_at_10": 0.446429,
+          "mrr": 0.325,
+          "mean_ndcg_at_5": 0.284644,
+          "mean_ndcg_at_10": 0.299562,
+          "hit_rate_at_5": 0.392857,
+          "hit_rate_at_10": 0.464286,
+          "mean_latency_ms": 85.513,
+          "p95_latency_ms": 99.157
+        }
+      },
+      "by_language": {
+        "devanagari": {
+          "query_count": 14,
+          "mean_recall_at_5": 0.071429,
+          "mean_recall_at_10": 0.071429,
+          "mrr": 0.071429,
+          "mean_ndcg_at_5": 0.071429,
+          "mean_ndcg_at_10": 0.071429,
+          "hit_rate_at_5": 0.071429,
+          "hit_rate_at_10": 0.071429,
+          "mean_latency_ms": 90.653,
+          "p95_latency_ms": 109.225
+        },
+        "english": {
+          "query_count": 14,
+          "mean_recall_at_5": 0.607143,
+          "mean_recall_at_10": 0.702381,
+          "mrr": 0.619048,
+          "mean_ndcg_at_5": 0.564167,
+          "mean_ndcg_at_10": 0.580056,
+          "hit_rate_at_5": 0.642857,
+          "hit_rate_at_10": 0.714286,
+          "mean_latency_ms": 103.816,
+          "p95_latency_ms": 173.611
+        },
+        "iast": {
+          "query_count": 14,
+          "mean_recall_at_5": 0.285714,
+          "mean_recall_at_10": 0.357143,
+          "mrr": 0.257143,
+          "mean_ndcg_at_5": 0.23172,
+          "mean_ndcg_at_10": 0.241409,
+          "hit_rate_at_5": 0.285714,
+          "hit_rate_at_10": 0.357143,
+          "mean_latency_ms": 83.551,
+          "p95_latency_ms": 97.405
+        },
+        "sanskrit_oriented": {
+          "query_count": 14,
+          "mean_recall_at_5": 0.392857,
+          "mean_recall_at_10": 0.464286,
+          "mrr": 0.321429,
+          "mean_ndcg_at_5": 0.262632,
+          "mean_ndcg_at_10": 0.288075,
+          "hit_rate_at_5": 0.428571,
+          "hit_rate_at_10": 0.5,
+          "mean_latency_ms": 79.329,
+          "p95_latency_ms": 92.914
+        }
+      },
+      "by_category": {
+        "chandas": {
+          "query_count": 8,
+          "mean_recall_at_5": 0.0,
+          "mean_recall_at_10": 0.0,
+          "mrr": 0.0,
+          "mean_ndcg_at_5": 0.0,
+          "mean_ndcg_at_10": 0.0,
+          "hit_rate_at_5": 0.0,
+          "hit_rate_at_10": 0.0,
+          "mean_latency_ms": 99.382,
+          "p95_latency_ms": 137.792
+        },
+        "deity": {
+          "query_count": 10,
+          "mean_recall_at_5": 0.216667,
+          "mean_recall_at_10": 0.35,
+          "mrr": 0.26,
+          "mean_ndcg_at_5": 0.198187,
+          "mean_ndcg_at_10": 0.218119,
+          "hit_rate_at_5": 0.3,
+          "hit_rate_at_10": 0.4,
+          "mean_latency_ms": 77.173,
+          "p95_latency_ms": 114.813
+        },
+        "factual": {
+          "query_count": 12,
+          "mean_recall_at_5": 0.75,
+          "mean_recall_at_10": 0.833333,
+          "mrr": 0.722222,
+          "mean_ndcg_at_5": 0.719244,
+          "mean_ndcg_at_10": 0.748928,
+          "hit_rate_at_5": 0.75,
+          "hit_rate_at_10": 0.833333,
+          "mean_latency_ms": 90.079,
+          "p95_latency_ms": 149.716
+        },
+        "multi_mantra": {
+          "query_count": 8,
+          "mean_recall_at_5": 0.479167,
+          "mean_recall_at_10": 0.604167,
+          "mrr": 0.458333,
+          "mean_ndcg_at_5": 0.25944,
+          "mean_ndcg_at_10": 0.279288,
+          "hit_rate_at_5": 0.5,
+          "hit_rate_at_10": 0.625,
+          "mean_latency_ms": 88.791,
+          "p95_latency_ms": 105.697
+        },
+        "rishi": {
+          "query_count": 8,
+          "mean_recall_at_5": 0.0,
+          "mean_recall_at_10": 0.0,
+          "mrr": 0.0,
+          "mean_ndcg_at_5": 0.0,
+          "mean_ndcg_at_10": 0.0,
+          "hit_rate_at_5": 0.0,
+          "hit_rate_at_10": 0.0,
+          "mean_latency_ms": 84.37,
+          "p95_latency_ms": 95.782
+        },
+        "specific_mantra": {
+          "query_count": 10,
+          "mean_recall_at_5": 0.4,
+          "mean_recall_at_10": 0.4,
+          "mrr": 0.283333,
+          "mean_ndcg_at_5": 0.313093,
+          "mean_ndcg_at_10": 0.313093,
+          "hit_rate_at_5": 0.4,
+          "hit_rate_at_10": 0.4,
+          "mean_latency_ms": 96.986,
+          "p95_latency_ms": 110.075
+        }
+      },
+      "insufficient_evidence_stats": {
+        "query_count": 8,
+        "mean_top1_score": 0.830932,
+        "median_top1_score": 0.832193,
+        "max_top1_score": 0.871014,
+        "min_top1_score": 0.784955,
+        "mean_top1_semantic_score": 0.830932,
+        "max_top1_semantic_score": 0.871014,
+        "mean_top1_bm25_score": null,
+        "max_top1_bm25_score": null,
+        "abstention_threshold_used": 0.15,
+        "above_abstention_threshold_count": 8,
+        "mean_latency_ms": 70.709
+      },
+      "provenance_preserved_rate": 1.0
+    },
+    {
+      "strategy": "sukta_context",
+      "mode": "bm25",
+      "overall": {
+        "query_count": 56,
+        "mean_recall_at_5": 0.831016,
+        "mean_recall_at_10": 0.864243,
+        "mrr": 0.797321,
+        "mean_ndcg_at_5": 0.710876,
+        "mean_ndcg_at_10": 0.699023,
+        "hit_rate_at_5": 0.875,
+        "hit_rate_at_10": 0.892857,
+        "mean_latency_ms": 146.077,
+        "p95_latency_ms": 298.603
+      },
+      "by_split": {
+        "dev": {
+          "query_count": 28,
+          "mean_recall_at_5": 0.84375,
+          "mean_recall_at_10": 0.857143,
+          "mrr": 0.794643,
+          "mean_ndcg_at_5": 0.729654,
+          "mean_ndcg_at_10": 0.726344,
+          "hit_rate_at_5": 0.857143,
+          "hit_rate_at_10": 0.857143,
+          "mean_latency_ms": 146.235,
+          "p95_latency_ms": 230.593
+        },
+        "test": {
+          "query_count": 28,
+          "mean_recall_at_5": 0.818282,
+          "mean_recall_at_10": 0.871344,
+          "mrr": 0.8,
+          "mean_ndcg_at_5": 0.692098,
+          "mean_ndcg_at_10": 0.671702,
+          "hit_rate_at_5": 0.892857,
+          "hit_rate_at_10": 0.928571,
+          "mean_latency_ms": 145.92,
+          "p95_latency_ms": 317.806
+        }
+      },
+      "by_language": {
+        "devanagari": {
+          "query_count": 14,
+          "mean_recall_at_5": 0.773469,
+          "mean_recall_at_10": 0.808163,
+          "mrr": 0.752381,
+          "mean_ndcg_at_5": 0.668271,
+          "mean_ndcg_at_10": 0.660959,
+          "hit_rate_at_5": 0.857143,
+          "hit_rate_at_10": 0.857143,
+          "mean_latency_ms": 240.279,
+          "p95_latency_ms": 363.888
+        },
+        "english": {
+          "query_count": 14,
+          "mean_recall_at_5": 0.714286,
+          "mean_recall_at_10": 0.785714,
+          "mrr": 0.597619,
+          "mean_ndcg_at_5": 0.543239,
+          "mean_ndcg_at_10": 0.549626,
+          "hit_rate_at_5": 0.714286,
+          "hit_rate_at_10": 0.785714,
+          "mean_latency_ms": 116.721,
+          "p95_latency_ms": 164.329
+        },
+        "iast": {
+          "query_count": 14,
+          "mean_recall_at_5": 1.0,
+          "mean_recall_at_10": 1.0,
+          "mrr": 1.0,
+          "mean_ndcg_at_5": 0.898798,
+          "mean_ndcg_at_10": 0.869964,
+          "hit_rate_at_5": 1.0,
+          "hit_rate_at_10": 1.0,
+          "mean_latency_ms": 124.782,
+          "p95_latency_ms": 178.047
+        },
+        "sanskrit_oriented": {
+          "query_count": 14,
+          "mean_recall_at_5": 0.836309,
+          "mean_recall_at_10": 0.863095,
+          "mrr": 0.839286,
+          "mean_ndcg_at_5": 0.733194,
+          "mean_ndcg_at_10": 0.715541,
+          "hit_rate_at_5": 0.928571,
+          "hit_rate_at_10": 0.928571,
+          "mean_latency_ms": 102.527,
+          "p95_latency_ms": 128.402
+        }
+      },
+      "by_category": {
+        "chandas": {
+          "query_count": 8,
+          "mean_recall_at_5": 0.625,
+          "mean_recall_at_10": 0.625,
+          "mrr": 0.479167,
+          "mean_ndcg_at_5": 0.511803,
+          "mean_ndcg_at_10": 0.511803,
+          "hit_rate_at_5": 0.625,
+          "hit_rate_at_10": 0.625,
+          "mean_latency_ms": 108.929,
+          "p95_latency_ms": 175.289
+        },
+        "deity": {
+          "query_count": 10,
+          "mean_recall_at_5": 0.748333,
+          "mean_recall_at_10": 0.768333,
+          "mrr": 0.9,
+          "mean_ndcg_at_5": 0.714574,
+          "mean_ndcg_at_10": 0.696529,
+          "hit_rate_at_5": 0.9,
+          "hit_rate_at_10": 0.9,
+          "mean_latency_ms": 123.731,
+          "p95_latency_ms": 187.711
+        },
+        "factual": {
+          "query_count": 12,
+          "mean_recall_at_5": 1.0,
+          "mean_recall_at_10": 1.0,
+          "mrr": 0.891667,
+          "mean_ndcg_at_5": 0.918149,
+          "mean_ndcg_at_10": 0.918149,
+          "hit_rate_at_5": 1.0,
+          "hit_rate_at_10": 1.0,
+          "mean_latency_ms": 167.785,
+          "p95_latency_ms": 308.204
+        },
+        "multi_mantra": {
+          "query_count": 8,
+          "mean_recall_at_5": 1.0,
+          "mean_recall_at_10": 1.0,
+          "mrr": 0.9,
+          "mean_ndcg_at_5": 0.589026,
+          "mean_ndcg_at_10": 0.581573,
+          "hit_rate_at_5": 1.0,
+          "hit_rate_at_10": 1.0,
+          "mean_latency_ms": 202.435,
+          "p95_latency_ms": 369.192
+        },
+        "rishi": {
+          "query_count": 8,
+          "mean_recall_at_5": 0.506696,
+          "mean_recall_at_10": 0.714286,
+          "mrr": 0.552083,
+          "mean_ndcg_at_5": 0.400994,
+          "mean_ndcg_at_10": 0.348031,
+          "hit_rate_at_5": 0.625,
+          "hit_rate_at_10": 0.75,
+          "mean_latency_ms": 116.142,
+          "p95_latency_ms": 196.161
+        },
+        "specific_mantra": {
+          "query_count": 10,
+          "mean_recall_at_5": 1.0,
+          "mean_recall_at_10": 1.0,
+          "mrr": 0.95,
+          "mean_ndcg_at_5": 0.963093,
+          "mean_ndcg_at_10": 0.963093,
+          "hit_rate_at_5": 1.0,
+          "hit_rate_at_10": 1.0,
+          "mean_latency_ms": 150.955,
+          "p95_latency_ms": 235.943
+        }
+      },
+      "insufficient_evidence_stats": {
+        "query_count": 8,
+        "mean_top1_score": 25.755384,
+        "median_top1_score": 21.093794,
+        "max_top1_score": 39.086323,
+        "min_top1_score": 16.33599,
+        "mean_top1_semantic_score": null,
+        "max_top1_semantic_score": null,
+        "mean_top1_bm25_score": 25.755384,
+        "max_top1_bm25_score": 39.086323,
+        "abstention_threshold_used": null,
+        "above_abstention_threshold_count": 0,
+        "mean_latency_ms": 126.376
+      },
+      "provenance_preserved_rate": 1.0
+    },
+    {
+      "strategy": "sukta_context",
+      "mode": "hybrid",
+      "overall": {
+        "query_count": 56,
+        "mean_recall_at_5": 0.761472,
+        "mean_recall_at_10": 0.831463,
+        "mrr": 0.639583,
+        "mean_ndcg_at_5": 0.574045,
+        "mean_ndcg_at_10": 0.585431,
+        "hit_rate_at_5": 0.839286,
+        "hit_rate_at_10": 0.875,
+        "mean_latency_ms": 207.901,
+        "p95_latency_ms": 361.572
+      },
+      "by_split": {
+        "dev": {
+          "query_count": 28,
+          "mean_recall_at_5": 0.763393,
+          "mean_recall_at_10": 0.848214,
+          "mrr": 0.614286,
+          "mean_ndcg_at_5": 0.565518,
+          "mean_ndcg_at_10": 0.584482,
+          "hit_rate_at_5": 0.785714,
+          "hit_rate_at_10": 0.857143,
+          "mean_latency_ms": 204.856,
+          "p95_latency_ms": 322.901
+        },
+        "test": {
+          "query_count": 28,
+          "mean_recall_at_5": 0.759552,
+          "mean_recall_at_10": 0.814711,
+          "mrr": 0.664881,
+          "mean_ndcg_at_5": 0.582572,
+          "mean_ndcg_at_10": 0.586379,
+          "hit_rate_at_5": 0.892857,
+          "hit_rate_at_10": 0.892857,
+          "mean_latency_ms": 210.945,
+          "p95_latency_ms": 377.256
+        }
+      },
+      "by_language": {
+        "devanagari": {
+          "query_count": 14,
+          "mean_recall_at_5": 0.737755,
+          "mean_recall_at_10": 0.773469,
+          "mrr": 0.472619,
+          "mean_ndcg_at_5": 0.492077,
+          "mean_ndcg_at_10": 0.493336,
+          "hit_rate_at_5": 0.857143,
+          "hit_rate_at_10": 0.857143,
+          "mean_latency_ms": 285.766,
+          "p95_latency_ms": 418.623
+        },
+        "english": {
+          "query_count": 14,
+          "mean_recall_at_5": 0.714286,
+          "mean_recall_at_10": 0.714286,
+          "mrr": 0.678571,
+          "mean_ndcg_at_5": 0.628138,
+          "mean_ndcg_at_10": 0.617305,
+          "hit_rate_at_5": 0.714286,
+          "hit_rate_at_10": 0.714286,
+          "mean_latency_ms": 195.119,
+          "p95_latency_ms": 290.707
+        },
+        "iast": {
+          "query_count": 14,
+          "mean_recall_at_5": 0.896825,
+          "mean_recall_at_10": 1.0,
+          "mrr": 0.738095,
+          "mean_ndcg_at_5": 0.641245,
+          "mean_ndcg_at_10": 0.659729,
+          "hit_rate_at_5": 0.928571,
+          "hit_rate_at_10": 1.0,
+          "mean_latency_ms": 187.993,
+          "p95_latency_ms": 269.255
+        },
+        "sanskrit_oriented": {
+          "query_count": 14,
+          "mean_recall_at_5": 0.697024,
+          "mean_recall_at_10": 0.838095,
+          "mrr": 0.669048,
+          "mean_ndcg_at_5": 0.53472,
+          "mean_ndcg_at_10": 0.571353,
+          "hit_rate_at_5": 0.857143,
+          "hit_rate_at_10": 0.928571,
+          "mean_latency_ms": 162.724,
+          "p95_latency_ms": 202.242
+        }
+      },
+      "by_category": {
+        "chandas": {
+          "query_count": 8,
+          "mean_recall_at_5": 0.5625,
+          "mean_recall_at_10": 0.625,
+          "mrr": 0.30625,
+          "mean_ndcg_at_5": 0.350009,
+          "mean_ndcg_at_10": 0.373081,
+          "hit_rate_at_5": 0.625,
+          "hit_rate_at_10": 0.625,
+          "mean_latency_ms": 160.566,
+          "p95_latency_ms": 203.549
+        },
+        "deity": {
+          "query_count": 10,
+          "mean_recall_at_5": 0.648333,
+          "mean_recall_at_10": 0.748333,
+          "mrr": 0.57,
+          "mean_ndcg_at_5": 0.453981,
+          "mean_ndcg_at_10": 0.469171,
+          "hit_rate_at_5": 0.8,
+          "hit_rate_at_10": 0.9,
+          "mean_latency_ms": 171.679,
+          "p95_latency_ms": 206.738
+        },
+        "factual": {
+          "query_count": 12,
+          "mean_recall_at_5": 1.0,
+          "mean_recall_at_10": 1.0,
+          "mrr": 0.958333,
+          "mean_ndcg_at_5": 0.969244,
+          "mean_ndcg_at_10": 0.969244,
+          "hit_rate_at_5": 1.0,
+          "hit_rate_at_10": 1.0,
+          "mean_latency_ms": 263.709,
+          "p95_latency_ms": 403.661
+        },
+        "multi_mantra": {
+          "query_count": 8,
+          "mean_recall_at_5": 1.0,
+          "mean_recall_at_10": 1.0,
+          "mrr": 0.760417,
+          "mean_ndcg_at_5": 0.526829,
+          "mean_ndcg_at_10": 0.517609,
+          "hit_rate_at_5": 1.0,
+          "hit_rate_at_10": 1.0,
+          "mean_latency_ms": 257.11,
+          "p95_latency_ms": 421.075
+        },
+        "rishi": {
+          "query_count": 8,
+          "mean_recall_at_5": 0.332391,
+          "mean_recall_at_10": 0.509821,
+          "mrr": 0.40625,
+          "mean_ndcg_at_5": 0.212402,
+          "mean_ndcg_at_10": 0.214737,
+          "hit_rate_at_5": 0.625,
+          "hit_rate_at_10": 0.625,
+          "mean_latency_ms": 168.898,
+          "p95_latency_ms": 236.939
+        },
+        "specific_mantra": {
+          "query_count": 10,
+          "mean_recall_at_5": 0.9,
+          "mean_recall_at_10": 1.0,
+          "mrr": 0.683333,
+          "mean_ndcg_at_5": 0.726186,
+          "mean_ndcg_at_10": 0.761807,
+          "hit_rate_at_5": 0.9,
+          "hit_rate_at_10": 1.0,
+          "mean_latency_ms": 206.854,
+          "p95_latency_ms": 304.16
+        }
+      },
+      "insufficient_evidence_stats": {
+        "query_count": 8,
+        "mean_top1_score": 0.011326,
+        "median_top1_score": 0.011965,
+        "max_top1_score": 0.015889,
+        "min_top1_score": 0.008197,
+        "mean_top1_semantic_score": 0.825754,
+        "max_top1_semantic_score": 0.871014,
+        "mean_top1_bm25_score": 19.123843,
+        "max_top1_bm25_score": 34.466437,
+        "abstention_threshold_used": 0.012,
+        "above_abstention_threshold_count": 3,
+        "mean_latency_ms": 194.351
+      },
+      "provenance_preserved_rate": 1.0
+    }
+  ],
+  "failure_examples": [
+    {
+      "query_id": "dev_dei_02",
+      "split": "dev",
+      "language": "devanagari",
+      "category": "deity",
+      "strategy": "mantra_atomic",
+      "mode": "hybrid",
+      "query": "युद्धकवच (वर्म देवता) की स्तुति वाला ऋग्वेद का एकमात्र मन्त्र कौन सा है?",
+      "expected_references": [
+        "RV 6.75.1"
+      ],
+      "top_retrieved_references": [
+        "RV 7.31.6",
+        "RV 8.45.21",
+        "RV 1.22.5",
+        "RV 1.76.1",
+        "RV 1.111.5"
+      ],
+      "top1_score": 0.01186,
+      "recall_at_10": 0.0,
+      "reciprocal_rank": 0.0,
+      "failure_type": "complete_miss_top10",
+      "likely_cause": "Structured deity constraint spans rare Sanskrit entity labels or multiple verses; unfiltered hybrid retrieval ranked topically overlapping chunks (['RV 7.31.6', 'RV 8.45.21', 'RV 1.22.5']) higher."
+    },
+    {
+      "query_id": "dev_ris_02",
+      "split": "dev",
+      "language": "devanagari",
+      "category": "rishi",
+      "strategy": "mantra_atomic",
+      "mode": "hybrid",
+      "query": "आङ्गिरस संवनन ऋषि द्वारा दृष्ट ऋग्वेद के समग्र चार मन्त्र कौन से हैं?",
+      "expected_references": [
+        "RV 10.191.1",
+        "RV 10.191.2",
+        "RV 10.191.3",
+        "RV 10.191.4"
+      ],
+      "top_retrieved_references": [
+        "RV 1.50.4",
+        "RV 9.10.6",
+        "RV 7.35.4",
+        "RV 8.63.1",
+        "RV 1.154.4"
+      ],
+      "top1_score": 0.008197,
+      "recall_at_10": 0.0,
+      "reciprocal_rank": 0.0,
+      "failure_type": "complete_miss_top10",
+      "likely_cause": "Structured rishi constraint spans rare Sanskrit entity labels or multiple verses; unfiltered hybrid retrieval ranked topically overlapping chunks (['RV 1.50.4', 'RV 9.10.6', 'RV 7.35.4']) higher."
+    },
+    {
+      "query_id": "test_cha_01",
+      "split": "test",
+      "language": "english",
+      "category": "chandas",
+      "strategy": "mantra_atomic",
+      "mode": "hybrid",
+      "query": "Which single Rigveda mantra is composed in the rare mahabrhati meter?",
+      "expected_references": [
+        "RV 8.35.23"
+      ],
+      "top_retrieved_references": [
+        "RV 7.99.6",
+        "RV 1.168.10",
+        "RV 1.31.13",
+        "RV 7.96.1",
+        "RV 1.133.2"
+      ],
+      "top1_score": 0.016393,
+      "recall_at_10": 0.0,
+      "reciprocal_rank": 0.0,
+      "failure_type": "complete_miss_top10",
+      "likely_cause": "Structured chandas constraint spans rare Sanskrit entity labels or multiple verses; unfiltered hybrid retrieval ranked topically overlapping chunks (['RV 7.99.6', 'RV 1.168.10', 'RV 1.31.13']) higher."
+    },
+    {
+      "query_id": "test_cha_04",
+      "split": "test",
+      "language": "sanskrit_oriented",
+      "category": "chandas",
+      "strategy": "mantra_atomic",
+      "mode": "hybrid",
+      "query": "In the Purusha hymn (Mandala 10 Sukta 90), which single final mantra shifts from anustup to tristup chandas?",
+      "expected_references": [
+        "RV 10.90.16"
+      ],
+      "top_retrieved_references": [
+        "RV 10.89.18",
+        "RV 10.135.3",
+        "RV 10.90.15",
+        "RV 10.90.2",
+        "RV 10.95.1"
+      ],
+      "top1_score": 0.016133,
+      "recall_at_10": 0.0,
+      "reciprocal_rank": 0.0,
+      "failure_type": "complete_miss_top10",
+      "likely_cause": "Structured chandas constraint spans rare Sanskrit entity labels or multiple verses; unfiltered hybrid retrieval ranked topically overlapping chunks (['RV 10.89.18', 'RV 10.135.3', 'RV 10.90.15']) higher."
+    },
+    {
+      "query_id": "dev_cha_01",
+      "split": "dev",
+      "language": "english",
+      "category": "chandas",
+      "strategy": "mantra_atomic",
+      "mode": "semantic",
+      "query": "Which single Rigveda mantra is composed in the rare tanusira meter?",
+      "expected_references": [
+        "RV 1.120.5"
+      ],
+      "top_retrieved_references": [
+        "RV 1.168.10",
+        "RV 7.99.6",
+        "RV 3.55.22",
+        "RV 10.97.10",
+        "RV 8.46.19"
+      ],
+      "top1_score": 0.838806,
+      "recall_at_10": 0.0,
+      "reciprocal_rank": 0.0,
+      "failure_type": "complete_miss_top10",
+      "likely_cause": "Dense e5-small embeddings prioritize topical hymn prose over structured Anukramani metadata (chandas) without explicit KG/SQLite metadata pre-filtering; top hits were ['RV 1.168.10', 'RV 7.99.6', 'RV 3.55.22']."
+    },
+    {
+      "query_id": "dev_cha_02",
+      "split": "dev",
+      "language": "devanagari",
+      "category": "chandas",
+      "strategy": "mantra_atomic",
+      "mode": "semantic",
+      "query": "ऋग्वेद में वर्धमाना छन्द (vardhamānā chandas) में रचित दो मन्त्र कौन से हैं?",
+      "expected_references": [
+        "RV 6.16.1",
+        "RV 6.16.6"
+      ],
+      "top_retrieved_references": [
+        "RV 6.38.4",
+        "RV 1.95.11",
+        "RV 10.65.5",
+        "RV 5.64.1",
+        "RV 7.61.4"
+      ],
+      "top1_score": 0.834981,
+      "recall_at_10": 0.0,
+      "reciprocal_rank": 0.0,
+      "failure_type": "complete_miss_top10",
+      "likely_cause": "Dense e5-small embeddings prioritize topical hymn prose over structured Anukramani metadata (chandas) without explicit KG/SQLite metadata pre-filtering; top hits were ['RV 6.38.4', 'RV 1.95.11', 'RV 10.65.5']."
+    },
+    {
+      "query_id": "dev_cha_03",
+      "split": "dev",
+      "language": "iast",
+      "category": "chandas",
+      "strategy": "mantra_atomic",
+      "mode": "semantic",
+      "query": "Which two Rigveda mantras are composed in pipīlikamadhyā chandas?",
+      "expected_references": [
+        "RV 10.105.2",
+        "RV 10.105.7"
+      ],
+      "top_retrieved_references": [
+        "RV 7.57.2",
+        "RV 3.51.9",
+        "RV 8.7.19",
+        "RV 10.88.15",
+        "RV 2.31.5"
+      ],
+      "top1_score": 0.847952,
+      "recall_at_10": 0.0,
+      "reciprocal_rank": 0.0,
+      "failure_type": "complete_miss_top10",
+      "likely_cause": "Dense e5-small embeddings prioritize topical hymn prose over structured Anukramani metadata (chandas) without explicit KG/SQLite metadata pre-filtering; top hits were ['RV 7.57.2', 'RV 3.51.9', 'RV 8.7.19']."
+    },
+    {
+      "query_id": "dev_cha_04",
+      "split": "dev",
+      "language": "sanskrit_oriented",
+      "category": "chandas",
+      "strategy": "mantra_atomic",
+      "mode": "semantic",
+      "query": "Within sukta 10.191 (sañjñāna), which single mantra is composed in tristup chandas rather than anustup?",
+      "expected_references": [
+        "RV 10.191.3"
+      ],
+      "top_retrieved_references": [
+        "RV 8.13.18",
+        "RV 8.92.21",
+        "RV 6.49.1",
+        "RV 10.132.2",
+        "RV 1.171.1"
+      ],
+      "top1_score": 0.85564,
+      "recall_at_10": 0.0,
+      "reciprocal_rank": 0.0,
+      "failure_type": "complete_miss_top10",
+      "likely_cause": "Dense e5-small embeddings prioritize topical hymn prose over structured Anukramani metadata (chandas) without explicit KG/SQLite metadata pre-filtering; top hits were ['RV 8.13.18', 'RV 8.92.21', 'RV 6.49.1']."
+    },
+    {
+      "query_id": "dev_dei_02",
+      "split": "dev",
+      "language": "devanagari",
+      "category": "deity",
+      "strategy": "mantra_atomic",
+      "mode": "semantic",
+      "query": "युद्धकवच (वर्म देवता) की स्तुति वाला ऋग्वेद का एकमात्र मन्त्र कौन सा है?",
+      "expected_references": [
+        "RV 6.75.1"
+      ],
+      "top_retrieved_references": [
+        "RV 8.45.21",
+        "RV 1.111.5",
+        "RV 8.6.31",
+        "RV 10.128.2",
+        "RV 8.96.7"
+      ],
+      "top1_score": 0.825407,
+      "recall_at_10": 0.0,
+      "reciprocal_rank": 0.0,
+      "failure_type": "complete_miss_top10",
+      "likely_cause": "Dense e5-small embeddings prioritize topical hymn prose over structured Anukramani metadata (deity) without explicit KG/SQLite metadata pre-filtering; top hits were ['RV 8.45.21', 'RV 1.111.5', 'RV 8.6.31']."
+    },
+    {
+      "query_id": "dev_dei_02",
+      "split": "dev",
+      "language": "devanagari",
+      "category": "deity",
+      "strategy": "mantra_atomic",
+      "mode": "bm25",
+      "query": "युद्धकवच (वर्म देवता) की स्तुति वाला ऋग्वेद का एकमात्र मन्त्र कौन सा है?",
+      "expected_references": [
+        "RV 6.75.1"
+      ],
+      "top_retrieved_references": [
+        "RV 1.22.5",
+        "RV 1.76.1",
+        "RV 4.24.1",
+        "RV 1.120.1",
+        "RV 10.108.3"
+      ],
+      "top1_score": 28.589538,
+      "recall_at_10": 0.0,
+      "reciprocal_rank": 0.0,
+      "failure_type": "complete_miss_top10",
+      "likely_cause": "Structured deity constraint spans rare Sanskrit entity labels or multiple verses; unfiltered bm25 retrieval ranked topically overlapping chunks (['RV 1.22.5', 'RV 1.76.1', 'RV 4.24.1']) higher."
+    },
+    {
+      "query_id": "dev_ris_01",
+      "split": "dev",
+      "language": "english",
+      "category": "rishi",
+      "strategy": "mantra_atomic",
+      "mode": "bm25",
+      "query": "Which two Rigveda mantras are attributed by the Anukramani exclusively to the woman seer Lopamudra?",
+      "expected_references": [
+        "RV 1.179.1",
+        "RV 1.179.2"
+      ],
+      "top_retrieved_references": [
+        "RV 1.179.4",
+        "RV 1.131.3",
+        "RV 1.28.2",
+        "RV 10.50.7",
+        "RV 1.33.12"
+      ],
+      "top1_score": 24.113899,
+      "recall_at_10": 0.0,
+      "reciprocal_rank": 0.0,
+      "failure_type": "complete_miss_top10",
+      "likely_cause": "Structured rishi constraint spans rare Sanskrit entity labels or multiple verses; unfiltered bm25 retrieval ranked topically overlapping chunks (['RV 1.179.4', 'RV 1.131.3', 'RV 1.28.2']) higher."
+    },
+    {
+      "query_id": "dev_ris_02",
+      "split": "dev",
+      "language": "devanagari",
+      "category": "rishi",
+      "strategy": "mantra_atomic",
+      "mode": "semantic",
+      "query": "आङ्गिरस संवनन ऋषि द्वारा दृष्ट ऋग्वेद के समग्र चार मन्त्र कौन से हैं?",
+      "expected_references": [
+        "RV 10.191.1",
+        "RV 10.191.2",
+        "RV 10.191.3",
+        "RV 10.191.4"
+      ],
+      "top_retrieved_references": [
+        "RV 1.50.4",
+        "RV 7.35.4",
+        "RV 1.154.4",
+        "RV 4.12.3",
+        "RV 1.95.11"
+      ],
+      "top1_score": 0.838616,
+      "recall_at_10": 0.0,
+      "reciprocal_rank": 0.0,
+      "failure_type": "complete_miss_top10",
+      "likely_cause": "Dense e5-small embeddings prioritize topical hymn prose over structured Anukramani metadata (rishi) without explicit KG/SQLite metadata pre-filtering; top hits were ['RV 1.50.4', 'RV 7.35.4', 'RV 1.154.4']."
+    },
+    {
+      "query_id": "dev_ris_02",
+      "split": "dev",
+      "language": "devanagari",
+      "category": "rishi",
+      "strategy": "mantra_atomic",
+      "mode": "bm25",
+      "query": "आङ्गिरस संवनन ऋषि द्वारा दृष्ट ऋग्वेद के समग्र चार मन्त्र कौन से हैं?",
+      "expected_references": [
+        "RV 10.191.1",
+        "RV 10.191.2",
+        "RV 10.191.3",
+        "RV 10.191.4"
+      ],
+      "top_retrieved_references": [
+        "RV 9.10.6",
+        "RV 8.63.1",
+        "RV 3.5.1",
+        "RV 5.12.4",
+        "RV 10.50.3"
+      ],
+      "top1_score": 36.773275,
+      "recall_at_10": 0.0,
+      "reciprocal_rank": 0.0,
+      "failure_type": "complete_miss_top10",
+      "likely_cause": "Structured rishi constraint spans rare Sanskrit entity labels or multiple verses; unfiltered bm25 retrieval ranked topically overlapping chunks (['RV 9.10.6', 'RV 8.63.1', 'RV 3.5.1']) higher."
+    },
+    {
+      "query_id": "dev_ris_03",
+      "split": "dev",
+      "language": "iast",
+      "category": "rishi",
+      "strategy": "mantra_atomic",
+      "mode": "semantic",
+      "query": "Which seven mantras of Rigveda Mandala 10 were seen by Rishi parameṣṭhī prajāpatiḥ?",
+      "expected_references": [
+        "RV 10.129.1",
+        "RV 10.129.2",
+        "RV 10.129.3",
+        "RV 10.129.4",
+        "RV 10.129.5",
+        "RV 10.129.6",
+        "RV 10.129.7"
+      ],
+      "top_retrieved_references": [
+        "RV 10.47.6",
+        "RV 10.164.1",
+        "RV 10.130.7",
+        "RV 9.92.4",
+        "RV 10.66.15"
+      ],
+      "top1_score": 0.857432,
+      "recall_at_10": 0.0,
+      "reciprocal_rank": 0.0,
+      "failure_type": "complete_miss_top10",
+      "likely_cause": "Dense e5-small embeddings prioritize topical hymn prose over structured Anukramani metadata (rishi) without explicit KG/SQLite metadata pre-filtering; top hits were ['RV 10.47.6', 'RV 10.164.1', 'RV 10.130.7']."
+    },
+    {
+      "query_id": "dev_ris_04",
+      "split": "dev",
+      "language": "sanskrit_oriented",
+      "category": "rishi",
+      "strategy": "mantra_atomic",
+      "mode": "semantic",
+      "query": "Which eight Rigveda mantras have rishi ambhrni vak?",
+      "expected_references": [
+        "RV 10.125.1",
+        "RV 10.125.2",
+        "RV 10.125.3",
+        "RV 10.125.4",
+        "RV 10.125.5",
+        "RV 10.125.6",
+        "RV 10.125.7",
+        "RV 10.125.8"
+      ],
+      "top_retrieved_references": [
+        "RV 8.99.6",
+        "RV 8.96.1",
+        "RV 6.7.6",
+        "RV 10.60.12",
+        "RV 8.71.11"
+      ],
+      "top1_score": 0.851233,
+      "recall_at_10": 0.0,
+      "reciprocal_rank": 0.0,
+      "failure_type": "complete_miss_top10",
+      "likely_cause": "Dense e5-small embeddings prioritize topical hymn prose over structured Anukramani metadata (rishi) without explicit KG/SQLite metadata pre-filtering; top hits were ['RV 8.99.6', 'RV 8.96.1', 'RV 6.7.6']."
+    }
+  ],
+  "limitations": [
+    "Baseline embedding sensitivity: dense semantic retrieval with intfloat/multilingual-e5-small on mantra_atomic achieved MRR 0.403 vs BM25 0.772 and Hybrid RRF 0.660, showing that equal 0.5/0.5 RRF weights allow noisy cross-script e5-small ranks to dilute strong lexical BM25 hits.",
+    "Anukramani metadata queries (Rishi, Devata, Chandas) were evaluated purely via vector+BM25 retrieval without KG/SQLite pre-filtering, so rare meters (e.g. dhṛtiḥ, vardhamānā) or full multi-mantra Rishi hymns (4-10 verses) are underrepresented in pure text retrieval.",
+    "Abstention calibration gap: current config threshold abstention_min_rrf_score=0.012 was triggered by insufficient-evidence queries on mantra_atomic/hybrid (5/8 scored above threshold, max_top1=0.01270), because RRF scores depend only on ranks (1/(k+rank)), not absolute semantic similarity.",
+    "Binary first-coverage chunk nDCG@K treats each sukta_context window as a single relevant unit even when one 3-mantra window covers multiple expected verses simultaneously, making Recall@5/10 more informative than chunk-level nDCG@K for sukta_context multi-mantra sets.",
+    "Dataset size (64 stratified queries: 32 dev, 32 test) provides strong diagnostic coverage across all 4 scripts/languages and 7 categories, but remains a curated baseline slice of the 10,552-mantra Rigveda."
+  ],
+  "recommendations": [
+    "Use `mantra_atomic` + `hybrid` (RRF) as the primary Phase 3 dense+lexical baseline (overall R@10=0.780, MRR=0.660, nDCG@10=0.650), supplemented by `sukta_context` only for multi-verse synthesis.",
+    "Integrate Knowledge Graph + SQLite MetadataFilter routing into the Phase 3 query planner BEFORE hybrid scoring whenever Rishi, Devata, or Chandas constraints are detected in the query.",
+    "Replace raw RRF score thresholding for Phase 3 abstention with a dual gate using underlying dense cosine similarity (mean abstain top1 semantic on mantra_atomic=0.8383, max=0.8729) AND BM25 lexical hit confirmation (or cross-encoder reranker).",
+    "In Phase 3 / embedding comparison stage, sequentially benchmark Qwen3-Embedding-0.6B and BGE-M3 against the fixed held-out `test` split (n=32) using identical metrics to measure gains on Devanagari and Sanskrit-oriented queries without modifying dev tuning."
+  ]
+}

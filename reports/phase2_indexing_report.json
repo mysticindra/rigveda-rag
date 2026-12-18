@@ -1,0 +1,463 @@
+{
+  "generated_at_utc": "2026-11-12T06:00:05.320763+00:00",
+  "total_pipeline_seconds": 307.32,
+  "original_corpus_sha256_verified_unchanged": true,
+  "original_corpus_sha256": "697947fab5fa8c1f0f200e5bbd934a9788135136039d5d3a45aea6d9ae0fca81",
+  "hardware_before": {
+    "python_version": "3.14.7",
+    "platform_name": "Windows-11-10.0.26300-SP0",
+    "cpu_physical_cores": 8,
+    "cpu_logical_cores": 12,
+    "ram_total_gb": 16.8,
+    "ram_available_gb": 5.42,
+    "disk_free_gb": 223.02,
+    "torch_version": "2.14.1+cu130",
+    "cuda_available": true,
+    "cuda_version": "13.0",
+    "gpu_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "gpu_total_vram_gb": 6.44,
+    "gpu_free_vram_gb": 5.41
+  },
+  "hardware_after": {
+    "python_version": "3.14.7",
+    "platform_name": "Windows-11-10.0.26300-SP0",
+    "cpu_physical_cores": 8,
+    "cpu_logical_cores": 12,
+    "ram_total_gb": 16.8,
+    "ram_available_gb": 4.06,
+    "disk_free_gb": 222.71,
+    "torch_version": "2.14.1+cu130",
+    "cuda_available": true,
+    "cuda_version": "13.0",
+    "gpu_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "gpu_total_vram_gb": 6.44,
+    "gpu_free_vram_gb": 5.36
+  },
+  "process_rss_start_mb": 702.0,
+  "process_rss_end_mb": 1629.05,
+  "baseline_model": {
+    "model_id": "intfloat/multilingual-e5-small",
+    "local_dir": "C:\\Users\\amogh\\Desktop\\Projects\\RAG\\models\\intfloat--multilingual-e5-small",
+    "disk_size_mb": 493.29,
+    "other_models_downloaded": false,
+    "ollama_installed": false
+  },
+  "indices": {
+    "mantra_atomic": {
+      "strategy": "mantra_atomic",
+      "embedding_model": "intfloat/multilingual-e5-small",
+      "embedding_dimensions": 384,
+      "normalized_vectors": true,
+      "chunk_count": 10552,
+      "vector_count": 10552,
+      "bm25_doc_count": 10552,
+      "device_used": "cuda",
+      "batch_size": 32,
+      "build_seconds_chunking": 9.88,
+      "build_seconds_embedding": 97.728,
+      "build_seconds_faiss": 0.03,
+      "build_seconds_bm25": 4.999,
+      "peak_ram_mb": 2067.42,
+      "peak_vram_mb": 790.09,
+      "faiss_index_sha256": "60d5b50af3bd55c2732d0d0ec5d3a269ddd3d909f65277d06076f168948a483e",
+      "chunks_db_sha256": "d3ec8c0e19483348bcc9dc02bcb044e71599a0a6b34c02b8dff235ba7b858700",
+      "bm25_index_sha256": "4040c268fee4eff4e132d40205c29c1a8fdfb1ed2a4aa460d46100ba34ccac3c",
+      "contains_nc_sa_content": true,
+      "redistribution_notice": "LOCAL RESEARCH ONLY: Contains CC BY-NC-SA 4.0 layers (e.g. VedaWeb Eichler/Padapatha/Griffith); do NOT redistribute packaged indices or derivatives outside NC-SA compliance.",
+      "license_distribution": {
+        "Apache-2.0": 10552,
+        "CC BY 4.0": 10552,
+        "CC BY-NC-SA 4.0": 10552,
+        "CC BY 4.0 / CC BY 3.0": 10528,
+        "Public Domain": 8004
+      },
+      "sources_used": {
+        "dcs_conllu": {
+          "source_name": "Digital Corpus of Sanskrit (DCS) — Ṛgveda CoNLL-U",
+          "edition": "OliverHellwig/sanskrit (dcs/data/conllu/files/Ṛgveda) + sanskrit-texts/rigveda (LREC 2018)",
+          "license_name": "CC BY 4.0 / CC BY 3.0",
+          "attribution_text": "Oliver Hellwig & Heinrich Hettrich (2018), Digital Corpus of Sanskrit / Multi-layer Annotation of the Ṛgveda (CC BY 4.0 / CC BY 3.0).",
+          "is_noncommercial_sharealike": "false"
+        },
+        "vedaweb_eichler": {
+          "source_name": "VedaWeb (eichler)",
+          "edition": "Ṛgveda-Saṁhitā (VedaWeb edition 2020, 2023, 2024)",
+          "license_name": "CC BY-NC-SA 4.0",
+          "attribution_text": "Cologne Center for eHumanities (CCeH), VedaWeb Project — Ṛgveda-Saṁhitā [Prof. Dr. Daniel Kölligan, Detlef Eichler] (CC BY-NC-SA 4.0)",
+          "is_noncommercial_sharealike": "true"
+        },
+        "vedaweb_griffith": {
+          "source_name": "VedaWeb (griffith)",
+          "edition": "The Hymns of the Rigveda — Translated with a popular commentary by (VedaWeb edition 2020, 2023)",
+          "license_name": "CC BY-NC-SA 4.0",
+          "attribution_text": "Cologne Center for eHumanities (CCeH), VedaWeb Project — The Hymns of the Rigveda — Translated with a popular commentary by [Ralph T. Griffith, Jakob Halfmann] (CC BY-NC-SA 4.0)",
+          "is_noncommercial_sharealike": "true"
+        },
+        "vedaweb_macdonell": {
+          "source_name": "VedaWeb (macdonell)",
+          "edition": "Hymns from the Rigveda — Selected and Metrically Translated (VedaWeb edition 2020, 2023)",
+          "license_name": "CC BY-NC-SA 4.0",
+          "attribution_text": "Cologne Center for eHumanities (CCeH), VedaWeb Project — Hymns from the Rigveda — Selected and Metrically Translated [Arthur A. Macdonell, Prof. Dr. Daniel Kölligan, Jakob Halfmann, Natalie Korobzow] (CC BY-NC-SA 4.0)",
+          "is_noncommercial_sharealike": "true"
+        },
+        "vedaweb_mueller": {
+          "source_name": "VedaWeb (mueller)",
+          "edition": "Vedic Hymns — Part 1. Hymns to the Maruts, Rudra, Vâyu and Vâta. (VedaWeb edition 2020, 2023)",
+          "license_name": "CC BY-NC-SA 4.0",
+          "attribution_text": "Cologne Center for eHumanities (CCeH), VedaWeb Project — Vedic Hymns — Part 1. Hymns to the Maruts, Rudra, Vâyu and Vâta. [Max Müller, Prof. Dr. Daniel Kölligan, Jakob Halfmann, Natalie Korobzow] (CC BY-NC-SA 4.0)",
+          "is_noncommercial_sharealike": "true"
+        },
+        "vedaweb_oldenberg": {
+          "source_name": "VedaWeb (oldenberg)",
+          "edition": "Vedic Hymns — Part 2. Hymns to Agni (Mandalas I-V) (VedaWeb edition 2020, 2023)",
+          "license_name": "CC BY-NC-SA 4.0",
+          "attribution_text": "Cologne Center for eHumanities (CCeH), VedaWeb Project — Vedic Hymns — Part 2. Hymns to Agni (Mandalas I-V) [Hermann Oldenberg, Prof. Dr. Daniel Kölligan, Jakob Halfmann, Natalie Korobzow] (CC BY-NC-SA 4.0)",
+          "is_noncommercial_sharealike": "true"
+        },
+        "vedaweb_padapatha": {
+          "source_name": "VedaWeb (padapatha)",
+          "edition": "Ṛgvedasaṃhitā, Padapāṭha (VedaWeb edition 2020)",
+          "license_name": "CC BY-NC-SA 4.0",
+          "attribution_text": "Cologne Center for eHumanities (CCeH), VedaWeb Project — Ṛgvedasaṃhitā, Padapāṭha [Dr. Dieter Gunkel, Prof. Dr. Kevin M. Ryan] (CC BY-NC-SA 4.0)",
+          "is_noncommercial_sharealike": "true"
+        },
+        "vedaweb_zurich": {
+          "source_name": "VedaWeb (zurich)",
+          "edition": "Rigveda - University of Zurich (VedaWeb edition 2020, 2023, 2024)",
+          "license_name": "CC BY 4.0",
+          "attribution_text": "Cologne Center for eHumanities (CCeH), VedaWeb Project — Rigveda - University of Zurich [Jakob Halfmann, Natalie Korobzow, Antje Casaretto, Anna Fischer, Pascal Coenen] (CC BY 4.0)",
+          "is_noncommercial_sharealike": "false"
+        },
+        "wilson_archive": {
+          "source_name": "Rig-Veda-Sanhitā (H.H. Wilson Public-Domain Scans)",
+          "edition": "Trübner & Co. / Wm. H. Allen / Ashtekar Poona 1854–1888 (Vols. 1–6)",
+          "license_name": "Public Domain",
+          "attribution_text": "Horace Hayman Wilson (1850–1888), Rig-Veda-Sanhitá: A Collection of Ancient Hindu Hymns (following Sāyaṇācārya), Internet Archive Public Domain scans.",
+          "is_noncommercial_sharealike": "false"
+        },
+        "wsc2023_anukramani": {
+          "source_name": "WSC2023 Digital Rig Vedic Index (Anukramaṇī)",
+          "edition": "WSC 2023 Computational Sanskrit & Digital Humanities",
+          "license_name": "Apache-2.0",
+          "attribution_text": "Akavarapu & Bhattacharya (2023), Creation of a Digital Rig Vedic Index (Anukramani), WSC 2023 (Apache-2.0).",
+          "is_noncommercial_sharealike": "false"
+        }
+      },
+      "created_at_utc": "2026-11-12T05:57:21.799189+00:00",
+      "disk_sizes_mb": {
+        "chunks_db_mb": 48.78,
+        "faiss_index_mb": 16.21,
+        "bm25_index_mb": 19.21
+      }
+    },
+    "pada_granular": {
+      "strategy": "pada_granular",
+      "embedding_model": "intfloat/multilingual-e5-small",
+      "embedding_dimensions": 384,
+      "normalized_vectors": true,
+      "chunk_count": 39832,
+      "vector_count": 39832,
+      "bm25_doc_count": 39832,
+      "device_used": "cuda",
+      "batch_size": 32,
+      "build_seconds_chunking": 15.577,
+      "build_seconds_embedding": 64.673,
+      "build_seconds_faiss": 0.088,
+      "build_seconds_bm25": 4.321,
+      "peak_ram_mb": 2149.93,
+      "peak_vram_mb": 532.58,
+      "faiss_index_sha256": "bb00d16184d9ebffe8d75a479e12c16755124e0a64320c4c0e1fc882bd04d01d",
+      "chunks_db_sha256": "cd1d3c1bc3d4381ba009dfcec638a6af3c4a3c14f9307af166a79d8b168bb390",
+      "bm25_index_sha256": "42fd0f6d7cbfcb7f7bfacc678ca17b4b9c314da6a743ad66d1045f458c69dee4",
+      "contains_nc_sa_content": false,
+      "redistribution_notice": "Attributable open layers only (e.g. CC BY 4.0, Apache-2.0); retain full source attribution.",
+      "license_distribution": {
+        "CC BY 4.0": 39832,
+        "Apache-2.0": 39832
+      },
+      "sources_used": {
+        "vedaweb_zurich": {
+          "source_name": "VedaWeb (zurich)",
+          "edition": "Rigveda - University of Zurich (VedaWeb edition 2020, 2023, 2024)",
+          "license_name": "CC BY 4.0",
+          "attribution_text": "Cologne Center for eHumanities (CCeH), VedaWeb Project — Rigveda - University of Zurich [Jakob Halfmann, Natalie Korobzow, Antje Casaretto, Anna Fischer, Pascal Coenen] (CC BY 4.0)",
+          "is_noncommercial_sharealike": "false"
+        },
+        "wsc2023_anukramani": {
+          "source_name": "WSC2023 Digital Rig Vedic Index (Anukramaṇī)",
+          "edition": "WSC 2023 Computational Sanskrit & Digital Humanities",
+          "license_name": "Apache-2.0",
+          "attribution_text": "Akavarapu & Bhattacharya (2023), Creation of a Digital Rig Vedic Index (Anukramani), WSC 2023 (Apache-2.0).",
+          "is_noncommercial_sharealike": "false"
+        }
+      },
+      "created_at_utc": "2026-11-12T05:58:47.360488+00:00",
+      "disk_sizes_mb": {
+        "chunks_db_mb": 39.72,
+        "faiss_index_mb": 61.18,
+        "bm25_index_mb": 17.08
+      }
+    },
+    "sukta_context": {
+      "strategy": "sukta_context",
+      "embedding_model": "intfloat/multilingual-e5-small",
+      "embedding_dimensions": 384,
+      "normalized_vectors": true,
+      "chunk_count": 4997,
+      "vector_count": 4997,
+      "bm25_doc_count": 4997,
+      "device_used": "cuda",
+      "batch_size": 32,
+      "build_seconds_chunking": 2.805,
+      "build_seconds_embedding": 45.993,
+      "build_seconds_faiss": 0.011,
+      "build_seconds_bm25": 2.225,
+      "peak_ram_mb": 2122.51,
+      "peak_vram_mb": 787.54,
+      "faiss_index_sha256": "000b39856b811f10e2af9adeb01df9a1be9a8e0870859154e437eca85f9d8233",
+      "chunks_db_sha256": "f33f7f41dbd370b26e45de64b9472677a3deb0056749f5a480e0c506e1748d1f",
+      "bm25_index_sha256": "b2672a4ea4e624e2ce434fa63c7e658e0c04e6d09987adf8ff02d1bb749a236b",
+      "contains_nc_sa_content": true,
+      "redistribution_notice": "LOCAL RESEARCH ONLY: Contains CC BY-NC-SA 4.0 layers (e.g. VedaWeb Eichler/Padapatha/Griffith); do NOT redistribute packaged indices or derivatives outside NC-SA compliance.",
+      "license_distribution": {
+        "Apache-2.0": 4997,
+        "CC BY 4.0": 4997,
+        "CC BY-NC-SA 4.0": 4997,
+        "CC BY 4.0 / CC BY 3.0": 4996,
+        "Public Domain": 4271
+      },
+      "sources_used": {
+        "dcs_conllu": {
+          "source_name": "Digital Corpus of Sanskrit (DCS) — Ṛgveda CoNLL-U",
+          "edition": "OliverHellwig/sanskrit (dcs/data/conllu/files/Ṛgveda) + sanskrit-texts/rigveda (LREC 2018)",
+          "license_name": "CC BY 4.0 / CC BY 3.0",
+          "attribution_text": "Oliver Hellwig & Heinrich Hettrich (2018), Digital Corpus of Sanskrit / Multi-layer Annotation of the Ṛgveda (CC BY 4.0 / CC BY 3.0).",
+          "is_noncommercial_sharealike": "false"
+        },
+        "vedaweb_eichler": {
+          "source_name": "VedaWeb (eichler)",
+          "edition": "Ṛgveda-Saṁhitā (VedaWeb edition 2020, 2023, 2024)",
+          "license_name": "CC BY-NC-SA 4.0",
+          "attribution_text": "Cologne Center for eHumanities (CCeH), VedaWeb Project — Ṛgveda-Saṁhitā [Prof. Dr. Daniel Kölligan, Detlef Eichler] (CC BY-NC-SA 4.0)",
+          "is_noncommercial_sharealike": "true"
+        },
+        "vedaweb_griffith": {
+          "source_name": "VedaWeb (griffith)",
+          "edition": "The Hymns of the Rigveda — Translated with a popular commentary by (VedaWeb edition 2020, 2023)",
+          "license_name": "CC BY-NC-SA 4.0",
+          "attribution_text": "Cologne Center for eHumanities (CCeH), VedaWeb Project — The Hymns of the Rigveda — Translated with a popular commentary by [Ralph T. Griffith, Jakob Halfmann] (CC BY-NC-SA 4.0)",
+          "is_noncommercial_sharealike": "true"
+        },
+        "vedaweb_macdonell": {
+          "source_name": "VedaWeb (macdonell)",
+          "edition": "Hymns from the Rigveda — Selected and Metrically Translated (VedaWeb edition 2020, 2023)",
+          "license_name": "CC BY-NC-SA 4.0",
+          "attribution_text": "Cologne Center for eHumanities (CCeH), VedaWeb Project — Hymns from the Rigveda — Selected and Metrically Translated [Arthur A. Macdonell, Prof. Dr. Daniel Kölligan, Jakob Halfmann, Natalie Korobzow] (CC BY-NC-SA 4.0)",
+          "is_noncommercial_sharealike": "true"
+        },
+        "vedaweb_mueller": {
+          "source_name": "VedaWeb (mueller)",
+          "edition": "Vedic Hymns — Part 1. Hymns to the Maruts, Rudra, Vâyu and Vâta. (VedaWeb edition 2020, 2023)",
+          "license_name": "CC BY-NC-SA 4.0",
+          "attribution_text": "Cologne Center for eHumanities (CCeH), VedaWeb Project — Vedic Hymns — Part 1. Hymns to the Maruts, Rudra, Vâyu and Vâta. [Max Müller, Prof. Dr. Daniel Kölligan, Jakob Halfmann, Natalie Korobzow] (CC BY-NC-SA 4.0)",
+          "is_noncommercial_sharealike": "true"
+        },
+        "vedaweb_oldenberg": {
+          "source_name": "VedaWeb (oldenberg)",
+          "edition": "Vedic Hymns — Part 2. Hymns to Agni (Mandalas I-V) (VedaWeb edition 2020, 2023)",
+          "license_name": "CC BY-NC-SA 4.0",
+          "attribution_text": "Cologne Center for eHumanities (CCeH), VedaWeb Project — Vedic Hymns — Part 2. Hymns to Agni (Mandalas I-V) [Hermann Oldenberg, Prof. Dr. Daniel Kölligan, Jakob Halfmann, Natalie Korobzow] (CC BY-NC-SA 4.0)",
+          "is_noncommercial_sharealike": "true"
+        },
+        "vedaweb_padapatha": {
+          "source_name": "VedaWeb (padapatha)",
+          "edition": "Ṛgvedasaṃhitā, Padapāṭha (VedaWeb edition 2020)",
+          "license_name": "CC BY-NC-SA 4.0",
+          "attribution_text": "Cologne Center for eHumanities (CCeH), VedaWeb Project — Ṛgvedasaṃhitā, Padapāṭha [Dr. Dieter Gunkel, Prof. Dr. Kevin M. Ryan] (CC BY-NC-SA 4.0)",
+          "is_noncommercial_sharealike": "true"
+        },
+        "vedaweb_zurich": {
+          "source_name": "VedaWeb (zurich)",
+          "edition": "Rigveda - University of Zurich (VedaWeb edition 2020, 2023, 2024)",
+          "license_name": "CC BY 4.0",
+          "attribution_text": "Cologne Center for eHumanities (CCeH), VedaWeb Project — Rigveda - University of Zurich [Jakob Halfmann, Natalie Korobzow, Antje Casaretto, Anna Fischer, Pascal Coenen] (CC BY 4.0)",
+          "is_noncommercial_sharealike": "false"
+        },
+        "wilson_archive": {
+          "source_name": "Rig-Veda-Sanhitā (H.H. Wilson Public-Domain Scans)",
+          "edition": "Trübner & Co. / Wm. H. Allen / Ashtekar Poona 1854–1888 (Vols. 1–6)",
+          "license_name": "Public Domain",
+          "attribution_text": "Horace Hayman Wilson (1850–1888), Rig-Veda-Sanhitá: A Collection of Ancient Hindu Hymns (following Sāyaṇācārya), Internet Archive Public Domain scans.",
+          "is_noncommercial_sharealike": "false"
+        },
+        "wsc2023_anukramani": {
+          "source_name": "WSC2023 Digital Rig Vedic Index (Anukramaṇī)",
+          "edition": "WSC 2023 Computational Sanskrit & Digital Humanities",
+          "license_name": "Apache-2.0",
+          "attribution_text": "Akavarapu & Bhattacharya (2023), Creation of a Digital Rig Vedic Index (Anukramani), WSC 2023 (Apache-2.0).",
+          "is_noncommercial_sharealike": "false"
+        }
+      },
+      "created_at_utc": "2026-11-12T05:59:39.135434+00:00",
+      "disk_sizes_mb": {
+        "chunks_db_mb": 36.54,
+        "faiss_index_mb": 7.68,
+        "bm25_index_mb": 22.34
+      }
+    }
+  },
+  "knowledge_graph": {
+    "db_path": "C:\\Users\\amogh\\Desktop\\Projects\\RAG\\data\\processed\\vedaquery_kg.db",
+    "db_size_mb": 56.98,
+    "build_seconds": 6.972,
+    "stats": {
+      "total_nodes": 20974,
+      "total_edges": 201628,
+      "nodes_by_type": {
+        "Corpus": 1,
+        "Mandala": 10,
+        "Sukta": 1028,
+        "Mantra": 10552,
+        "Rishi": 367,
+        "Devata": 213,
+        "Chandas": 40,
+        "Lemma": 8763
+      },
+      "edges_by_type": {
+        "HAS_MANDALA": 10,
+        "HAS_SUKTA": 1028,
+        "CONTAINS_MANTRA": 10552,
+        "COMPOSED_BY_RISHI": 10557,
+        "ADDRESSED_TO_DEVATA": 10558,
+        "IN_CHANDAS": 10518,
+        "ATTESTS_LEMMA": 158405
+      },
+      "sources_used": {
+        "dcs_conllu": "CC BY 4.0 / CC BY 3.0",
+        "vedaweb_zurich": "CC BY 4.0",
+        "wsc2023_anukramani": "Apache-2.0"
+      },
+      "inferred_relationships_present": false
+    },
+    "sample_rv_1_1_1_summary": {
+      "rishi": [
+        "vaiśvāmitro madhucchandāḥ"
+      ],
+      "devata": [
+        "agniḥ"
+      ],
+      "chandas": "gāyatrī",
+      "lemma_count": 9
+    }
+  },
+  "retrieval_benchmarks": {
+    "mantra_atomic": {
+      "modes": {
+        "semantic": {
+          "queries_run": 8,
+          "mean_latency_ms": 84.07,
+          "p95_latency_ms": 128.82,
+          "min_latency_ms": 63.52,
+          "max_latency_ms": 151.44,
+          "mean_semantic_ms": 66.25,
+          "mean_bm25_ms": 0.0,
+          "smoke_recall_at_10": 0.5
+        },
+        "bm25": {
+          "queries_run": 8,
+          "mean_latency_ms": 106.85,
+          "p95_latency_ms": 177.17,
+          "min_latency_ms": 62.57,
+          "max_latency_ms": 194.83,
+          "mean_semantic_ms": 0.0,
+          "mean_bm25_ms": 87.19,
+          "smoke_recall_at_10": 0.75
+        },
+        "hybrid": {
+          "queries_run": 8,
+          "mean_latency_ms": 146.9,
+          "p95_latency_ms": 211.59,
+          "min_latency_ms": 87.86,
+          "max_latency_ms": 230.57,
+          "mean_semantic_ms": 66.8,
+          "mean_bm25_ms": 67.68,
+          "smoke_recall_at_10": 0.875
+        }
+      },
+      "filtered_probe_count": 5,
+      "filtered_probe_top1_ref": "RV 1.26.7"
+    },
+    "pada_granular": {
+      "modes": {
+        "semantic": {
+          "queries_run": 8,
+          "mean_latency_ms": 99.69,
+          "p95_latency_ms": 173.41,
+          "min_latency_ms": 68.42,
+          "max_latency_ms": 215.73,
+          "mean_semantic_ms": 86.35,
+          "mean_bm25_ms": 0.0,
+          "smoke_recall_at_10": 0.25
+        },
+        "bm25": {
+          "queries_run": 8,
+          "mean_latency_ms": 171.69,
+          "p95_latency_ms": 270.78,
+          "min_latency_ms": 92.5,
+          "max_latency_ms": 302.72,
+          "mean_semantic_ms": 0.0,
+          "mean_bm25_ms": 162.47,
+          "smoke_recall_at_10": 0.25
+        },
+        "hybrid": {
+          "queries_run": 8,
+          "mean_latency_ms": 256.34,
+          "p95_latency_ms": 372.98,
+          "min_latency_ms": 139.91,
+          "max_latency_ms": 378.06,
+          "mean_semantic_ms": 79.55,
+          "mean_bm25_ms": 165.31,
+          "smoke_recall_at_10": 0.375
+        }
+      },
+      "filtered_probe_count": 5,
+      "filtered_probe_top1_ref": "RV 1.72.10 (pāda c)"
+    },
+    "sukta_context": {
+      "modes": {
+        "semantic": {
+          "queries_run": 8,
+          "mean_latency_ms": 97.02,
+          "p95_latency_ms": 171.4,
+          "min_latency_ms": 67.33,
+          "max_latency_ms": 214.56,
+          "mean_semantic_ms": 69.29,
+          "mean_bm25_ms": 0.0,
+          "smoke_recall_at_10": 0.625
+        },
+        "bm25": {
+          "queries_run": 8,
+          "mean_latency_ms": 62.12,
+          "p95_latency_ms": 105.3,
+          "min_latency_ms": 30.83,
+          "max_latency_ms": 117.0,
+          "mean_semantic_ms": 0.0,
+          "mean_bm25_ms": 35.78,
+          "smoke_recall_at_10": 0.75
+        },
+        "hybrid": {
+          "queries_run": 8,
+          "mean_latency_ms": 105.02,
+          "p95_latency_ms": 160.0,
+          "min_latency_ms": 71.22,
+          "max_latency_ms": 183.82,
+          "mean_semantic_ms": 57.12,
+          "mean_bm25_ms": 34.35,
+          "smoke_recall_at_10": 0.875
+        }
+      },
+      "filtered_probe_count": 5,
+      "filtered_probe_top1_ref": "RV 1.12.7–9"
+    }
+  }
+}

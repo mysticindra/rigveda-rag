@@ -1,0 +1,29 @@
+# VedaQuery core Python dependencies (Python 3.14 compatible)
+# Install CUDA PyTorch first or alongside using:
+#   .venv\Scripts\python.exe -m pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu130
+# For CPU-only fallback:
+#   .venv\Scripts\python.exe -m pip install -r requirements.txt
+
+torch>=2.14.0
+transformers>=4.45.0
+accelerate>=1.0.0
+sentence-transformers>=3.0.0
+faiss-cpu>=1.9.0
+rank-bm25>=0.2.2
+streamlit>=1.40.0
+plotly>=5.24.0
+pytest>=8.0.0
+lxml>=5.0.0
+beautifulsoup4>=4.12.0
+indic-transliteration>=2.3.0
+pymupdf>=1.25.0
+fastapi>=0.115.0
+uvicorn>=0.32.0
+httpx>=0.27.0
+pydantic>=2.10.0,<3.0.0
+PyYAML>=6.0.0
+networkx>=3.2.0
+pandas>=2.2.0,<3.0.0
+numpy>=2.0.0
+psutil>=6.0.0
+

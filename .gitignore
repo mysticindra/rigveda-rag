@@ -1,0 +1,41 @@
+# Virtual environments, packaging & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Downloaded corpora, processed databases, vector/BM25 indices, local models
+data/raw/
+data/processed/
+data/indices/
+models/
+*.db
+*.sqlite
+*.sqlite3
+*.faiss
+*.pkl
+
+# Generated benchmark artifacts, obsolete UI screenshots & logs
+reports/*.html
+reports/*.png
+docs/screenshots/
+logs/
+*.log
+
+# Environment secrets (if any optional external endpoints are added later)
+.env
+.env.local
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
